@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glucosa D</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glucosa D">
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#14213d,#e8edf7);--mute:light-dark(#5b6782,#9aa6bf);--soft:light-dark(#f0f3f9,#182033);--line:light-dark(#dfe5ef,#263049);--blue:light-dark(#2453d6,#7fa2ff);--hero:light-dark(#14213d,#0a0f1a);--acc:#ff5a4e;--ok:light-dark(#127a4a,#4fd197);--warn:light-dark(#b45309,#fbbf24);--bad:light-dark(#c81e1e,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:22px;margin:4px 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.hero{background:var(--hero);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 46px;border-radius:0 0 28px 28px}
+.pill{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#ffffff22;margin-top:6px}
+.big.lo{color:#ff8a80}.big.ok{color:#5be3a6}.big.hi{color:#ffc857}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+.act{flex-direction:column;min-height:84px;border-radius:18px;background:var(--soft);border:0;font-size:15px}
+.act svg{width:28px;height:28px}
+.act.pri{background:var(--acc);color:#fff}
+.act.rec{background:var(--bad);color:#fff}
+.ev .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+.hero .in{max-width:760px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;opacity:.85}
+.now{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px;align-items:end}
+.big{font-size:56px;font-weight:800;line-height:1}
+.big small{font-size:18px;font-weight:600;opacity:.7;margin-left:4px}
+.lbl{font-size:13px;opacity:.75}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+#chart{width:100%;height:120px;display:block;margin-top:14px}
+.card{background:var(--bg);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgb(20 33 61/.06),0 8px 24px rgb(20 33 61/.06)}
+main{margin-top:-28px;position:relative}
+textarea,input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.blue{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0e1320)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.now .g{grid-column:1/-1}}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+label input,label select,label textarea{margin-top:4px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs a{color:var(--mute);text-decoration:none;text-align:center;padding:10px 4px 12px;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--acc)}
+section[data-v]{display:none}section[data-v].on{display:block}
+.ev{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.ev:first-child{border-top:0}
+.ev .t{font-weight:800;font-variant-numeric:tabular-nums}
+.ev .k{font-size:13px;color:var(--mute);font-weight:600}
+.ev button{min-height:36px;padding:4px 10px;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line);margin-right:4px}
+.edit{background:var(--soft);border:0;border-radius:12px;padding:12px;margin:10px 0}
+.edit .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dose{font-size:64px;font-weight:800;line-height:1;color:var(--acc)}
+.steps{margin:12px 0 0;padding:0;list-style:none}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.steps li span:last-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alert{border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:600}
+.alert.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.alert.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.alert.info{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.kpis div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font-size:26px;font-weight:800}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+#thumb{max-width:120px;max-height:120px;border-radius:10px;display:none}
+.out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;margin-top:10px}
+.foot{font-size:13px;color:var(--mute);text-align:center;margin:24px 0 8px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="login" class="hidden" style="position:fixed;inset:0;z-index:20;background:var(--hero);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px">
+  <form id="lForm" style="width:100%;max-width:380px">
+    <h1 style="font-size:40px;margin-bottom:6px">Glucosa D</h1>
+    <p style="opacity:.8;margin:0 0 18px">Entra con tu cuenta.</p>
+    <label style="color:#fff">Email<input id="lEmail" type="email" autocomplete="username" required></label>
+    <label style="color:#fff;margin-top:10px">Contraseña<input id="lPass" type="password" autocomplete="current-password" minlength="8" required></label>
+    <div class="row" style="margin-top:16px"><button class="pri" type="submit" id="lGo" style="flex:1">Entrar</button><button type="button" id="lNew">Crear cuenta</button></div>
+    <p id="lMsg" style="min-height:24px;margin-top:12px;font-weight:600"></p>
+  </form>
+</div>
+<header class="hero"><div class="in">
+  <div class="brand"><span>Glucosa D</span><button id="sync" type="button" class="lbl" style="background:none;border:0;color:#fff;min-height:32px;padding:0;font-weight:600">Conectando…</button></div>
+  <div class="now">
+    <div class="g"><div class="lbl">Última glucosa</div><div class="big"><span id="nowG">--</span><small>mg/dL</small> <span id="nowT"></span></div><div class="lbl" id="nowAgo">Sin lecturas hoy</div><span class="pill hidden" id="nowSt"></span></div>
+    <div class="stat"><span class="lbl">Insulina activa</span><b id="nowIob">0 u</b></div>
+    <div class="stat"><span class="lbl">Carbohidratos hoy</span><b id="nowHc">0 g</b></div>
+  </div>
+  <svg id="chart" role="img" aria-label="Gráfico de glucosa de hoy"></svg>
+</div></header>
+
+<main>
+<!-- HOY -->
+<section data-v="hoy">
+  <div class="card">
+    <h2>Cuéntame qué ha pasado</h2>
+    <textarea id="say" placeholder="Ej.: Me he pinchado 5 de NovoRapid y he comido lentejas con un trozo de pan. Estoy en 145 con flecha hacia arriba."></textarea>
+    <p class="hint">Para hablar, pulsa el micrófono del teclado del iPhone. Puedes juntar varias cosas en un mensaje.</p>
+    <div class="acts">
+      <label class="btn act" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
+      <button id="go" class="act pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>Interpretar</span></button>
+    </div>
+    <input id="photo" type="file" accept="image/*" class="hidden">
+    <div class="row" style="margin-top:10px"><img id="thumb" alt="Foto de la comida"><button id="clearPhoto" class="hidden" type="button">Quitar foto</button></div>
+    <div id="aiOff" class="alert info hidden">El asistente no está disponible en esta vista. Puedes usar el registro rápido de abajo.</div>
+    <div id="review"></div>
+  </div>
+
+  <div class="card">
+    <h3>Registro rápido</h3>
+    <div class="grid3">
+      <label>Tipo<select id="qTipo">
+        <option value="glucosa">Glucosa (mg/dL)</option>
+        <option value="rapida">NovoRapid (u)</option>
+        <option value="basal">Basal (u)</option>
+        <option value="comida">Comida (g HC)</option>
+        <option value="hipo">Hipo tratada (g HC)</option>
+      </select></label>
+      <label>Valor<input id="qVal" type="number" inputmode="decimal" step="any"></label>
+      <label>Hora<input id="qHora" type="time"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><input id="qNota" placeholder="Nota (opcional)" style="flex:1"><button id="qAdd" class="blue" type="button">Añadir</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Hoy</h3>
+    <div id="today"></div>
+  </div>
+</section>
+
+<!-- DOSIS -->
+<section data-v="dosis">
+  <div class="card">
+    <h2>Calculadora de NovoRapid</h2>
+    <div id="noProfile" class="alert warn hidden">Rellena sus ratios y su factor de sensibilidad en Perfil y la calculadora hará la cuenta.</div>
+    <div class="grid2">
+      <label>Carbohidratos (g)<input id="dHc" type="number" inputmode="decimal" step="any"></label>
+      <label>Glucosa ahora (mg/dL)<input id="dG" type="number" inputmode="numeric"></label>
+      <label>Flecha del sensor<select id="dTr">
+        <option value="">Sin flecha</option><option value="sube_rapido">↑ Sube rápido</option><option value="sube">↗ Sube</option><option value="estable">→ Estable</option><option value="baja">↘ Baja</option><option value="baja_rapido">↓ Baja rápido</option>
+      </select></label>
+      <label>Momento<select id="dFr">
+        <option value="desayuno">Desayuno</option><option value="comida">Comida</option><option value="merienda">Merienda</option><option value="cena">Cena</option><option value="correccion">Solo corrección</option>
+      </select></label>
+    </div>
+    <label style="margin-top:10px;display:flex;gap:8px;align-items:center;color:var(--ink)"><input id="dEj" type="checkbox" style="width:22px;height:22px;margin:0"> Va a hacer ejercicio en las próximas 2 horas</label>
+  </div>
+  <div class="card" id="dRes">
+    <div class="lbl" style="opacity:1;color:var(--mute)">Dosis orientativa</div>
+    <div class="dose"><span id="dOut">--</span> <span style="font-size:22px">u</span></div>
+    <div id="dAlerts"></div>
+    <ul class="steps" id="dSteps"></ul>
+    <div class="row" style="margin-top:12px">
+      <input id="dReal" type="number" inputmode="decimal" step="0.5" placeholder="Unidades que se pone" style="width:200px">
+      <button id="dSave" class="pri" type="button">Registrar dosis</button>
+    </div>
+      </div>
+</section>
+
+<!-- HISTORIAL -->
+<section data-v="historial">
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>Últimos días</h2>
+      <select id="hDays" style="width:auto"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option></select></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="lbl" style="opacity:1;color:var(--mute);margin-bottom:6px">Lecturas por rango</div>
+    <div class="bar" id="tirBar"></div>
+    <p class="hint" id="tirTxt"></p>
+    <div class="row" style="margin-top:12px">
+      <button id="aBtn" class="pri" type="button">Buscar patrones</button>
+      <button id="cBtn" type="button">Copiar resumen</button>
+    </div>
+    <div id="aOut" class="out hidden"></div>
+  </div>
+  <div id="days"></div>
+</section>
+
+<!-- PERFIL -->
+<section data-v="perfil">
+  <div class="card">
+    <h2>Sus ratios</h2>
+    <p class="hint" style="margin-top:0">Sus números de siempre. Con ellos la calculadora hace la cuenta sola.</p>
+    <h3 style="margin-top:12px">Ratio insulina/carbohidratos (g de HC por 1 u)</h3>
+    <div class="grid2">
+      <label>Desayuno<input id="pR_desayuno" type="number" inputmode="decimal" step="any"></label>
+      <label>Comida<input id="pR_comida" type="number" inputmode="decimal" step="any"></label>
+      <label>Merienda<input id="pR_merienda" type="number" inputmode="decimal" step="any"></label>
+      <label>Cena<input id="pR_cena" type="number" inputmode="decimal" step="any"></label>
+    </div>
+    <h3 style="margin-top:14px">Corrección</h3>
+    <div class="grid3">
+      <label>Factor de sensibilidad (mg/dL que baja 1 u)<input id="pIsf" type="number" inputmode="decimal" step="any"></label>
+      <label>Objetivo (mg/dL)<input id="pObj" type="number" inputmode="numeric"></label>
+      <label>Duración NovoRapid activa (h)<input id="pDia" type="number" inputmode="decimal" step="0.5"></label>
+      <label>Rango bajo (mg/dL)<input id="pLo" type="number" inputmode="numeric"></label>
+      <label>Rango alto (mg/dL)<input id="pHi" type="number" inputmode="numeric"></label>
+      <label>Pluma de<select id="pPaso"><option value="1">1 en 1 u</option><option value="0.5">0,5 en 0,5 u</option></select></label>
+    </div>
+    <p class="hint">Con NovoRapid lo habitual son unas 4 h.</p>
+    <h3 style="margin-top:14px">Ajuste por flecha (mg/dL a sumar o restar)</h3>
+    <p class="hint" style="margin-top:0">Opcional. Si lo dejas vacío, la flecha se muestra pero no cambia la cuenta.</p>
+    <div class="grid2">
+      <label>↑ Sube rápido<input id="pT_sube_rapido" type="number" inputmode="numeric"></label>
+      <label>↗ Sube<input id="pT_sube" type="number" inputmode="numeric"></label>
+      <label>↘ Baja<input id="pT_baja" type="number" inputmode="numeric"></label>
+      <label>↓ Baja rápido<input id="pT_baja_rapido" type="number" inputmode="numeric"></label>
+    </div>
+    <label style="margin-top:10px">Reducción si hay ejercicio (% de la dosis de comida)<input id="pEj" type="number" inputmode="numeric"></label>
+    <h3 style="margin-top:14px">Horarios de cada comida (hora de inicio)</h3>
+    <div class="grid2">
+      <label>Desayuno desde<input id="pH_desayuno" type="time"></label>
+      <label>Comida desde<input id="pH_comida" type="time"></label>
+      <label>Merienda desde<input id="pH_merienda" type="time"></label>
+      <label>Cena desde<input id="pH_cena" type="time"></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Su día a día</h2>
+    <p class="hint" style="margin-top:0">Esto lo lee el asistente para entenderla mejor al estimar comidas y buscar patrones.</p>
+    <label>Insulina basal (nombre, dosis y hora)<input id="pBasal" placeholder="Ej.: Tresiba 14 u a las 22:00"></label>
+    <label style="margin-top:10px">Rutina habitual<textarea id="pRutina" placeholder="Horario de trabajo, días de deporte, a qué hora suele comer, cómo duerme…"></textarea></label>
+    <label style="margin-top:10px">Comidas de siempre y sus carbohidratos<textarea id="pAlim" placeholder="Ej.: Mi tostada de siempre con tomate = 30 g. Café con leche = 6 g."></textarea></label>
+    <div class="row" style="margin-top:12px"><button id="pSave" class="pri" type="button">Guardar perfil</button><span id="pMsg" class="hint"></span></div>
+  </div>
+  <div class="card">
+    <h2>Quién puede entrar</h2>
+    <p class="hint" style="margin-top:0" id="invList">…</p>
+    <div class="row" style="margin-top:10px"><input id="invEmail" type="email" placeholder="email@ejemplo.com" style="flex:1"><button id="invGo" class="blue" type="button">Dar acceso</button></div>
+    <p class="hint" id="invMsg"></p>
+  </div>
+</section>
+<p class="foot">Datos guardados en vuestra base de datos privada. <button id="logout" type="button" style="min-height:32px;padding:2px 10px;font-size:13px">Cerrar sesión</button></p>
+</main>
+
+<nav class="tabs">
+  <a href="#hoy" data-t="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Hoy</a>
+  <a href="#dosis" data-t="dosis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4M17 7l3-3M5 15l9-9 4 4-9 9H5z"/><path d="m3 21 2-2"/></svg>Dosis</a>
+  <a href="#historial" data-t="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Historial</a>
+  <a href="#perfil" data-t="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
+</nav>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hhmm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
+const fmt=(n,d=1)=>n==null?'--':(Math.round(n*10**d)/10**d).toLocaleString('es-ES');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const TR={sube_rapido:'↑',sube:'↗',estable:'→',baja:'↘',baja_rapido:'↓'};
+const TRN={sube_rapido:'sube rápido',sube:'sube',estable:'estable',baja:'baja',baja_rapido:'baja rápido'};
+const LTR={1:'baja_rapido',2:'baja',3:'estable',4:'sube',5:'sube_rapido'};
+const FR=['desayuno','comida','merienda','cena'];
+const DEF={lo:70,hi:180,dia:4,paso:1,horas:{desayuno:'06:00',comida:'12:30',merienda:'17:00',cena:'20:00'},ratios:{},trend:{}};
+const DIAS=60;
+
+const cfg=window.GLUCOSA_CONFIG||{};
+const sb=window.supabase&&cfg.url?window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true}}):null;
+
+let events=[];        // {id,t,tipo,...}
+let sensor=[];        // {t,v,tr}
+let prof={...DEF};
+let pending=[];
+let photoBlob=null;
+let libre=null;
+
+/* ---------- navegación ---------- */
+const views=['hoy','dosis','historial','perfil'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
+  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===v));
+  if(v==='dosis'){autoFranja();calc()} if(v==='historial')renderHist();}
+addEventListener('hashchange',route);
+
+/* ---------- datos ---------- */
+const allEvents=()=>events;
+function eventsSince(ms){return events.filter(e=>e.t>=ms)}
+function glucoseSince(ms){ // sensor + lecturas apuntadas a mano
+  const m=events.filter(e=>e.tipo==='glucosa'&&e.t>=ms).map(e=>({t:e.t,v:e.v,tr:e.tr,man:true}));
+  return [...sensor.filter(s=>s.t>=ms),...m].sort((a,b)=>a.t-b.t)}
+function iob(at=Date.now()){const dia=(num(prof.dia)||4)*3600e3;let s=0;
+  for(const e of eventsSince(at-dia))if(e.tipo==='rapida'&&e.t<=at)s+=e.u*Math.max(0,1-(at-e.t)/dia);return s}
+function lastRapid(){const r=events.filter(e=>e.tipo==='rapida');return r[r.length-1]}
+function lastGlu(){const g=glucoseSince(Date.now()-2*864e5);return g[g.length-1]}
+
+function rowToEv(r){return {...(r.datos||{}),id:r.id,t:new Date(r.t).getTime(),tipo:r.tipo}}
+function evToRow(e){const {id,t,tipo,...datos}=e;return {id,t:new Date(t).toISOString(),tipo,datos}}
+
+async function loadEvents(){const since=new Date(Date.now()-DIAS*864e5).toISOString();let out=[];
+  for(let p=0;p<10;p++){const {data,error}=await sb.from('eventos').select('id,t,tipo,datos').gte('t',since).order('t').range(p*1000,p*1000+999);
+    if(error)throw error;out=out.concat(data);if(data.length<1000)break}
+  events=out.map(rowToEv)}
+async function loadSensor(){const days=Math.max(2,+($('hDays')?.value||14));const since=new Date(Date.now()-days*864e5).toISOString();let out=[];
+  for(let p=0;p<12;p++){const {data,error}=await sb.from('lecturas').select('t,v,tr').gte('t',since).order('t').range(p*1000,p*1000+999);
+    if(error)throw error;out=out.concat(data);if(data.length<1000)break}
+  sensor=out.map(r=>({t:new Date(r.t).getTime(),v:r.v,tr:LTR[r.tr]||null}))}
+async function loadProfile(){const {data,error}=await sb.from('perfil').select('datos').eq('id',1).maybeSingle();if(error)throw error;
+  prof={...DEF,...(data?.datos||{})};const act=document.activeElement;if(!(act&&act.closest('section[data-v=perfil]')))fillProfile()}
+async function loadLibre(){const {data}=await sb.rpc('libre_resumen');libre=(data&&data[0])||null}
+let loading=false;
+async function refresh(){if(!sb||loading)return;loading=true;
+  try{await Promise.all([loadEvents(),loadSensor(),loadProfile(),loadLibre()]);syncLabel();renderAll()}
+  catch(err){$('sync').textContent='Sin conexión'}finally{loading=false}}
+function syncLabel(){const s=sensor[sensor.length-1];let t;
+  if(libre?.ultimo_error&&(!libre.ultimo_ok||new Date(libre.actualizado)>new Date(libre.ultimo_ok)))t='Libre: error';
+  else if(s){const m=Math.round((Date.now()-s.t)/60000);t='Libre · hace '+(m<1?'<1':m)+' min'}
+  else t=libre?'Libre: esperando datos':'Libre sin conectar';
+  $('sync').textContent=t;$('sync').title=libre?.ultimo_error||''}
+
+async function addEvents(list){
+  const {error}=await sb.from('eventos').insert(list.map(evToRow));
+  if(error){alert2('No se pudo guardar. Revisa la conexión e inténtalo de nuevo.');return false}
+  events=[...events,...list].sort((a,b)=>a.t-b.t);renderAll();return true}
+async function delEvent(id){const {error}=await sb.from('eventos').delete().eq('id',id);if(!error){events=events.filter(e=>e.id!==id);renderAll()}}
+function alert2(msg){$('review').insertAdjacentHTML('afterbegin','<div class="alert bad">'+esc(msg)+'</div>')}
+
+/* ---------- Claude ---------- */
+async function blobToB64(b){const buf=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));return btoa(s)}
+async function askClaude(prompt,img,max){const body={prompt,max};if(img)body.imagen=await blobToB64(img);
+  const {data,error}=await sb.functions.invoke('asistente',{body});
+  if(error){let m='';try{m=(await error.context.json()).error}catch{}throw new Error(m||error.message)}
+  if(data?.error)throw new Error(data.error);return data.text||''}
+
+/* ---------- textos de eventos ---------- */
+function evText(e){
+  switch(e.tipo){
+    case 'glucosa':return {k:'Glucosa',v:fmt(e.v,0)+' mg/dL'+(e.tr?' '+TR[e.tr]:'')};
+    case 'rapida':return {k:'NovoRapid',v:fmt(e.u)+' u'};
+    case 'basal':return {k:'Basal',v:fmt(e.u)+' u'};
+    case 'comida':return {k:'Comida · '+fmt(e.hc,0)+' g HC',v:e.desc||''};
+    case 'hipo':return {k:'Hipo tratada',v:fmt(e.hc,0)+' g HC'};
+    case 'actividad':return {k:'Actividad',v:(e.desc||'')+(e.min?' · '+e.min+' min':'')+(e.int?' · '+e.int:'')};
+    default:return {k:'Nota'+(e.cat?' · '+e.cat:''),v:e.texto||''};
+  }
+}
+function evRow(e,del=true){const x=evText(e);
+  const col={glucosa:'var(--ok)',rapida:'var(--acc)',basal:'var(--blue)',comida:'var(--warn)',hipo:'var(--bad)'}[e.tipo]||'var(--mute)';
+  return '<div class="ev"><div class="t">'+hhmm(e.t)+'</div><div><div class="k"><i class="dot" style="background:'+col+'"></i>'+esc(x.k)+'</div><div>'+esc(x.v)+(e.nota?' <span class="hint">· '+esc(e.nota)+'</span>':'')+'</div></div>'+
+  (del?'<button type="button" data-del="'+esc(e.id)+'" aria-label="Borrar">Borrar</button>':'')+'</div>'}
+
+/* ---------- cabecera + hoy ---------- */
+function renderNow(){
+  const g=lastGlu();
+  if(g){const lo=num(prof.lo)||70,hi=num(prof.hi)||180,c=g.v<lo?'lo':g.v>hi?'hi':'ok';$('nowG').parentElement.className='big '+c;
+    $('nowSt').classList.remove('hidden');$('nowSt').textContent={lo:'Baja',ok:'En rango',hi:'Alta'}[c];$('nowG').textContent=fmt(g.v,0);$('nowT').textContent=g.tr?TR[g.tr]:'';
+    const m=Math.round((Date.now()-g.t)/60000);$('nowAgo').textContent=(m<60?'hace '+m+' min':'a las '+hhmm(g.t))+(g.man?' · apuntada':' · sensor');}
+  $('nowIob').textContent=fmt(iob())+' u';
+  const t0=new Date();t0.setHours(0,0,0,0);
+  $('nowHc').textContent=fmt(eventsSince(+t0).filter(e=>e.tipo==='comida'||e.tipo==='hipo').reduce((s,e)=>s+(e.hc||0),0),0)+' g';
+  drawChart();if(sb)syncLabel();
+}
+function renderToday(){const t0=new Date();t0.setHours(0,0,0,0);const ev=eventsSince(+t0).slice().reverse();
+  $('today').innerHTML=ev.length?ev.map(e=>evRow(e)).join(''):'<p class="hint">Todavía no hay nada registrado hoy.</p>'}
+
+function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=120;
+  const t1=Date.now()+30*60e3,t0=t1-24*36e5;   // últimas 24 h
+  const pts=glucoseSince(t0);const sen=pts.filter(p=>!p.man),man=pts.filter(p=>p.man);
+  const lo=num(prof.lo)||70,hi=num(prof.hi)||180;const ymax=Math.max(300,...pts.map(p=>p.v+20));
+  const X=t=>(t-t0)/(t1-t0)*w,Y=v=>h-14-(v/ymax)*(h-20);
+  let s='<rect x="0" y="'+Y(hi)+'" width="'+w+'" height="'+(Y(lo)-Y(hi))+'" fill="#4fd197" opacity=".18"/>';
+  s+='<text x="4" y="'+(Y(hi)-4)+'" fill="#fff" opacity=".6" font-size="11">'+hi+'</text><text x="4" y="'+(Y(lo)+12)+'" fill="#fff" opacity=".6" font-size="11">'+lo+'</text>';
+  for(let k=1;k<=4;k++){const tt=new Date(t0);tt.setMinutes(0,0,0);tt.setHours(tt.getHours()+k*6);if(+tt<t1)s+='<text x="'+X(+tt)+'" y="'+(h-1)+'" fill="#fff" opacity=".5" font-size="11" text-anchor="middle">'+pad(tt.getHours())+':00</text>'}
+  s+='<line x1="'+X(Date.now())+'" x2="'+X(Date.now())+'" y1="0" y2="'+(h-14)+'" stroke="#fff" opacity=".25"/>';
+  if(sen.length>1){let d='',prev=null;for(const p of sen){d+=(prev&&p.t-prev<40*60e3?'L':'M')+X(p.t).toFixed(1)+','+Y(p.v).toFixed(1);prev=p.t}
+    s+='<path fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" d="'+d+'"/>'}
+  const last=sen[sen.length-1];if(last){const c=last.v<lo?'#ff7b7b':last.v>hi?'#fbbf24':'#4fd197';s+='<circle cx="'+X(last.t)+'" cy="'+Y(last.v)+'" r="5" fill="'+c+'"/>'}
+  for(const p of man){const c=p.v<lo?'#ff7b7b':p.v>hi?'#fbbf24':'#4fd197';s+='<circle cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="4.5" fill="none" stroke="'+c+'" stroke-width="2"/>'}
+  for(const e of eventsSince(t0).filter(e=>e.tipo==='rapida'))s+='<rect x="'+(X(e.t)-2)+'" y="'+(h-24)+'" width="4" height="10" fill="#ff5a4e"/>';
+  for(const e of eventsSince(t0).filter(e=>e.tipo==='comida'))s+='<circle cx="'+X(e.t)+'" cy="'+(h-19)+'" r="4" fill="#fbbf24"/>';
+  if(!pts.length)s+='<text x="'+w/2+'" y="'+h/2+'" fill="#fff" opacity=".55" text-anchor="middle" font-size="13">Aquí verás la curva de las últimas 24 horas</text>';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=s}
+const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
+
+/* ---------- foto ---------- */
+$('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{photoBlob=await shrink(f)}catch{photoBlob=f}
+  $('thumb').src=URL.createObjectURL(photoBlob);$('thumb').style.display='block';$('clearPhoto').classList.remove('hidden')});
+$('clearPhoto').addEventListener('click',()=>{photoBlob=null;$('photo').value='';$('thumb').style.display='none';$('clearPhoto').classList.add('hidden')});
+async function shrink(file){const bmp=await createImageBitmap(file);const m=1280,sc=Math.min(1,m/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+
+/* ---------- interpretar ---------- */
+function ctx(){return 'Perfil: rango '+(prof.lo||70)+'-'+(prof.hi||180)+' mg/dL. Insulina rápida: NovoRapid. Basal: '+(prof.basal||'no indicada')+
+  '.\nRutina habitual: '+(prof.rutina||'no indicada')+'\nComidas de siempre (usar estos valores si coinciden): '+(prof.alim||'ninguna')}
+function sensorNow(){const s=sensor[sensor.length-1];return s&&Date.now()-s.t<20*60e3?`Glucosa actual del sensor: ${s.v} mg/dL${s.tr?' ('+TRN[s.tr]+')':''} a las ${hhmm(s.t)}. No la registres como evento salvo que ella diga otro valor.`:''}
+$('go').addEventListener('click',async()=>{
+  const txt=$('say').value.trim();if(!txt&&!photoBlob)return;
+  const now=new Date();
+  const prompt=`Eres el asistente de registro de una mujer con diabetes tipo 1 en España. Convierte su mensaje${photoBlob?' y la foto adjunta de su comida':''} en eventos para su diario.
+Fecha y hora actual: ${dkey(now)} ${hhmm(now)} (hora de Madrid).
+${ctx()}
+${sensorNow()}
+
+Mensaje: """${txt||'(sin texto, solo la foto: estima la comida de la foto)'}"""
+
+Responde SOLO con JSON con esta forma:
+{"eventos":[ ... ],"pregunta":string|null,"resumen":string}
+Cada evento tiene "tipo" y "hora" ("HH:MM", 24 h; si dice "hace media hora" calcúlala; si no dice hora, usa la actual; si es de ayer añade "ayer":true). Tipos:
+- {"tipo":"glucosa","v":mg/dL,"tr":"sube_rapido|sube|estable|baja|baja_rapido"|null}
+- {"tipo":"rapida","u":unidades}  (NovoRapid o "rápida")
+- {"tipo":"basal","u":unidades}
+- {"tipo":"comida","desc":texto breve,"items":[{"n":alimento y ración estimada,"hc":gramos}],"hc":total gramos de carbohidratos,"conf":"alta|media|baja","sup":supuestos en una frase}
+- {"tipo":"hipo","hc":gramos tomados para remontar}
+- {"tipo":"actividad","desc":texto,"min":minutos|null,"int":"suave|moderada|intensa"|null}
+- {"tipo":"nota","cat":"estrés|enfermedad|regla|sueño|alcohol|cambio de rutina|viaje|otro","texto":texto}
+Para comidas estima carbohidratos con raciones españolas habituales; con foto, usa el tamaño del plato y los cubiertos como referencia y fíjate bien en cada alimento. Explica los supuestos. Si falta un dato clave (cantidad, tipo de pan, si llevaba azúcar), pon una sola pregunta corta en "pregunta". "resumen" es una frase en español de lo que has entendido. No calcules dosis: eso lo hace la calculadora de la app.`;
+  const lbl=$('go').querySelector('span');$('go').disabled=true;lbl.textContent='Pensando…';
+  try{
+    const t=await askClaude(prompt,photoBlob,2000);
+    const r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+    pending=(r.eventos||[]).map(e=>toEvent(e)).filter(Boolean);
+    renderReview(r.resumen,r.pregunta);
+  }catch(err){$('review').innerHTML='<div class="alert bad">'+esc('No he podido interpretarlo'+(err?.message?' ('+err.message+')':'')+'. Prueba otra vez o usa el registro rápido.')+'</div>'}
+  finally{$('go').disabled=false;lbl.textContent='Interpretar'}
+});
+function toEvent(e){const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec(e.hora||'');
+  if(m)d.setHours(+m[1],+m[2],0,0);if(e.ayer)d.setDate(d.getDate()-1);
+  if(!e.ayer&&+d>Date.now()+5*60e3)d.setDate(d.getDate()-1);
+  const o={id:uid(),t:+d,tipo:e.tipo,origen:photoBlob?'foto':'voz'};
+  switch(e.tipo){
+    case 'glucosa':o.v=num(e.v);o.tr=TR[e.tr]?e.tr:null;if(o.v==null)return null;break;
+    case 'rapida':case 'basal':o.u=num(e.u);if(o.u==null)return null;break;
+    case 'comida':o.desc=String(e.desc||'');o.items=(e.items||[]).map(i=>({n:String(i.n||''),hc:num(i.hc)||0}));o.hc=num(e.hc)??o.items.reduce((s,i)=>s+i.hc,0);o.conf=String(e.conf||'');o.sup=String(e.sup||'');break;
+    case 'hipo':o.hc=num(e.hc)||15;break;
+    case 'actividad':o.desc=String(e.desc||'');o.min=num(e.min);o.int=e.int?String(e.int):null;break;
+    case 'nota':o.cat=String(e.cat||'otro');o.texto=String(e.texto||'');break;
+    default:return null}
+  return o}
+function renderReview(resumen,pregunta){
+  if(!pending.length){$('review').innerHTML='<div class="alert info">'+esc(pregunta||'No he encontrado nada que registrar. ¿Puedes darme más detalle?')+'</div>';return}
+  let h=resumen?'<p style="margin:14px 0 4px;font-weight:600">'+esc(resumen)+'</p>':'';
+  if(pregunta)h+='<div class="alert info">'+esc(pregunta)+' Puedes corregirlo abajo o añadir el dato al texto y volver a interpretar.</div>';
+  h+=pending.map((e,i)=>{const x=evText(e);let body='';
+    const time='<label>Hora<input type="time" data-i="'+i+'" data-f="hora" value="'+hhmm(e.t)+'"></label>';
+    if(e.tipo==='glucosa')body='<div class="grid2"><label>mg/dL<input type="number" data-i="'+i+'" data-f="v" value="'+esc(e.v)+'"></label>'+time+'</div>';
+    else if(e.tipo==='rapida'||e.tipo==='basal')body='<div class="grid2"><label>Unidades<input type="number" step="0.5" data-i="'+i+'" data-f="u" value="'+esc(e.u)+'"></label>'+time+'</div>';
+    else if(e.tipo==='comida'||e.tipo==='hipo'){
+      body=(e.items?.length?'<ul class="steps" style="margin:0 0 8px">'+e.items.map(it=>'<li><span>'+esc(it.n)+'</span><span>'+fmt(it.hc,0)+' g</span></li>').join('')+'</ul>':'')+
+      '<div class="grid2"><label>Total carbohidratos (g)<input type="number" data-i="'+i+'" data-f="hc" value="'+esc(Math.round(e.hc))+'"></label>'+time+'</div>'+
+      (e.sup?'<p class="hint">'+(e.conf?'<span class="tag">confianza '+esc(e.conf)+'</span>':'')+esc(e.sup)+'</p>':'')}
+    else body='<div>'+esc(x.v)+'</div><div class="grid2" style="margin-top:6px">'+time+'</div>';
+    return '<div class="edit"><div class="head"><strong>'+esc(e.tipo==='comida'?'Comida: '+e.desc:x.k)+'</strong><button type="button" data-rm="'+i+'">Quitar</button></div>'+body+'</div>'}).join('');
+  const food=pending.find(e=>e.tipo==='comida');
+  h+='<div class="row"><button id="saveAll" class="pri" type="button">Guardar todo</button>'+(food?'<button id="toDose" class="blue" type="button">Calcular dosis</button>':'')+'<button id="cancelAll" type="button">Descartar</button></div>';
+  $('review').innerHTML=h;
+}
+$('review').addEventListener('input',e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;const ev=pending[+i];
+  if(f==='hora'){const m=/^(\d{1,2}):(\d{2})/.exec(e.target.value);if(m){const d=new Date(ev.t);d.setHours(+m[1],+m[2]);ev.t=+d}}
+  else ev[f]=num(e.target.value)});
+function resetSay(){pending=[];$('say').value='';$('clearPhoto').click()}
+$('review').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rm!=null){pending.splice(+b.dataset.rm,1);renderReview();return}
+  if(b.id==='cancelAll'){pending=[];$('review').innerHTML='';return}
+  if(b.id==='toDose'){const f=pending.filter(x=>x.tipo==='comida');$('dHc').value=Math.round(f.reduce((s,x)=>s+(x.hc||0),0));
+    const g=pending.find(x=>x.tipo==='glucosa');if(g){$('dG').value=g.v;$('dTr').value=g.tr||''}
+    b.disabled=true;if(await addEvents(pending.filter(x=>x.tipo!=='rapida'))){resetSay();$('review').innerHTML=''}
+    location.hash='#dosis';return}
+  if(b.id==='saveAll'){b.disabled=true;if(await addEvents(pending)){resetSay();$('review').innerHTML='<div class="alert info">Guardado.</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},2500)}else b.disabled=false}
+});
+
+/* ---------- registro rápido ---------- */
+$('qHora').value=hhmm(Date.now());
+$('qAdd').addEventListener('click',async()=>{const v=num($('qVal').value);if(v==null){$('qVal').focus();return}
+  const tp=$('qTipo').value;const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec($('qHora').value);if(m)d.setHours(+m[1],+m[2],0,0);
+  if(+d>Date.now()+5*60e3)d.setDate(d.getDate()-1);
+  const e={id:uid(),t:+d,tipo:tp,origen:'manual'};
+  if(tp==='glucosa')e.v=v;else if(tp==='rapida'||tp==='basal')e.u=v;else{e.hc=v;if(tp==='comida')e.desc=$('qNota').value.trim()||'Comida'}
+  if($('qNota').value.trim()&&tp!=='comida')e.nota=$('qNota').value.trim();
+  if(await addEvents([e])){$('qVal').value='';$('qNota').value='';$('qHora').value=hhmm(Date.now())}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-del]');if(!b)return;b.disabled=true;await delEvent(b.dataset.del)});
+
+/* ---------- calculadora ---------- */
+function franjaAt(d){const mins=d.getHours()*60+d.getMinutes();let f='cena',best=-1;
+  for(const k of FR){const m=/^(\d{1,2}):(\d{2})/.exec(prof.horas?.[k]||DEF.horas[k]);if(!m)continue;const v=+m[1]*60+ +m[2];if(v<=mins&&v>best){best=v;f=k}}return f}
+function autoFranja(){if(!$('dFr').dataset.touched)$('dFr').value=franjaAt(new Date());
+  if(!$('dG').dataset.touched){const g=lastGlu();if(g&&Date.now()-g.t<20*60e3){$('dG').value=g.v;$('dTr').value=g.tr||''}}}
+$('dFr').addEventListener('change',()=>{$('dFr').dataset.touched=1});
+$('dG').addEventListener('input',()=>{$('dG').dataset.touched=1});
+['dHc','dG','dTr','dFr','dEj'].forEach(i=>$(i).addEventListener('input',calc));
+let lastCalc=null;
+function calc(){
+  const hc=num($('dHc').value)||0,g=num($('dG').value),tr=$('dTr').value,fr=$('dFr').value,ej=$('dEj').checked;
+  const ratio=num(prof.ratios?.[fr]),isf=num(prof.isf),obj=num(prof.obj),lo=num(prof.lo)||70,paso=num(prof.paso)||1;
+  const A=[],S=[];let ok=true;
+  const needRatio=fr!=='correccion'&&hc>0;
+  if((needRatio&&!ratio)||!isf||!obj){$('noProfile').classList.remove('hidden');ok=false}else $('noProfile').classList.add('hidden');
+  if(g!=null&&g<lo){A.push(['bad','Glucosa por debajo de '+lo+'. Primero hay que remontar (por ejemplo 15 g de hidratos rápidos y volver a mirar en 15 min). No se calcula bolo.']);ok=false}
+  else if(g!=null&&g<100&&(tr==='baja'||tr==='baja_rapido'))A.push(['warn','Está baja y bajando. Mejor comer primero y ponerse la insulina después, o reducir la dosis.']);
+  if(g!=null&&g>=250)A.push(['warn','Glucosa de 250 o más: buen momento para mirar cetonas.']);
+  const lr=lastRapid();if(lr&&Date.now()-lr.t<2*36e5)A.push(['warn','Se puso '+fmt(lr.u)+' u de NovoRapid a las '+hhmm(lr.t)+'. Ojo con acumular dosis.']);
+  if(tr&&!num(prof.trend?.[tr]))A.push(['info','Flecha '+TR[tr]+' ('+TRN[tr]+'): no cambia la cuenta porque no hay ajuste por flecha en Perfil.']);
+  const iobv=iob();let total=null;
+  if(ok){
+    const meal=needRatio?hc/ratio:0;S.push([needRatio?hc+' g ÷ '+ratio+' g/u ('+fr+')':'Sin carbohidratos',fmt(meal,2)+' u']);
+    let mealAdj=meal;const ejp=num(prof.ej);
+    if(ej&&ejp){mealAdj=meal*(1-ejp/100);S.push(['Ejercicio: −'+ejp+' % de la comida','−'+fmt(meal-mealAdj,2)+' u'])}
+    else if(ej)A.push(['info','Ejercicio previsto: pon en Perfil cuánto % reduce y se aplicará solo.']);
+    let corr=0,gEf=g;
+    if(g!=null){const ta=num(prof.trend?.[tr]);if(ta){gEf=g+ta;S.push(['Ajuste por flecha '+TR[tr],(ta>0?'+':'')+ta+' mg/dL'])}
+      corr=(gEf-obj)/isf;S.push(['Corrección: ('+gEf+' − '+obj+') ÷ '+isf,(corr>=0?'+':'')+fmt(corr,2)+' u'])}
+    else A.push(['info','Sin glucosa actual: solo se calcula la parte de la comida.']);
+    let corrNet=corr;
+    if(corr>0&&iobv>0){corrNet=Math.max(0,corr-iobv);S.push(['Insulina activa descontada de la corrección','−'+fmt(corr-corrNet,2)+' u'])}
+    else if(iobv>0)S.push(['Insulina activa ('+fmt(iobv)+' u): no se descuenta porque no hay corrección','0 u']);
+    const raw=Math.max(0,mealAdj+corrNet);total=Math.round(raw/paso)*paso;
+    S.push(['Total redondeado a la pluma ('+paso+' u)',fmt(total)+' u']);
+    if(raw===0&&mealAdj+corrNet<0)A.push(['info','La corrección negativa supera la dosis de comida: la cuenta da 0.']);
+  }
+  $('dOut').textContent=total==null?'--':fmt(total);
+  $('dAlerts').innerHTML=A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
+  $('dSteps').innerHTML=S.map(([a,b])=>'<li><span>'+esc(a)+'</span><span>'+esc(b)+'</span></li>').join('');
+  if(total!=null&&!$('dReal').dataset.touched)$('dReal').value=total;
+  lastCalc={hc,g,tr,fr,total};
+}
+$('dReal').addEventListener('input',()=>{$('dReal').dataset.touched=1});
+$('dSave').addEventListener('click',async()=>{const u=num($('dReal').value);if(u==null){$('dReal').focus();return}
+  const ev=[{id:uid(),t:Date.now(),tipo:'rapida',u,origen:'calculadora'}];
+  if(lastCalc?.total!=null)ev[0].nota='Calculadora sugería '+fmt(lastCalc.total)+' u';
+  if(lastCalc?.hc)ev[0].hc_calc=lastCalc.hc;
+  const g=num($('dG').value);const lg=lastGlu();
+  if(g!=null&&!(lg&&lg.v===g&&Date.now()-lg.t<20*60e3))ev.push({id:uid(),t:Date.now(),tipo:'glucosa',v:g,tr:$('dTr').value||null,origen:'calculadora'});
+  $('dSave').disabled=true;
+  if(await addEvents(ev)){$('dSave').textContent='Registrada';['dHc','dG','dReal'].forEach(i=>{$(i).value='';delete $(i).dataset.touched});$('dTr').value='';$('dEj').checked=false;delete $('dFr').dataset.touched;
+    setTimeout(()=>{$('dSave').textContent='Registrar dosis';$('dSave').disabled=false;location.hash='#hoy'},1200)}else $('dSave').disabled=false});
+
+/* ---------- historial ---------- */
+function stats(n){const since=new Date();since.setHours(0,0,0,0);since.setDate(since.getDate()-n+1);
+  const ev=eventsSince(+since);const lo=num(prof.lo)||70,hi=num(prof.hi)||180;
+  const sen=sensor.filter(s=>s.t>=+since);const useSensor=sen.length>50;
+  const gl=(useSensor?sen:glucoseSince(+since)).map(e=>e.v);
+  const dayset=new Set([...ev,...sen].map(e=>dkey(new Date(e.t))));const nd=Math.max(1,dayset.size);
+  const mean=gl.length?gl.reduce((a,b)=>a+b,0)/gl.length:null;
+  const sd=gl.length>1?Math.sqrt(gl.reduce((a,b)=>a+(b-mean)**2,0)/(gl.length-1)):null;
+  let lows=0,prevLow=false;for(const s of sen){const l=s.v<lo;if(l&&!prevLow)lows++;prevLow=l}
+  return{ev,n,nd,gl,lo,hi,useSensor,avg:mean,cv:sd&&mean?sd/mean*100:null,gmi:mean?3.31+0.02392*mean:null,
+    below:gl.filter(v=>v<lo).length,inr:gl.filter(v=>v>=lo&&v<=hi).length,above:gl.filter(v=>v>hi).length,
+    hc:ev.filter(e=>e.tipo==='comida').reduce((s,e)=>s+(e.hc||0),0)/nd,
+    rap:ev.filter(e=>e.tipo==='rapida').reduce((s,e)=>s+(e.u||0),0)/nd,
+    hipos:useSensor?lows:ev.filter(e=>e.tipo==='hipo').length+gl.filter(v=>v<lo).length}}
+function renderHist(){const s=stats(+$('hDays').value);const pct=x=>s.gl.length?Math.round(x/s.gl.length*100)+' %':'--';
+  $('kpis').innerHTML=[['Tiempo en rango',pct(s.inr),s.useSensor?'según el sensor':s.gl.length+' lecturas apuntadas'],['Glucosa media',s.avg==null?'--':fmt(s.avg,0),'mg/dL'],
+    ['GMI (HbA1c estimada)',s.gmi==null?'--':fmt(s.gmi,1)+' %',s.cv==null?'':'variabilidad '+fmt(s.cv,0)+' %'],['HC al día',fmt(s.hc,0)+' g','días con datos: '+s.nd],['NovoRapid al día',fmt(s.rap)+' u',''],['Bajadas',s.hipos,s.useSensor?'episodios bajo '+s.lo:'lecturas bajas + hipos']]
+    .map(([a,b,c])=>'<div><span class="lbl" style="opacity:1;color:var(--mute)">'+esc(a)+'</span><b>'+esc(b)+'</b><span class="hint">'+esc(c)+'</span></div>').join('');
+  const t=s.gl.length||1;$('tirBar').innerHTML='<i style="width:'+s.below/t*100+'%;background:var(--bad)"></i><i style="width:'+s.inr/t*100+'%;background:var(--ok)"></i><i style="width:'+s.above/t*100+'%;background:var(--warn)"></i>';
+  $('tirTxt').textContent=s.gl.length?`Bajo ${s.lo}: ${pct(s.below)} · En rango: ${pct(s.inr)} · Sobre ${s.hi}: ${pct(s.above)}`:'Aún no hay lecturas en este periodo.';
+  const n=+$('hDays').value;const byDay={};for(const e of events){const k=dkey(new Date(e.t));(byDay[k]=byDay[k]||[]).push(e)}
+  const keys=Object.keys(byDay).sort().reverse().slice(0,n);
+  $('days').innerHTML=keys.map(k=>{const ev=byDay[k].slice().reverse();const d=new Date(k+'T12:00:00');
+    return '<div class="card"><h3>'+esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+'</h3>'+ev.map(e=>evRow(e)).join('')+'</div>'}).join('')||'<p class="hint">Sin registros todavía.</p>'}
+$('hDays').addEventListener('change',async()=>{renderHist();await loadSensor().catch(()=>{});renderHist()});
+function hourly(n){const since=Date.now()-n*864e5;const b=Array.from({length:24},()=>[]);for(const s of sensor)if(s.t>=since)b[new Date(s.t).getHours()].push(s.v);
+  return b.map((a,h)=>a.length?`${pad(h)}h: media ${Math.round(a.reduce((x,y)=>x+y,0)/a.length)}, mín ${Math.min(...a)}, máx ${Math.max(...a)}`:null).filter(Boolean).join('\n')}
+function aroundEvents(n){const since=Date.now()-n*864e5;const at=t=>{let best=null;for(const s of sensor)if(Math.abs(s.t-t)<=20*60e3&&(!best||Math.abs(s.t-t)<Math.abs(best.t-t)))best=s;return best?best.v:'?'};
+  return events.filter(e=>e.t>=since&&(e.tipo==='comida'||e.tipo==='rapida'||e.tipo==='actividad'||e.tipo==='hipo')).map(e=>`${dkey(new Date(e.t))} ${hhmm(e.t)} ${evText(e).k} ${evText(e).v}: glucosa antes ${at(e.t)}, +1h ${at(e.t+36e5)}, +2h ${at(e.t+72e5)}, +3h ${at(e.t+108e5)}`).join('\n')}
+function plain(n){const s=stats(n);let out=`Resumen de ${n} días (hasta ${new Date().toLocaleDateString('es-ES')})\n`+
+  `Tiempo en rango ${s.lo}-${s.hi}: ${s.gl.length?Math.round(s.inr/s.gl.length*100):'--'} %; bajo: ${s.gl.length?Math.round(s.below/s.gl.length*100):'--'} %; alto: ${s.gl.length?Math.round(s.above/s.gl.length*100):'--'} %.\n`+
+  `Glucosa media: ${s.avg==null?'--':Math.round(s.avg)} mg/dL. GMI: ${s.gmi==null?'--':s.gmi.toFixed(1)} %. CV: ${s.cv==null?'--':Math.round(s.cv)} %.\n`+
+  `Carbohidratos medios/día: ${Math.round(s.hc)} g. NovoRapid medio/día: ${fmt(s.rap)} u. Basal: ${prof.basal||'no indicada'}.\n\nRegistro:\n`;
+  for(const e of s.ev){const x=evText(e);out+=`${dkey(new Date(e.t))} ${hhmm(e.t)} ${x.k}: ${x.v}${e.nota?' ('+e.nota+')':''}\n`}return out}
+$('cBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain(+$('hDays').value));$('cBtn').textContent='Copiado'}catch{$('aOut').classList.remove('hidden');$('aOut').textContent=plain(+$('hDays').value)}
+  setTimeout(()=>$('cBtn').textContent='Copiar resumen',2000)});
+$('aBtn').addEventListener('click',async()=>{const o=$('aOut');o.classList.remove('hidden');
+  const n=+$('hDays').value;if(stats(n).ev.length<5&&sensor.length<200){o.textContent='Hacen falta más datos para buscar patrones. Sigue apuntando unos días.';return}
+  o.textContent='Analizando…';$('aBtn').disabled=true;
+  try{o.textContent=await askClaude(`Eres un asistente que ayuda a una mujer con diabetes tipo 1 (NovoRapid + basal), que conoce bien su diabetes, y a su marido a entender sus datos y mejorar. Lee los datos y responde en español, en texto plano sin Markdown, con frases cortas:
+1) Tres o cuatro patrones que veas (horas con subidas o bajadas, comidas que la suben, efecto del ejercicio, estrés, sueño, cambios de rutina). Cita días y horas concretos.
+2) Lo que funciona bien.
+3) Qué probaría la próxima semana.
+Si los datos sugieren que un ratio, la corrección o la basal se quedan cortos o se pasan en alguna franja, dilo claramente, con los días que lo muestran y qué ajuste probarías. Si hay pocos datos, dilo.
+
+${ctx()}
+Ratios actuales: ${JSON.stringify(prof.ratios||{})}, sensibilidad ${prof.isf||'?'}, objetivo ${prof.obj||'?'}, duración insulina activa ${prof.dia||4} h.
+
+Glucosa del sensor por hora del día:
+${hourly(n)||'sin datos del sensor'}
+
+Glucosa alrededor de comidas, dosis y ejercicio:
+${aroundEvents(n)||'sin datos'}
+
+${plain(n)}`,null,2500)}
+  catch(err){o.textContent='No se pudo hacer el análisis ahora'+(err?.message?' ('+err.message+')':'')+'.'}
+  finally{$('aBtn').disabled=false}});
+
+/* ---------- perfil ---------- */
+function fillProfile(){const p=prof;
+  FR.forEach(k=>{$('pR_'+k).value=p.ratios?.[k]??'';$('pH_'+k).value=p.horas?.[k]??DEF.horas[k]});
+  ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>$('pT_'+k).value=p.trend?.[k]??'');
+  $('pIsf').value=p.isf??'';$('pObj').value=p.obj??'';$('pDia').value=p.dia??4;$('pLo').value=p.lo??70;$('pHi').value=p.hi??180;$('pPaso').value=String(p.paso??1);
+  $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pAlim').value=p.alim??''}
+$('pSave').addEventListener('click',async()=>{
+  const p={ratios:{},horas:{},trend:{}};FR.forEach(k=>{p.ratios[k]=num($('pR_'+k).value);p.horas[k]=$('pH_'+k).value||DEF.horas[k]});
+  ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>p.trend[k]=num($('pT_'+k).value));
+  Object.assign(p,{isf:num($('pIsf').value),obj:num($('pObj').value),dia:num($('pDia').value)??4,lo:num($('pLo').value)??70,hi:num($('pHi').value)??180,paso:num($('pPaso').value)??1,
+    ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),alim:$('pAlim').value.trim()});
+  $('pSave').disabled=true;
+  const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
+  if(error)$('pMsg').textContent='No se pudo guardar.';else{prof={...DEF,...p};$('pMsg').textContent='Guardado.';calc();renderNow()}
+  $('pSave').disabled=false;setTimeout(()=>$('pMsg').textContent='',3000)});
+
+/* ---------- acceso ---------- */
+async function loadInv(){const {data}=await sb.rpc('lista_invitados');$('invList').textContent=data?.length?'Con acceso: '+data.join(', '):'…'}
+$('invGo').addEventListener('click',async()=>{const em=$('invEmail').value.trim();if(!em)return;const {error}=await sb.rpc('invitar',{p_email:em});
+  $('invMsg').textContent=error?'No se pudo: '+error.message:'Hecho. Esa persona ya puede crear su cuenta en la app con ese email.';if(!error){$('invEmail').value='';loadInv()}});
+
+/* ---------- sesión ---------- */
+let creating=false;
+$('lNew').addEventListener('click',()=>{creating=!creating;$('lGo').textContent=creating?'Crear cuenta':'Entrar';$('lNew').textContent=creating?'Ya tengo cuenta':'Crear cuenta';$('lPass').autocomplete=creating?'new-password':'current-password'});
+$('lForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('lEmail').value.trim(),password=$('lPass').value;$('lMsg').textContent='…';
+  const r=creating?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+  if(r.error){$('lMsg').textContent=creating?'No se pudo crear la cuenta: '+r.error.message:'Email o contraseña incorrectos.';return}
+  if(creating&&!r.data.session){$('lMsg').textContent='Te hemos enviado un correo para confirmar la cuenta. Ábrelo y vuelve aquí a entrar.';return}
+  $('lMsg').textContent='';start()});
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+$('sync').addEventListener('click',async()=>{$('sync').textContent='Actualizando…';await sb.functions.invoke('libre-sync',{body:{}}).catch(()=>{});await refresh()});
+
+let started=false;
+async function start(){
+  const {data:m}=await sb.rpc('es_miembro');
+  if(m!==true){$('login').classList.remove('hidden');$('lMsg').textContent='Esta cuenta todavía no tiene acceso. Pide a Javier que la autorice.';await sb.auth.signOut();return}
+  $('login').classList.add('hidden');
+  if(started)return;started=true;
+  await refresh();loadInv();
+  setInterval(refresh,60e3);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+}
+
+function renderAll(){renderNow();renderToday();if(location.hash==='#historial')renderHist();if(location.hash==='#dosis'){autoFranja();calc()}}
+fillProfile();route();renderAll();
+if(!sb){$('sync').textContent='Falta configurar';}
+else sb.auth.getSession().then(({data})=>{if(data.session)start();else $('login').classList.remove('hidden')});
+}
+</script>
+</body>
+</html>
