@@ -253,6 +253,14 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <div class="row" style="margin-top:10px"><input id="invEmail" type="email" placeholder="email@ejemplo.com" style="flex:1"><button id="invGo" class="blue" type="button">Dar acceso</button></div>
     <p class="hint" id="invMsg"></p>
   </div>
+  <div class="card">
+    <h2>Apuntar con Siri</h2>
+    <p class="hint" style="margin-top:0">Para decir "Oye Siri, apunta en Glucosa" sin abrir la app. Crea tu clave y pégala en el atajo. Solo se enseña una vez; si creas otra, la anterior deja de funcionar.</p>
+    <p class="hint" id="atEst"></p>
+    <div class="row" style="margin-top:10px"><button id="atNew" class="blue" type="button">Crear clave del atajo</button><button id="atDel" type="button" class="hidden">Desactivar</button></div>
+    <div id="atOut" class="out hidden"></div>
+    <div class="row hidden" id="atCopyRow" style="margin-top:8px"><button id="atCopyUrl" type="button">Copiar dirección</button><button id="atCopyKey" type="button">Copiar clave</button></div>
+  </div>
 </section>
 <p class="foot">Datos guardados en vuestra base de datos privada. <button id="logout" type="button" style="min-height:32px;padding:2px 10px;font-size:13px">Cerrar sesión</button></p>
 </main>
@@ -630,6 +638,21 @@ async function loadInv(){const {data}=await sb.rpc('lista_invitados');$('invList
 $('invGo').addEventListener('click',async()=>{const em=$('invEmail').value.trim();if(!em)return;const {error}=await sb.rpc('invitar',{p_email:em});
   $('invMsg').textContent=error?'No se pudo: '+error.message:'Hecho. Esa persona ya puede crear su cuenta en la app con ese email.';if(!error){$('invEmail').value='';loadInv()}});
 
+/* ---------- atajo de Siri ---------- */
+const atUrl=()=>(cfg.url||'')+'/functions/v1/atajo';
+let atKey='';
+async function loadAtajo(){const {data}=await sb.rpc('estado_atajo');const r=data&&data[0];
+  $('atEst').textContent=r?'Clave creada el '+new Date(r.creado).toLocaleDateString('es-ES')+(r.ultimo_uso?' · último uso '+new Date(r.ultimo_uso).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}):' · todavía sin usar'):'Todavía no hay clave.';
+  $('atDel').classList.toggle('hidden',!r)}
+$('atNew').addEventListener('click',async()=>{$('atNew').disabled=true;const {data,error}=await sb.rpc('crear_clave_atajo');$('atNew').disabled=false;
+  if(error){$('atEst').textContent='No se pudo crear: '+error.message;return}
+  atKey=data;$('atOut').classList.remove('hidden');$('atCopyRow').classList.remove('hidden');
+  $('atOut').textContent='Dirección:\n'+atUrl()+'\n\nClave:\n'+atKey;loadAtajo()});
+$('atDel').addEventListener('click',async()=>{await sb.rpc('borrar_clave_atajo');atKey='';$('atOut').classList.add('hidden');$('atCopyRow').classList.add('hidden');loadAtajo()});
+async function copyBtn(b,txt){try{await navigator.clipboard.writeText(txt);const o=b.textContent;b.textContent='Copiado';setTimeout(()=>b.textContent=o,1500)}catch{}}
+$('atCopyUrl').addEventListener('click',e=>copyBtn(e.currentTarget,atUrl()));
+$('atCopyKey').addEventListener('click',e=>copyBtn(e.currentTarget,atKey));
+
 /* ---------- sesión ---------- */
 let creating=false;
 $('lNew').addEventListener('click',()=>{creating=!creating;$('lGo').textContent=creating?'Crear cuenta':'Entrar';$('lNew').textContent=creating?'Ya tengo cuenta':'Crear cuenta';$('lPass').autocomplete=creating?'new-password':'current-password'});
@@ -647,7 +670,7 @@ async function start(){
   if(m!==true){$('login').classList.remove('hidden');$('lMsg').textContent='Esta cuenta todavía no tiene acceso. Pide a Javier que la autorice.';await sb.auth.signOut();return}
   $('login').classList.add('hidden');
   if(started)return;started=true;
-  await refresh();loadInv();
+  await refresh();loadInv();loadAtajo().catch(()=>{});
   setInterval(refresh,60e3);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 }
