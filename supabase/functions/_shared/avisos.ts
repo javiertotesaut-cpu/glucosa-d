@@ -1,13 +1,23 @@
 // Avisos por notificación. Se comprueban tras cada lectura del Libre (cada 5 min).
-// Secretos: VAPID_PUBLIC, VAPID_PRIVATE y VAPID_SUBJECT (mailto:...). Sin ellos no se envía nada.
+// Claves VAPID: secretos VAPID_PUBLIC, VAPID_PRIVATE y VAPID_SUBJECT o, si no están, la tabla ajustes_privados
+// (vapid_public, vapid_private, vapid_subject). Sin ellas no se envía nada.
 import webpush from "npm:web-push@3.6.7";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { correccion, fmt, hoyA, iob, LTR, madrid, num, rowAEv, TR, type Ev, type Perfil } from "./comun.ts";
 
-const PUB = Deno.env.get("VAPID_PUBLIC") ?? "";
-const PRIV = Deno.env.get("VAPID_PRIVATE") ?? "";
-const SUBJ = Deno.env.get("VAPID_SUBJECT") ?? "mailto:avisos@example.com";
-if (PUB && PRIV) webpush.setVapidDetails(SUBJ, PUB, PRIV);
+let listo = false;
+async function claves(admin: SupabaseClient) {
+  if (listo) return true;
+  let pub = Deno.env.get("VAPID_PUBLIC") ?? "", priv = Deno.env.get("VAPID_PRIVATE") ?? "", subj = Deno.env.get("VAPID_SUBJECT") ?? "";
+  if (!pub || !priv) {
+    const { data } = await admin.from("ajustes_privados").select("clave,valor").in("clave", ["vapid_public", "vapid_private", "vapid_subject"]);
+    const m = Object.fromEntries((data ?? []).map((r) => [r.clave, r.valor]));
+    pub = m.vapid_public ?? ""; priv = m.vapid_private ?? ""; subj = subj || m.vapid_subject || "";
+  }
+  listo = !!(pub && priv);
+  if (listo) webpush.setVapidDetails(subj || "https://javiertotesaut-cpu.github.io/glucosa-d/", pub, priv);
+  return listo;
+}
 
 type Aviso = { tipo: string; titulo: string; texto: string; bajada?: boolean; espera: number; url?: string };
 
@@ -15,7 +25,7 @@ type Aviso = { tipo: string; titulo: string; texto: string; bajada?: boolean; es
 const DEF = { activo: true, bajo: true, prevision: true, alto: true, altoUmbral: 200, altoMin: 60, sinComida: true, sinSensor: true, basal: true };
 
 export async function comprobarAvisos(admin: SupabaseClient) {
-  if (!PUB || !PRIV) return { enviados: 0, motivo: "sin claves VAPID" };
+  if (!(await claves(admin))) return { enviados: 0, motivo: "sin claves VAPID" };
   const ahora = Date.now();
   const [{ data: pf }, { data: lec }, { data: evs }, { data: est }, { data: subs }, { data: libre }] = await Promise.all([
     admin.from("perfil").select("datos").eq("id", 1).maybeSingle(),
