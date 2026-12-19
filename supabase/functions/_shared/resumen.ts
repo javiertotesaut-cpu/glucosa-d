@@ -3,6 +3,7 @@
 // No propone dosis ni ratios nuevos: solo cuenta lo que ha pasado.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { enviarPush } from "./avisos.ts";
+import { patronesActivos } from "./patrones_bd.ts";
 import { fmt, madrid, num, rowAEv, TZ, type Ev, type Perfil } from "./comun.ts";
 
 const KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
@@ -102,16 +103,21 @@ export async function resumenSemanal(admin: SupabaseClient, opc: { forzar?: bool
   const ev = (evs ?? []).map(rowAEv);
   const esta = estadisticas(lec, ev, ahora - 7 * DIA, ahora + 1, lo, hi);
   const ant = estadisticas(lec, ev, ahora - 14 * DIA, ahora - 7 * DIA, lo, hi);
+  // Patrones que ha encontrado la app (sección Patrones): entran en "Lo que se repite"
+  const pats = await patronesActivos(admin).catch(() => []);
+  const nuevosSemana = pats.filter((p) => new Date(p.primera).getTime() >= ahora - 7 * DIA);
+  const patsTxt = pats.map((p) => `- ${p.titulo}${new Date(p.primera).getTime() >= ahora - 7 * DIA ? " (nuevo esta semana)" : ""}: ${p.texto}`).join("\n");
   const datos = {
     enRango: esta.enRango, bajo: esta.bajo, alto: esta.alto, media: esta.media, cv: esta.cv, bajadas: esta.bajadas.length,
     antes: { enRango: ant.enRango, media: ant.media, bajadas: ant.bajadas.length }, lecturas: esta.lecturas,
+    patrones: pats.map((p) => p.clave), patronesNuevos: nuevosSemana.map((p) => p.clave),
   };
 
   const cifras = esta.lecturas
     ? `${r0(esta.enRango)} % en rango${ant.enRango != null ? ` (la anterior ${r0(ant.enRango)} %)` : ""}, media ${r0(esta.media)}, ${esta.bajadas.length} ${esta.bajadas.length === 1 ? "bajada" : "bajadas"}.`
     : "Esta semana no han llegado lecturas del sensor.";
   let titulo = "Tu semana: " + (esta.lecturas ? `${r0(esta.enRango)} % en rango` : "sin datos del sensor");
-  let aviso = cifras, texto = cifras;
+  let aviso = cifras, texto = cifras + (pats.length ? `\n\nLo que se repite:\n${pats.map((p) => `${p.titulo}. ${p.texto}`).join("\n")}` : "");
 
   if (KEY && (esta.lecturas > 50 || esta.E.length >= 5)) {
     const prompt = `Eres el asistente de la app Sintonía. Escribe el resumen semanal para una mujer con diabetes tipo 1 (NovoRapid + basal) que conoce muy bien su tratamiento${prof.nombre ? `; se llama ${prof.nombre}` : ""}. Háblale de tú, en español de España, cercano y concreto, sin dramatizar.
@@ -122,6 +128,9 @@ Esta semana (7 días hasta hoy ${semana}): ${r0(esta.enRango)} % en rango, ${r0(
 Semana anterior: ${ant.lecturas ? `${r0(ant.enRango)} % en rango, media ${r0(ant.media)}, ${ant.bajadas.length} bajadas` : "sin datos"}.
 
 ${detalle(esta, lo, hi)}
+
+Patrones que ha detectado la app contando las últimas semanas (cuéntalos en "Lo que se repite", empezando por los nuevos, con sus días; no los repitas literalmente):
+${patsTxt || "ninguno"}
 
 Responde SOLO con JSON: {"titulo": máximo 45 caracteres para la notificación, "aviso": máximo 150 caracteres con lo más importante, "texto": texto plano sin Markdown con 4 apartados separados por una línea en blanco, cada uno empezando por su nombre y dos puntos: "Cómo ha ido", "Lo que se repite", "Lo que ha ido bien", "Para fijarte esta semana". Frases cortas, 2-4 por apartado.}`;
     try {

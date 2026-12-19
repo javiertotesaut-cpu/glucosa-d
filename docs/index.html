@@ -293,6 +293,14 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .dspark path,.dspark line{vector-effect:non-scaling-stroke}
 .dspark span{position:absolute;bottom:3px;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;opacity:.6;font-variant-numeric:tabular-nums}
 #thumb{max-width:120px;max-height:120px;border-radius:16px;display:none;box-shadow:0 0 0 3px var(--bg),0 8px 20px -6px rgb(16 48 44/.35)}
+.pat{display:flex;gap:12px;align-items:flex-start;padding:14px 0 4px;border-top:1px solid var(--line)}
+.pat:first-of-type{border-top:0}
+.pat .ico{width:32px;height:32px}.pat .ico svg{width:17px;height:17px}
+.pat h3{margin:3px 0 4px;font-size:16px}.pat p{margin:0;line-height:1.5;font-size:15px}
+.pat .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:13px;color:var(--mute)}
+.pat .nuevo{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--pri-soft);color:light-dark(#0b6b5f,var(--pri))}
+.pat .meta button{min-height:0;padding:4px 10px;font-size:13px}
+.pat.sabido{opacity:.65}
 .out{white-space:pre-wrap;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);border-radius:18px;padding:14px;margin-top:12px;line-height:1.55;overflow-wrap:anywhere}
 .foot{font-size:14px;color:var(--mute);text-align:center;margin:24px 0 8px}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite}
@@ -461,6 +469,13 @@ input[type=checkbox]{accent-color:var(--pri)}
 
 <!-- HISTORIAL -->
 <section data-v="historial">
+  <div class="card" id="patBox">
+    <div class="ttl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8 12 2-2 2 2 2-3"/></svg></span><h2>Patrones</h2></div>
+    <p class="hint" id="patInfo" style="margin-top:0">La app mira sola cada 3 horas si algo se repite en las bajadas y subidas, y te avisa cuando encuentra algo nuevo.</p>
+    <div id="patLista"></div>
+    <details id="patSabidos" class="hidden" style="margin-top:10px"><summary class="hint" style="cursor:pointer"></summary><div id="patSabLista"></div></details>
+    <div class="row" style="margin-top:10px"><button id="patYa" type="button" class="ghost">Revisar ahora</button></div>
+  </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><div class="ttl" style="margin:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h2>Últimos días</h2></div>
       <div class="seg" id="hSeg" role="group" aria-label="Días a mostrar" style="flex:1 1 150px"><button type="button" data-d="7">7 días</button><button type="button" data-d="14">14 días</button><button type="button" data-d="30">30 días</button></div>
@@ -468,7 +483,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div id="tirHero"></div>
     <div class="kpis" id="kpis"></div>
     <div class="hbtns">
-      <button id="aBtn" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg>Buscar patrones</button>
+      <button id="aBtn" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg>Analizar con el asistente</button>
       <button id="cBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar resumen</span></button>
       <button id="bkBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Descargar copia de seguridad</span></button>
     </div>
@@ -568,6 +583,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <label class="sw"><input id="aComida" type="checkbox"> Subida sin comida apuntada</label>
     <label class="sw"><input id="aSensor" type="checkbox"> Sensor sin datos más de 30 min</label>
     <label class="sw"><input id="aBasal" type="checkbox"> Basal olvidada</label>
+    <label class="sw"><input id="aPatrones" type="checkbox"> Patrones nuevos (algo que se repite en bajadas o subidas)</label>
     <label class="sw"><input id="aResumen" type="checkbox"> Resumen de la semana (domingo por la tarde)</label>
     <p class="hint" id="avMsg">Los cambios se guardan solos.</p>
   </div>
@@ -636,10 +652,11 @@ let libre=null;
 
 /* ---------- navegación ---------- */
 const views=['hoy','dosis','historial','perfil'];
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
+function route(){let h=location.hash.slice(1);const pat=h==='patrones';if(pat)h='historial';const v=views.includes(h)?h:'hoy';
   document.body.className='v-'+v;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===v));document.querySelector('.tabs').style.setProperty('--i',views.indexOf(v));
-  if(v==='dosis'){autoFranja();calc()} if(v==='historial'){hAnim=true;renderHist();loadResumenes()}}
+  if(v==='dosis'){autoFranja();calc()} if(v==='historial'){hAnim=true;renderHist();loadResumenes();loadPatrones()}
+  if(pat)setTimeout(()=>$('patBox').scrollIntoView({behavior:'smooth',block:'start'}),80)}
 addEventListener('hashchange',route);
 
 /* ---------- datos ---------- */
@@ -1327,7 +1344,7 @@ Si los datos sugieren que un ratio, la corrección o la basal se quedan cortos o
 ${ctx()}
 Ratios actuales: ${JSON.stringify(prof.ratios||{})}, sensibilidad ${prof.isf||'?'}, objetivo ${prof.obj||'?'}, duración insulina activa ${prof.dia||4} h.
 
-Glucosa del sensor por hora del día:
+${pats.length?'Patrones que ya ha detectado la app (sección Patrones):\n'+pats.map(p=>'- '+p.titulo+': '+p.texto).join('\n')+'\n\n':''}Glucosa del sensor por hora del día:
 ${hourly(n)||'sin datos del sensor'}
 
 Glucosa alrededor de comidas, dosis y ejercicio:
@@ -1473,6 +1490,29 @@ $('semBox').addEventListener('click',async e=>{const b=e.target.closest('#semYa'
   try{const {data,error}=await sb.functions.invoke('libre-sync',{body:{resumen:true}});if(error||data?.error)throw new Error(data?.error||error.message);await loadResumenes()}
   catch(err){b.disabled=false;b.textContent='Ver el resumen de estos 7 días';$('semFecha').textContent='No se pudo preparar ahora'+(err?.message?' ('+err.message+')':'')+'.'}});
 
+/* ---------- patrones (los busca el servidor cada 3 horas y avisa si hay uno nuevo) ---------- */
+let pats=[],patsSab=[];
+const IC_BAJA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',IC_SUBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+async function loadPatrones(){if(!sb)return;const {data,error}=await sb.from('patrones').select('clave,tipo,titulo,texto,veces,de,primera,ultima,oculto').eq('activo',true).order('fuerza',{ascending:false});
+  if(error){$('patInfo').textContent='Los patrones aún no están activados en el servidor.';$('patYa').classList.add('hidden');return}
+  pats=(data||[]).filter(p=>!p.oculto);patsSab=(data||[]).filter(p=>p.oculto);renderPatrones()}
+function patHtml(p,sabido){const nuevo=Date.now()-new Date(p.primera).getTime()<7*864e5;
+  return '<div class="pat'+(sabido?' sabido':'')+'"><span class="ico '+(p.tipo==='bajada'?'bad':'food')+'">'+(p.tipo==='bajada'?IC_BAJA:IC_SUBE)+'</span><div style="flex:1;min-width:0">'+
+    '<h3>'+esc(p.titulo)+'</h3><p>'+esc(p.texto)+'</p><div class="meta">'+(nuevo&&!sabido?'<span class="nuevo">Nuevo</span>':'')+
+    '<span>Visto por primera vez el '+esc(new Date(p.primera).toLocaleDateString('es-ES',{day:'numeric',month:'long'}))+'</span>'+
+    '<button type="button" class="ghost" data-pat="'+esc(p.clave)+'" data-oc="'+(sabido?0:1)+'">'+(sabido?'Volver a avisarme':'Ya lo sé, no avisar')+'</button></div></div></div>'}
+function renderPatrones(){
+  $('patLista').innerHTML=pats.length?pats.map(p=>patHtml(p,false)).join(''):'<div class="out" style="margin-top:4px">Ahora mismo no veo nada que se repita. En cuanto lo haya, te llegará un aviso.</div>';
+  $('patSabidos').classList.toggle('hidden',!patsSab.length);
+  $('patSabidos').querySelector('summary').textContent=patsSab.length===1?'1 que ya conoces':patsSab.length+' que ya conoces';
+  $('patSabLista').innerHTML=patsSab.map(p=>patHtml(p,true)).join('')}
+$('patBox').addEventListener('click',async e=>{const b=e.target.closest('button[data-pat]');if(!b)return;b.disabled=true;
+  const {error}=await sb.rpc('ocultar_patron',{p_clave:b.dataset.pat,p_oculto:b.dataset.oc==='1'});if(error){b.disabled=false;return}await loadPatrones()});
+$('patYa').addEventListener('click',async()=>{const b=$('patYa');b.disabled=true;b.textContent='Revisando…';
+  try{const {data,error}=await sb.functions.invoke('libre-sync',{body:{patrones:true}});if(error||data?.error)throw new Error(data?.error||error.message);await loadPatrones()}
+  catch(err){$('patInfo').textContent='No se pudo revisar ahora'+(err?.message?' ('+err.message+')':'')+'.'}
+  finally{b.disabled=false;b.textContent='Revisar ahora'}});
+
 /* ---------- perfil ---------- */
 function fillProfile(){const p=prof;
   FR.forEach(k=>{$('pR_'+k).value=p.ratios?.[k]??'';$('pH_'+k).value=p.horas?.[k]??DEF.horas[k]});
@@ -1481,8 +1521,8 @@ function fillProfile(){const p=prof;
   $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pNombre').value=p.nombre??'';$('pNoToma').value=p.notoma??'';$('pAlim').value=p.alim??'';
   $('pBasalU').value=p.basal_u??'';$('pBasalH').value=p.basal_hora??'';
   const a={...AV,...(p.avisos||{})};$('aBajo').checked=a.bajo;$('aPrev').checked=a.prevision;$('aAlto').checked=a.alto;$('aAltoU').value=a.altoUmbral;$('aAltoM').value=a.altoMin;
-  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;$('aResumen').checked=a.resumen!==false;renderRaciones();saludo()}
-const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true,resumen:true};
+  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;$('aResumen').checked=a.resumen!==false;$('aPatrones').checked=a.patrones!==false;renderRaciones();saludo()}
+const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true,resumen:true,patrones:true};
 $('pSave').addEventListener('click',async()=>{
   const p={ratios:{},horas:{},trend:{}};FR.forEach(k=>{p.ratios[k]=num($('pR_'+k).value);p.horas[k]=$('pH_'+k).value||DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>p.trend[k]=num($('pT_'+k).value));
@@ -1491,7 +1531,7 @@ $('pSave').addEventListener('click',async()=>{
     ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),nombre:$('pNombre').value.trim(),notoma:$('pNoToma').value.trim(),alim:$('pAlim').value.trim(),
     basal_u:num($('pBasalU').value),basal_hora:$('pBasalH').value||null,
     avisos:{activo:true,bajo:$('aBajo').checked,prevision:$('aPrev').checked,alto:$('aAlto').checked,altoUmbral:num($('aAltoU').value)??200,altoMin:num($('aAltoM').value)??60,
-      sinComida:$('aComida').checked,sinSensor:$('aSensor').checked,basal:$('aBasal').checked,resumen:$('aResumen').checked}});
+      sinComida:$('aComida').checked,sinSensor:$('aSensor').checked,basal:$('aBasal').checked,resumen:$('aResumen').checked,patrones:$('aPatrones').checked}});
   $('pSave').disabled=true;
   const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
   if(error)$('pMsg').textContent='No se pudo guardar.';else{prof={...DEF,...p};$('pMsg').textContent='Guardado.';calc();renderNow();saludo()}
@@ -1609,7 +1649,7 @@ $('sonido').addEventListener('change',()=>{localStorage.setItem(SK,$('sonido').c
 $('sonidoPrueba').addEventListener('click',()=>pitido('bajo'));
 $('pushBajas').addEventListener('change',async()=>{const s=await pushSub();if(s){await sb.rpc('guardar_push',{p_sub:s.toJSON(),p_solo_bajas:$('pushBajas').checked});pushEstado()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-['aBajo','aPrev','aAlto','aAltoU','aAltoM','aComida','aSensor','aBasal','aResumen'].forEach(i=>$(i).addEventListener('change',()=>$('pSave').click()));
+['aBajo','aPrev','aAlto','aAltoU','aAltoM','aComida','aSensor','aBasal','aResumen','aPatrones'].forEach(i=>$(i).addEventListener('change',()=>$('pSave').click()));
 
 /* ---------- sesión ---------- */
 let creating=false;
