@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b7366"/><stop offset=".55" stop-color="#0e8f7e"/><stop offset="1" stop-color="#1bb09a"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="46%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="dropfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3f7f3"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect width="512" height="512" fill="url(#glow)"/>
+<rect x="36" y="268.4" width="440" height="54" rx="27" fill="url(#band)"/>
+<g transform="translate(83.2 82.1) scale(5.4)"><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M7 40C12.5 40 13.5 32 19 32S25 44.5 30 44.5S34.5 39.5 39 39.5H57" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#cut)" fill="url(#dropfill)" stroke="url(#dropfill)" stroke-width="1.6" stroke-linejoin="round" d="M32 5.5C26.5 15 13 26.5 13 39.5A19 19 0 0 0 51 39.5C51 26.5 37.5 15 32 5.5Z"/></g>
+</svg>
