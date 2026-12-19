@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
   const { data: k } = await admin.from("atajo_claves").select("hash,usuario,email").eq("hash", await sha256(clave)).maybeSingle();
   if (!k) return texto("La clave del atajo no es válida. Crea una nueva en Perfil.", 401);
   const { data: inv } = await admin.from("invitados").select("email").eq("email", k.email).maybeSingle();
-  if (!inv) return texto("Esta cuenta ya no tiene acceso a Glucosa D.", 401);
+  if (!inv) return texto("Esta cuenta ya no tiene acceso a Sintonía.", 401);
   await admin.from("atajo_claves").update({ ultimo_uso: new Date().toISOString() }).eq("hash", k.hash);
   const ahora = Date.now();
 
