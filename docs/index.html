@@ -122,6 +122,8 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .edit input,.edit select{background:var(--bg)}
 .edit .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 /* dosis */
+.dosebox{background:linear-gradient(160deg,var(--ins-soft),var(--bg) 85%);border-radius:18px;padding:14px 16px;margin:12px 0}
+.dosebox input{background:var(--bg)}
 #dRes{background:linear-gradient(160deg,var(--ins-soft),var(--bg) 70%)}
 .dose{font-size:72px;font-weight:900;line-height:1;color:var(--ins);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .steps{margin:12px 0 0;padding:0;list-style:none}
@@ -614,16 +616,44 @@ function renderReview(resumen,pregunta){
     else body='<div>'+esc(x.v)+'</div><div class="grid2" style="margin-top:6px">'+time+'</div>';
     return '<div class="edit"><div class="head"><strong>'+esc(e.tipo==='comida'?'Comida: '+e.desc:x.k)+'</strong><button type="button" data-rm="'+i+'">Quitar</button></div>'+body+'</div>'}).join('');
   const food=pending.find(e=>e.tipo==='comida');
-  h+='<div class="row"><button id="saveAll" class="pri" type="button">Guardar todo</button>'+(food?'<button id="toDose" class="blue" type="button">Calcular dosis</button>':'')+'<button id="cancelAll" type="button">Descartar</button></div>';
-  $('review').innerHTML=h;
+  const conDosis=food&&!pending.some(x=>x.tipo==='rapida');
+  h+='<div id="rvDose"></div>';
+  h+='<div class="row">'+(conDosis?'<button id="saveDose" class="ins" type="button">'+IC.rapida+'Guardar comida y dosis</button><button id="saveAll" type="button">Guardar sin dosis</button>':'<button id="saveAll" class="pri" type="button">Guardar todo</button>')+'<button id="cancelAll" type="button" class="ghost">Descartar</button></div>';
+  $('review').innerHTML=h;if(conDosis)updRvDose();
 }
+/* Dosis directamente en Hoy: usa la misma cuenta que la calculadora (ratios de Perfil) */
+let dupHoy=false;
+function quickDose(hc,gp){$('dHc').value=Math.round(hc);delete $('dReal').dataset.touched;delete $('dG').dataset.touched;delete $('dFr').dataset.touched;
+  $('dG').value='';$('dTr').value='';autoFranja();if(gp){$('dG').value=gp.v;$('dTr').value=gp.tr||''}calc();
+  return {total:lastCalc?.total??null,alerts:$('dAlerts').innerHTML,fr:$('dFr').value,g:num($('dG').value)}}
+function doseBox(d,id){
+  const head='<div class="lbl" style="opacity:1;color:var(--ins);font-weight:800">Dosis orientativa de NovoRapid</div>';
+  const sub=d.total==null?'':'<p class="hint" style="margin:2px 0 0">'+esc(d.fr)+(d.g!=null?' · glucosa '+fmt(d.g,0):' · sin glucosa actual')+'</p>';
+  if(d.total==null&&!d.alerts.includes('alert bad'))d.alerts+='<div class="alert warn">Para calcular la dosis, rellena sus ratios y su factor de sensibilidad en Perfil.</div>';
+  return '<div class="dosebox">'+head+(d.total==null?'':'<div class="dose" style="font-size:52px">'+fmt(d.total)+' <span style="font-size:20px">u</span></div>')+sub+d.alerts+
+    '<div class="row" style="margin-top:10px"><label style="flex:1;max-width:220px">Unidades que se pone<input id="'+id+'" type="number" inputmode="decimal" step="0.5" value="'+(d.total??'')+'"></label>'+
+    '<button type="button" class="ghost" data-vercuenta="1" style="align-self:flex-end">Ver la cuenta</button></div></div>'}
+function updRvDose(){const box=$('rvDose');if(!box)return;
+  const hc=pending.filter(x=>x.tipo==='comida').reduce((s,x)=>s+(x.hc||0),0);
+  box.innerHTML=doseBox(quickDose(hc,pending.find(x=>x.tipo==='glucosa')),'rvU')}
+function doseEv(u,id){const ev={id:uid(),t:Date.now(),tipo:'rapida',u,origen:'calculadora'};if(lastCalc?.total!=null)ev.nota='Calculadora sugería '+fmt(lastCalc.total)+' u';return ev}
+function dupCheck(){const dup=events.find(e=>e.tipo==='rapida'&&Math.abs(Date.now()-e.t)<20*60e3);
+  if(dup&&!dupHoy){dupHoy=true;$('review').insertAdjacentHTML('afterbegin','<div class="alert warn">Ya hay '+fmt(dup.u)+' u apuntadas a las '+hhmm(dup.t)+'. Si es otra dosis distinta, pulsa otra vez.</div>');return false}
+  dupHoy=false;return true}
 $('review').addEventListener('input',e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;const ev=pending[+i];
   if(f==='hora'){const m=/^(\d{1,2}):(\d{2})/.exec(e.target.value);if(m){const d=new Date(ev.t);d.setHours(+m[1],+m[2]);ev.t=+d}}
-  else ev[f]=num(e.target.value)});
+  else ev[f]=num(e.target.value);
+  if(f==='hc'||f==='v')updRvDose()});
 function resetSay(){pending=[];$('say').value='';$('clearPhoto').click()}
 $('review').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rm!=null){pending.splice(+b.dataset.rm,1);renderReview();return}
   if(b.id==='cancelAll'){pending=[];$('review').innerHTML='';return}
+  if(b.dataset.vercuenta){location.hash='#dosis';return}
+  if(b.id==='saveDose'){const u=num($('rvU')?.value);if(u==null){$('rvU')?.focus();return}if(!dupCheck())return;
+    b.disabled=true;const g=pending.find(x=>x.tipo==='glucosa');
+    if(await addEvents([...pending,doseEv(u)])){resetSay();$('review').innerHTML='<div class="alert info">Guardado: comida y '+fmt(u)+' u de NovoRapid.</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},3000)}else b.disabled=false;return}
+  if(b.id==='favSaveDose'){const u=num($('favU')?.value);if(u==null){$('favU')?.focus();return}if(!dupCheck())return;
+    b.disabled=true;if(await addEvents([doseEv(u)])){$('review').innerHTML='<div class="alert info">Apuntadas '+fmt(u)+' u de NovoRapid.</div>';setTimeout(()=>{$('review').innerHTML=''},3000)}else b.disabled=false;return}
   if(b.id==='toDose'){const f=pending.filter(x=>x.tipo==='comida');$('dHc').value=Math.round(f.reduce((s,x)=>s+(x.hc||0),0));
     const g=pending.find(x=>x.tipo==='glucosa');if(g){$('dG').value=g.v;$('dTr').value=g.tr||''}
     b.disabled=true;if(await addEvents(pending.filter(x=>x.tipo!=='rapida'))){resetSay();$('review').innerHTML=''}
@@ -835,9 +865,11 @@ function renderFavs(){favList=favoritas();$('favBox').classList.toggle('hidden',
   $('favs').innerHTML=favList.map((f,i)=>'<button type="button" data-fav="'+i+'">'+esc(f.desc)+'<small>'+fmt(f.hc,0)+' g</small></button>').join('')}
 $('favs').addEventListener('click',async e=>{const b=e.target.closest('button[data-fav]');if(!b)return;const f=favList[+b.dataset.fav];if(!f)return;
   b.disabled=true;const ok=await addEvents([{id:uid(),t:Date.now(),tipo:'comida',desc:f.desc,hc:f.hc,items:f.items||[],origen:'favorita'}]);
-  if(ok){$('review').innerHTML='<div class="alert info">Apuntado: '+esc(f.desc)+' ('+fmt(f.hc,0)+' g). <button type="button" id="favDose" class="blue">Calcular dosis</button></div>';
-    const g=lastGlu();$('dHc').value=f.hc;if(g&&Date.now()-g.t<20*60e3){$('dG').value=g.v;$('dTr').value=g.tr||''}}});
-$('review').addEventListener('click',e=>{if(e.target.id==='favDose'){$('review').innerHTML='';location.hash='#dosis'}});
+  if(ok){const d=quickDose(f.hc,null);
+    $('review').innerHTML='<div class="alert info">Apuntado: '+esc(f.desc)+' ('+fmt(f.hc,0)+' g).</div>'+doseBox(d,'favU')+
+      '<div class="row"><button id="favSaveDose" class="ins" type="button">'+IC.rapida+'Apuntar dosis</button><button type="button" class="ghost" data-cerrar="1">Ahora no</button></div>';
+    $('review').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('review').addEventListener('click',e=>{if(e.target.closest('[data-cerrar]'))$('review').innerHTML=''});
 
 /* ---------- micrófono dentro de la app ---------- */
 {const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
