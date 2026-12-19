@@ -150,7 +150,7 @@ label input,label select,label textarea{margin-top:6px}
 button,.btn{font:inherit;font-weight:800;font-size:16px;min-height:50px;padding:10px 18px;border-radius:16px;border:0;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s var(--ease),filter .15s,box-shadow .2s;-webkit-user-select:none;user-select:none}
 button:active,.btn:active{transform:scale(.96)}
 button svg,.btn svg{width:20px;height:20px;flex:none;stroke-width:2.3}
-button.pri,button.blue,button.ins{--c:var(--pri);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));color:var(--pri-ink);box-shadow:inset 0 1px 0 #ffffff59,inset 0 0 0 1px #ffffff14,0 8px 18px -6px color-mix(in srgb,var(--c) 60%,transparent)}
+button.pri,a.btn.pri,button.blue,button.ins{--c:var(--pri);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));color:var(--pri-ink);box-shadow:inset 0 1px 0 #ffffff59,inset 0 0 0 1px #ffffff14,0 8px 18px -6px color-mix(in srgb,var(--c) 60%,transparent)}
 button.ins{--c:var(--t-ins);color:#fff}
 button.ghost{background:transparent;box-shadow:none;color:var(--pri);padding-inline:10px}
 button.danger{background:var(--bad-soft);color:var(--bad);box-shadow:none}
@@ -165,6 +165,21 @@ button:disabled{opacity:.5;cursor:default;box-shadow:none}
 .act{flex-direction:column;min-height:74px;border-radius:18px;font-size:14px;gap:5px;line-height:1.15;text-align:center;padding:8px 6px;background:var(--soft);color:var(--ink)}
 .act svg{width:20px;height:20px;padding:8px;box-sizing:content-box;border-radius:50%;background:var(--t-pri);color:#fff;stroke-width:2.4;box-shadow:0 5px 12px -3px color-mix(in srgb,var(--t-pri) 55%,transparent)}
 .act.photo svg{background:var(--t-food);box-shadow:0 5px 12px -3px color-mix(in srgb,var(--t-food) 55%,transparent)}
+/* escáner de código de barras */
+#scan{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column}
+#scan.hidden{display:none}
+#scanV{flex:1;width:100%;min-height:0;object-fit:cover;background:#000}
+.scanmarco{position:absolute;left:0;right:0;top:0;bottom:190px;display:grid;place-items:center;pointer-events:none}
+.scanmarco i{width:min(78vw,340px);height:min(40vw,170px);border-radius:22px;box-shadow:0 0 0 2px #fff,0 0 0 100vmax rgb(0 0 0/.45)}
+.scanmarco i::after{content:"";display:block;margin:0 14px;height:2px;background:#ff5a6e;box-shadow:0 0 10px #ff5a6e;position:relative;top:50%;animation:scanl 1.6s ease-in-out infinite alternate}
+@keyframes scanl{from{transform:translateY(-55px)}to{transform:translateY(55px)}}
+.scanpie{position:relative;z-index:1;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.scanpie p{margin:0;font-weight:800;text-align:center}
+@media(prefers-reduced-motion:reduce){.scanmarco i::after{animation:none}}
+.prod{background:var(--food-soft);border-radius:18px;padding:12px 14px;margin-top:14px}
+.prod b{font-size:18px}
+.tag.f-codigo{background:var(--food-soft);color:var(--food)}
+a.btn{text-decoration:none}
 .act.mic.on{background:var(--bad-soft);color:var(--bad);flex:1 1 100%;order:1;flex-direction:row;min-height:56px;font-size:15px}
 .act.mic.on svg{background:var(--t-bad);animation:micp 1.4s ease-out infinite}
 @keyframes micp{0%{box-shadow:0 0 0 0 rgb(212 61 81/.5)}100%{box-shadow:0 0 0 14px rgb(212 61 81/0)}}
@@ -371,6 +386,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div class="acts">
       <label class="btn act photo" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
       <label class="btn act photo" for="photo" id="labelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Etiqueta</label>
+      <button id="scanBtn" class="act photo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Código de barras</button>
       <button id="mic" class="act mic hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hablar</span></button>
       <button id="go" class="act pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg><span>Interpretar</span></button>
     </div>
@@ -460,6 +476,18 @@ input[type=checkbox]{accent-color:var(--pri)}
     </div>
     <div id="aOut" class="out hidden"></div>
   </div>
+  <div class="card hidden" id="semBox">
+    <div class="ttl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h2>Resumen de la semana</h2></div>
+    <p class="hint" id="semFecha" style="margin-top:0"></p>
+    <div id="semTxt" class="out" style="margin-top:0"></div>
+    <div class="row" style="margin-top:10px"><button id="semAnt" type="button" class="ghost hidden">Semana anterior</button><button id="semSig" type="button" class="ghost hidden">Semana siguiente</button></div>
+  </div>
+  <div class="card" id="infBox">
+    <div class="ttl"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h2>Informe para la consulta</h2></div>
+    <p class="hint" style="margin-top:0">Un PDF de las últimas 2 semanas: tiempo en rango, curva media del día, bajadas y resumen de cada día. Para enseñarlo en el móvil o enviarlo por correo o WhatsApp.</p>
+    <div class="row" style="margin-top:12px"><button id="infBtn" class="blue" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>Preparar informe PDF</span></button></div>
+    <div id="infOut"></div>
+  </div>
   <div id="days"></div>
 </section>
 
@@ -519,7 +547,7 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
   <div class="card">
     <div class="ttl"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></span><h2>Sus raciones aprendidas</h2></div>
-    <p class="hint" style="margin-top:0">Cuando corrige los gramos de un alimento, la app lo recuerda y la próxima vez usa su cantidad. Con la foto de una etiqueta recuerda los hidratos de ese producto. Los hidratos de la comida casera salen de la tabla oficial española BEDCA (AESAN).</p>
+    <p class="hint" style="margin-top:0">Cuando corrige los gramos de un alimento, la app lo recuerda y la próxima vez usa su cantidad. Con la foto de una etiqueta o el código de barras recuerda los hidratos de ese producto. Los hidratos de la comida casera salen de la tabla oficial española BEDCA (AESAN).</p>
     <div id="racList"></div>
   </div>
   <div class="card">
@@ -542,6 +570,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <label class="sw"><input id="aComida" type="checkbox"> Subida sin comida apuntada</label>
     <label class="sw"><input id="aSensor" type="checkbox"> Sensor sin datos más de 30 min</label>
     <label class="sw"><input id="aBasal" type="checkbox"> Basal olvidada</label>
+    <label class="sw"><input id="aResumen" type="checkbox"> Resumen de la semana (domingo por la tarde)</label>
     <p class="hint" id="avMsg">Los cambios se guardan solos.</p>
   </div>
   <div class="card">
@@ -561,6 +590,16 @@ input[type=checkbox]{accent-color:var(--pri)}
 </section>
 <p class="foot">Datos guardados en vuestra base de datos privada. <button id="logout" type="button" class="ghost" style="min-height:36px;font-size:14px">Cerrar sesión</button></p>
 </main>
+
+<div id="scan" class="hidden" role="dialog" aria-modal="true" aria-label="Escanear código de barras">
+  <video id="scanV" playsinline muted autoplay></video>
+  <div class="scanmarco" aria-hidden="true"><i></i></div>
+  <div class="scanpie">
+    <p id="scanMsg">Apunta al código de barras del paquete</p>
+    <div class="row"><input id="scanNum" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="o escribe el número" aria-label="Número del código de barras" style="flex:1"><button id="scanBuscar" class="pri" type="button">Buscar</button></div>
+    <button id="scanCerrar" type="button" class="ghost">Cerrar</button>
+  </div>
+</div>
 
 <nav class="tabs">
   <a href="#hoy" data-t="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</a>
@@ -602,7 +641,7 @@ const views=['hoy','dosis','historial','perfil'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
   document.body.className='v-'+v;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===v));document.querySelector('.tabs').style.setProperty('--i',views.indexOf(v));
-  if(v==='dosis'){autoFranja();calc()} if(v==='historial'){hAnim=true;renderHist()}}
+  if(v==='dosis'){autoFranja();calc()} if(v==='historial'){hAnim=true;renderHist();loadResumenes()}}
 addEventListener('hashchange',route);
 
 /* ---------- datos ---------- */
@@ -879,7 +918,7 @@ async function shrink(file){const bmp=await createImageBitmap(file);const m=1280
 // Claude dice qué es y cuántos gramos; los hidratos por 100 g salen de la etiqueta, de BEDCA o, si no hay, de su estimación.
 const BEDCA=Array.isArray(window.BEDCA)?window.BEDCA:[];
 const BEDCA_ID=new Map(BEDCA.map(a=>[a[0],a]));
-const FUENTE={BEDCA:'BEDCA',etiqueta:'etiqueta',IA:'estimado por IA'};
+const FUENTE={BEDCA:'BEDCA',etiqueta:'etiqueta',codigo:'código de barras',IA:'estimado por IA'};
 const clave=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
 function alimentosPrompt(){
   const tu=Object.entries(prof.raciones||{}).map(([k,r])=>k+' = '+(r.g?fmt(r.g,0)+' g':'')+(r.hc100!=null?(r.g?', ':'')+'etiqueta '+fmt(r.hc100)+' g HC/100 g':'')).join('; ');
@@ -916,11 +955,12 @@ function itemsHtml(e,i){
 async function aprender(list){
   const r={...(prof.raciones||{})},hechos=[];
   for(const e of list){if(e.tipo!=='comida'||!e.items)continue;
-    for(const it of e.items){const corr=it.corr,etq=it.f==='etiqueta'&&it.hc100!=null;delete it.corr;delete it.rev;
+    for(const it of e.items){const corr=it.corr,etq=(it.f==='etiqueta'||it.f==='codigo')&&it.hc100!=null,cod=it.f==='codigo';delete it.corr;delete it.rev;
       if(!it.clave||!(corr||etq))continue;
       const o={...(r[it.clave]||{}),n:it.n,t:Date.now()};
       if(corr&&it.g>0){o.g=it.g;hechos.push(it.clave+': '+fmt(it.g,0)+' g')}
-      if(etq)o.hc100=it.hc100;
+      else if(cod&&it.g>0)o.g=it.g; // del código de barras recuerda la última cantidad como su ración
+      if(etq)o.hc100=it.hc100;if(it.ean)o.ean=it.ean;
       r[it.clave]=o}}
   if(!hechos.length&&JSON.stringify(r)===JSON.stringify(prof.raciones||{}))return '';
   const ks=Object.keys(r).sort((a,b)=>(r[b].t||0)-(r[a].t||0));ks.slice(300).forEach(k=>delete r[k]);
@@ -937,6 +977,78 @@ function renderRaciones(){const box=$('racList');if(!box)return;const r=prof.rac
     [r[k].g?fmt(r[k].g,0)+' g':'',r[k].hc100!=null?fmt(r[k].hc100)+' g HC/100 g':''].filter(Boolean).join(' · ')+
     ' <button type="button" class="ghost" data-olvidar="'+esc(k)+'" style="min-height:32px;padding:2px 10px;margin-left:6px">Olvidar</button></span></li>').join('')+'</ul>'
     :'<p class="hint" style="margin:0">Todavía nada. Cuando corrijas los gramos de un alimento o hagas foto de una etiqueta, aparecerá aquí.</p>'}
+
+/* ---------- código de barras: Open Food Facts (base mundial y gratuita) + sus productos guardados ---------- */
+let eanPend=null,scanStream=null,scanVivo=false,scanProd=null;
+function cargarJs(src,glob){return window[glob]?Promise.resolve(window[glob]):new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>window[glob]?ok(window[glob]):ko(new Error(glob));sc.onerror=()=>ko(new Error('No se pudo cargar '+src));document.head.appendChild(sc)})}
+const eanOk=c=>{if(!/^\d{8}$|^\d{12,14}$/.test(c))return false;const d=c.split('').map(Number),k=d.pop();let s=0;d.reverse().forEach((x,i)=>s+=x*(i%2?1:3));return (10-s%10)%10===k};
+async function abrirEscaner(){eanPend=null;$('scan').classList.remove('hidden');$('scanMsg').textContent='Apunta al código de barras del paquete';$('scanNum').value='';
+  try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('sin cámara');
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    const v=$('scanV');v.srcObject=scanStream;await v.play().catch(()=>{});scanVivo=true;leerCodigo()}
+  catch{$('scanMsg').textContent='No puedo usar la cámara. Escribe el número que hay debajo de las barras.';$('scanNum').focus()}}
+function cerrarEscaner(){scanVivo=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}$('scanV').srcObject=null;$('scan').classList.add('hidden')}
+async function leerCodigo(){
+  const v=$('scanV'),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let det=null,zx=null,rd=null;
+  if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']})}catch{}}
+  if(!det){try{zx=await cargarJs('vendor/zxing.min.js','ZXing');rd=new zx.MultiFormatReader();const h=new Map();
+    h.set(zx.DecodeHintType.POSSIBLE_FORMATS,[zx.BarcodeFormat.EAN_13,zx.BarcodeFormat.EAN_8,zx.BarcodeFormat.UPC_A,zx.BarcodeFormat.UPC_E]);h.set(zx.DecodeHintType.TRY_HARDER,true);rd.setHints(h)}
+    catch{$('scanMsg').textContent='No se pudo cargar el lector. Escribe el número que hay debajo de las barras.';return}}
+  let ultimo='',veces=0;
+  while(scanVivo){await new Promise(r=>setTimeout(r,det?150:250));if(!scanVivo||v.readyState<2||!v.videoWidth)continue;
+    // solo la franja central, donde está el recuadro
+    const w=v.videoWidth,h=v.videoHeight,cw=Math.round(w*.8),ch=Math.round(h*.4);c.width=Math.min(cw,900);c.height=Math.round(ch*c.width/cw);
+    x.drawImage(v,(w-cw)/2,(h-ch)/2,cw,ch,0,0,c.width,c.height);let code=null;
+    try{if(det){const r=await det.detect(c);code=r[0]?.rawValue||null}
+      else{const lum=new zx.HTMLCanvasElementLuminanceSource(c);code=rd.decodeWithState(new zx.BinaryBitmap(new zx.HybridBinarizer(lum))).getText()}}catch{}
+    if(!code||!eanOk(code)){continue}
+    if(code===ultimo)veces++;else{ultimo=code;veces=1}
+    if(veces>=2){try{navigator.vibrate?.(60)}catch{}cerrarEscaner();buscarCodigo(code);return}}}
+$('scanBtn').addEventListener('click',abrirEscaner);
+$('scanCerrar').addEventListener('click',cerrarEscaner);
+$('scanBuscar').addEventListener('click',()=>{const c=$('scanNum').value.replace(/\D/g,'');if(!eanOk(c)){$('scanMsg').textContent='Ese número no parece un código de barras. Revísalo.';return}cerrarEscaner();buscarCodigo(c)});
+$('scanNum').addEventListener('keydown',e=>{if(e.key==='Enter')$('scanBuscar').click()});
+async function buscarCodigo(code){
+  const r=prof.raciones||{},k=Object.keys(r).find(k=>r[k].ean===code);
+  if(k&&r[k].hc100!=null){mostrarProducto({ean:code,n:r[k].n||k,clave:k,hc100:r[k].hc100,su:r[k].g||null,f:'etiqueta'});return}
+  $('review').innerHTML='<div class="alert info">Buscando el producto…</div>';$('review').scrollIntoView({behavior:'smooth',block:'start'});
+  let p=null;
+  try{const res=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,product_name_es,brands,quantity,product_quantity,product_quantity_unit,serving_size,serving_quantity,nutriments');
+    const j=await res.json().catch(()=>({}));p=j.status===1?j.product:null}
+  catch{$('review').innerHTML='<div class="alert bad">Sin conexión para buscar el producto. Prueba otra vez o haz foto a la etiqueta.</div>'+botonEtiqueta(code,'');return}
+  const nombre=p?[(p.product_name_es||p.product_name||'').trim(),(p.brands||'').split(',')[0].trim()].filter(Boolean).join(' · '):'';
+  const hc=num(p?.nutriments?.carbohydrates_100g);
+  if(!p||hc==null){
+    $('review').innerHTML='<div class="alert warn">'+(p?esc((nombre||'Este producto')+' está en la base, pero sin los hidratos.'):'No encuentro este producto en la base de datos (código '+esc(code)+').')+
+      ' Haz una foto a la tabla nutricional y la app lo recordará para la próxima vez.</div>'+botonEtiqueta(code,nombre);return}
+  const ml=/ml|cl|l$/i.test(p.product_quantity_unit||'')||/\d\s*(ml|cl|l)\b/i.test(p.quantity||'');
+  const ya=k?r[k]:null;
+  mostrarProducto({ean:code,n:nombre||'Producto '+code,clave:k||clave(nombre||code),hc100:hc,su:ya?.g||null,f:'codigo',bebida:ml&&hc>=4,
+    rac:num(p.serving_quantity),racTxt:p.serving_size||'',paq:num(p.product_quantity),paqTxt:p.quantity||''})}
+function botonEtiqueta(code,nombre){eanPend=code;scanProd=null;if(nombre&&!$('say').value.trim())$('say').value=nombre+': ';return '<div class="row"><button type="button" class="act photo" id="scanEtq" style="flex:1 1 100%;flex-direction:row;min-height:56px">'+
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Hacer foto a la etiqueta</button></div>'+
+  '<p class="hint">Después escribe arriba cuánto has tomado (por ejemplo "un yogur", "3 galletas" o "40 g") y pulsa Interpretar.</p>'}
+function mostrarProducto(p){scanProd=p;const u=p.bebida?'ml':'g';
+  const op=[];if(p.su)op.push(['Su ración',p.su]);if(p.rac){const rt=(p.racTxt||'').replace(/\s*\([^)]*\)\s*$/,'').trim();op.push(['Ración de la etiqueta'+(rt&&!/^[\d.,]+\s*(g|ml)$/i.test(rt)?' ('+rt+')':''),p.rac])}
+  if(p.paq&&p.paq!==p.rac){op.push(['Paquete entero',p.paq]);if(p.paq>=40)op.push(['Medio paquete',Math.round(p.paq/2)])}
+  $('review').innerHTML='<div class="prod"><b>'+esc(p.n)+'</b><div class="hint" style="margin:4px 0 0">'+fmt(p.hc100)+' g de hidratos por 100 '+u+' · <span class="tag f-'+(p.f==='etiqueta'?'tu':'codigo')+'">'+(p.f==='etiqueta'?'guardado por ti':'Open Food Facts')+'</span></div>'+
+    '<h3 style="margin:12px 0 6px">¿Cuánto has tomado?</h3>'+(op.length?'<div class="chips" style="margin-top:0">'+op.map(([t,g])=>'<button type="button" data-scang="'+g+'">'+esc(t)+'<small>'+fmt(g,0)+' '+u+'</small></button>').join('')+'</div>':'')+
+    '<div class="row" style="margin-top:10px"><label style="flex:1">'+(p.bebida?'Mililitros':'Gramos')+'<input id="scanG" type="number" inputmode="decimal" value="'+(p.su||'')+'"></label>'+
+    '<span id="scanHc" style="align-self:flex-end;font-weight:800;padding-bottom:12px"></span></div>'+
+    '<div class="row" style="margin-top:10px"><button id="scanAdd" class="pri" type="button">Añadir a la comida</button><button id="scanNo" type="button" class="ghost">Cancelar</button></div></div>';
+  scanHc();$('review').scrollIntoView({behavior:'smooth',block:'start'})}
+function scanHc(){const g=num($('scanG')?.value);if($('scanHc'))$('scanHc').textContent=g!=null&&scanProd?'= '+fmt(g*scanProd.hc100/100,0)+' g HC':''}
+$('review').addEventListener('input',e=>{if(e.target.id==='scanG')scanHc()});
+$('review').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.scang){$('scanG').value=b.dataset.scang;scanHc();return}
+  if(b.id==='scanNo'){scanProd=null;if(pending.length)renderReview();else $('review').innerHTML='';return}
+  if(b.id==='scanEtq'){fotoModo='etiqueta';$('photo').click();return}
+  if(b.id==='scanAdd'){const g=num($('scanG').value),p=scanProd;if(!g||!p){$('scanG').focus();return}
+    const it={n:p.n,clave:p.clave,g:Math.round(g),hc100:p.hc100,hc:g*p.hc100/100,f:p.f,ean:p.ean};if(p.f==='etiqueta')it.tu=true;if(p.bebida)it.bebida=true;
+    let c=pending.find(x=>x.tipo==='comida');
+    if(c){c.items=[...(c.items||[]),it];c.hc=c.items.reduce((s,x)=>s+x.hc,0);c.desc=c.desc?c.desc+' + '+p.n:p.n}
+    else pending.push({id:uid(),t:Date.now(),tipo:'comida',origen:'codigo',desc:p.n,items:[it],hc:it.hc,conf:'',sup:''});
+    scanProd=null;renderReview('Producto escaneado: '+p.n+'. Si has tomado algo más, vuelve a escanear o cuéntalo arriba.',null)}});
 
 /* ---------- interpretar ---------- */
 function ctx(){return 'Perfil: rango '+(prof.lo||70)+'-'+(prof.hi||180)+' mg/dL. Insulina rápida: NovoRapid. Basal: '+(prof.basal||'no indicada')+
@@ -984,7 +1096,8 @@ function toEvent(e){const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec(e.hora|
   switch(e.tipo){
     case 'glucosa':o.v=num(e.v);o.tr=TR[e.tr]?e.tr:null;if(o.v==null)return null;break;
     case 'rapida':case 'basal':o.u=num(e.u);if(o.u==null)return null;break;
-    case 'comida':o.desc=String(e.desc||'');o.items=(e.items||[]).map(resolverItem);o.hc=o.items.length?o.items.reduce((s,i)=>s+i.hc,0):num(e.hc)||0;o.conf=String(e.conf||'');o.sup=String(e.sup||'');if(o.items.some(i=>i.f==='etiqueta'))o.origen='etiqueta';break;
+    case 'comida':o.desc=String(e.desc||'');o.items=(e.items||[]).map(resolverItem);o.hc=o.items.length?o.items.reduce((s,i)=>s+i.hc,0):num(e.hc)||0;o.conf=String(e.conf||'');o.sup=String(e.sup||'');if(o.items.some(i=>i.f==='etiqueta'))o.origen='etiqueta';
+      if(eanPend&&fotoModo==='etiqueta'){const it=o.items.find(i=>i.f==='etiqueta');if(it)it.ean=eanPend}break;
     case 'hipo':o.hc=num(e.hc)||15;break;
     case 'actividad':o.desc=String(e.desc||'');o.min=num(e.min);o.km=num(e.km);o.int=e.int?String(e.int):null;break;
     case 'nota':o.cat=String(e.cat||'otro');o.texto=String(e.texto||'');break;
@@ -1039,10 +1152,10 @@ $('review').addEventListener('input',e=>{const i=e.target.dataset.i,f=e.target.d
   if(f==='hora'){const m=/^(\d{1,2}):(\d{2})/.exec(e.target.value);if(m){const d=new Date(ev.t);d.setHours(+m[1],+m[2]);ev.t=+d}}
   else ev[f]=num(e.target.value);
   if(f==='hc'||f==='v')updRvDose()});
-function resetSay(){pending=[];$('say').value='';$('clearPhoto').click()}
+function resetSay(){pending=[];eanPend=null;$('say').value='';$('clearPhoto').click()}
 $('review').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rm!=null){pending.splice(+b.dataset.rm,1);renderReview();return}
-  if(b.id==='cancelAll'){pending=[];$('review').innerHTML='';return}
+  if(b.id==='cancelAll'){pending=[];eanPend=null;$('review').innerHTML='';return}
   if(b.dataset.vercuenta){location.hash='#dosis';return}
   if(b.id==='saveDose'){const u=num($('rvU')?.value);if(u==null){$('rvU')?.focus();return}if(!revCheck()||!dupCheck())return;
     b.disabled=true;const lista=[...pending];const ap=await aprender(lista);
@@ -1226,6 +1339,142 @@ ${plain(n)}`,null,2500)}
   catch(err){o.textContent='No se pudo hacer el análisis ahora'+(err?.message?' ('+err.message+')':'')+'.'}
   finally{$('aBtn').disabled=false}});
 
+/* ---------- informe para la consulta (PDF de 14 días) ---------- */
+// Se dibuja en el propio móvil con jsPDF (sin enviar datos a ningún sitio). Texto en Helvetica: sin símbolos fuera de Latin-1.
+async function datosInforme(dias=14){
+  const fin=Date.now(),ini=new Date();ini.setHours(0,0,0,0);ini.setDate(ini.getDate()-dias+1);
+  let L=sensor.filter(p=>p.t>=+ini);
+  if(sb&&(!sensor.length||sensor[0].t>+ini+36e5)){let out=[];
+    for(let p=0;p<12;p++){const {data,error}=await sb.from('lecturas').select('t,v').gte('t',ini.toISOString()).order('t').range(p*1000,p*1000+999);
+      if(error)throw error;out=out.concat(data);if(data.length<1000)break}
+    L=out.map(r=>({t:new Date(r.t).getTime(),v:r.v}))}
+  const ev=events.filter(e=>e.t>=+ini&&e.t<=fin);
+  const lo=num(prof.lo)||70,hi=num(prof.hi)||180,V=L.map(p=>p.v),n=V.length;
+  const media=n?V.reduce((a,b)=>a+b,0)/n:null,sd=n>1?Math.sqrt(V.reduce((a,b)=>a+(b-media)**2,0)/(n-1)):null;
+  const banda=[['Muy bajo','menos de 54',v=>v<54,'#9b1c2e'],['Bajo','54 a '+(lo-1),v=>v>=54&&v<lo,'#e0566a'],['En rango',lo+' a '+hi,v=>v>=lo&&v<=hi,'#1f9d55'],
+    ['Alto',(hi+1)+' a 250',v=>v>hi&&v<=250,'#f2b632'],['Muy alto','más de 250',v=>v>250,'#d97706']].map(([k,r,f,c])=>({k,r,c,p:n?V.filter(f).length/n*100:0}));
+  // cobertura: tramos de 15 min con alguna lectura
+  const slots=new Set(L.map(p=>Math.floor(p.t/9e5))),cob=Math.min(100,slots.size/((fin-+ini)/9e5)*100);
+  // bajadas: lecturas seguidas bajo el rango; si vuelve a bajar en menos de 15 min es la misma
+  const baj=[];let cur=null;
+  for(const p of L){if(p.v<lo){if(cur&&p.t-cur.fin<=15*60e3){cur.fin=p.t;if(p.v<cur.min)cur.min=p.v}else{cur={ini:p.t,fin:p.t,min:p.v};baj.push(cur)}}}
+  for(const b of baj){const h=ev.find(e=>e.tipo==='hipo'&&e.t>=b.ini-30*60e3&&e.t<=b.fin+30*60e3);if(h)b.hc=h.hc}
+  // curva media del día: percentiles cada 30 min
+  const bins=Array.from({length:48},()=>[]);for(const p of L){const d=new Date(p.t);bins[d.getHours()*2+(d.getMinutes()>=30?1:0)].push(p.v)}
+  const pc=(a,q)=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*q,f=Math.floor(i);return s[f]+(s[Math.min(f+1,s.length-1)]-s[f])*(i-f)};
+  const agp=bins.map((_,i)=>{const a=[-1,0,1].flatMap(o=>bins[(i+o+48)%48]);return a.length>=6?[.05,.25,.5,.75,.95].map(q=>pc(a,q)):null});
+  // día a día
+  const diasL=[];for(let d=new Date(+ini);+d<=fin;d.setDate(d.getDate()+1)){const a=+d,b=a+864e5,S=L.filter(p=>p.t>=a&&p.t<b).map(p=>p.v),E=ev.filter(e=>e.t>=a&&e.t<b);
+    diasL.push({d:new Date(a),n:S.length,media:S.length?S.reduce((x,y)=>x+y,0)/S.length:null,inr:S.length?S.filter(v=>v>=lo&&v<=hi).length/S.length*100:null,bajo:S.length?S.filter(v=>v<lo).length/S.length*100:null,
+      baj:baj.filter(x=>x.ini>=a&&x.ini<b).length,hc:E.filter(e=>e.tipo==='comida').reduce((s,e)=>s+(e.hc||0),0),rap:E.filter(e=>e.tipo==='rapida').reduce((s,e)=>s+(e.u||0),0),
+      bas:E.filter(e=>e.tipo==='basal').reduce((s,e)=>s+(e.u||0),0),com:E.filter(e=>e.tipo==='comida').length})}
+  const conReg=diasL.filter(x=>x.com||x.rap);
+  return {ini:+ini,fin,dias,lo,hi,n,media,sd,cv:sd&&media?sd/media*100:null,gmi:media?3.31+0.02392*media:null,banda,cob,baj,agp,diasL,
+    hc:conReg.length?conReg.reduce((s,x)=>s+x.hc,0)/conReg.length:null,rap:conReg.length?conReg.reduce((s,x)=>s+x.rap,0)/conReg.length:null,nReg:conReg.length,
+    hipos:ev.filter(e=>e.tipo==='hipo').length}}
+async function informePDF(D){
+  const {jsPDF}=await cargarJs('vendor/jspdf.umd.min.js','jspdf');
+  const doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=14,CW=W-2*M;
+  const hex=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+  const fill=c=>doc.setFillColor(...hex(c)),stroke=c=>doc.setDrawColor(...hex(c)),ink=c=>doc.setTextColor(...hex(c));
+  const T=(t,x,y,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10);ink(o.c||'#14302c');doc.text(String(t),x,y,{align:o.a||'left',maxWidth:o.w})};
+  const fecha=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  const dCorta=d=>d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
+  const pct=x=>x==null?'--':(x>0&&x<1?'<1':Math.round(x))+' %';
+  const hm=p=>{const m=Math.round(p/100*1440);return m<60?m+' min/día':Math.floor(m/60)+' h '+pad(m%60)+' min/día'};
+  // cabecera
+  fill('#0e8f7e');doc.rect(0,0,W,30,'F');
+  T('Sintonía · Informe de glucosa',M,13,{s:17,b:1,c:'#ffffff'});
+  T((prof.nombre?prof.nombre+' · ':'')+'del '+fecha(D.ini)+' al '+fecha(D.fin)+' ('+D.dias+' días)',M,21,{s:10.5,c:'#e1f4f1'});
+  T('Preparado el '+fecha(Date.now()),W-M,21,{s:9,c:'#e1f4f1',a:'right'});
+  // fichas
+  let y=38;const fichas=[['Tiempo en rango',pct(D.banda[2].p),D.lo+'-'+D.hi+' mg/dL'],['Glucosa media',D.media==null?'--':Math.round(D.media)+'',"mg/dL"],
+    ['GMI (HbA1c estimada)',D.gmi==null?'--':fmt(D.gmi,1)+' %',''],['Variabilidad (CV)',D.cv==null?'--':Math.round(D.cv)+' %','objetivo 36 % o menos'],
+    ['Bajadas',String(D.baj.length),'episodios bajo '+D.lo],['Datos del sensor',pct(D.cob),'del tiempo']];
+  const fw=(CW-5*3)/6;fichas.forEach(([a,b,c],i)=>{const x=M+i*(fw+3);fill('#f1f6f5');doc.roundedRect(x,y,fw,24,2.5,2.5,'F');
+    T(a,x+3,y+5.5,{s:7,c:'#5b7370',w:fw-5});T(b,x+3,y+16,{s:15,b:1,c:i===0?'#0e8f7e':i===4&&D.baj.length?'#d43d51':'#14302c'});T(c,x+3,y+21,{s:6.5,c:'#5b7370',w:fw-5})});
+  // tiempo en rangos
+  y=72;T('Tiempo en cada rango',M,y,{s:12,b:1});y+=4;
+  let x=M;const bw=CW*.42;for(const b of D.banda){const w=bw*b.p/100;if(w>0){fill(b.c);doc.rect(x,y,w,8,'F')}x+=w}
+  if(!D.n){fill('#dfe9e7');doc.rect(M,y,bw,8,'F')}
+  let ly=y+2;const lx=M+bw+8;for(const b of [...D.banda].reverse()){fill(b.c);doc.roundedRect(lx,ly-2.6,3,3,.6,.6,'F');
+    T(b.k+' ('+b.r+')',lx+5,ly,{s:8.5});T(pct(b.p),lx+58,ly,{s:8.5,b:1,a:'right'});T(b.p?hm(b.p):'',lx+62,ly,{s:7.5,c:'#5b7370'});ly+=5.2}
+  T('Objetivos habituales: más del 70 % en rango, menos del 4 % bajo 70 y menos del 1 % bajo 54.',M,y+14,{s:7.5,c:'#5b7370',w:bw});
+  // curva media del día
+  y=112;T('Curva media del día',M,y,{s:12,b:1});T('Mediana y rangos de las lecturas de los '+D.dias+' días, por hora',M+46,y,{s:8,c:'#5b7370'});
+  const gx=M+10,gy=y+5,gw=CW-12,gh=62,vmax=350,Y=v=>gy+gh-(Math.min(vmax,Math.max(40,v))-40)/(vmax-40)*gh,X=i=>gx+(i+.5)/48*gw;
+  fill('#e3f6eb');doc.rect(gx,Y(D.hi),gw,Y(D.lo)-Y(D.hi),'F');
+  stroke('#dfe9e7');doc.setLineWidth(.2);for(const v of [54,D.lo,D.hi,250]){stroke(v===D.lo||v===D.hi?'#1f9d55':'#c9d6d3');doc.line(gx,Y(v),gx+gw,Y(v));T(String(v),gx-2,Y(v)+1.2,{s:7,c:'#5b7370',a:'right'})}
+  for(let h=0;h<=24;h+=3){const xx=gx+h/24*gw;stroke('#dfe9e7');doc.line(xx,gy,xx,gy+gh);T(pad(h%24)+':00',xx,gy+gh+4,{s:7,c:'#5b7370',a:'center'})}
+  const tramos=[];let tr=[];D.agp.forEach((a,i)=>{if(a)tr.push([i,a]);else if(tr.length){tramos.push(tr);tr=[]}});if(tr.length)tramos.push(tr);
+  const poli=(pts,c)=>{if(pts.length<3)return;fill(c);const d=pts.slice(1).map((p,i)=>[p[0]-pts[i][0],p[1]-pts[i][1]]);doc.lines(d,pts[0][0],pts[0][1],[1,1],'F',true)};
+  for(const t of tramos){const up=(q)=>t.map(([i,a])=>[X(i),Y(a[q])]);
+    poli([...up(4),...up(0).reverse()],'#cfe9e4');poli([...up(3),...up(1).reverse()],'#7ccabd');
+    stroke('#0b6b5f');doc.setLineWidth(.7);const m=up(2);for(let k=1;k<m.length;k++)doc.line(m[k-1][0],m[k-1][1],m[k][0],m[k][1])}
+  if(!tramos.length)T('Aún no hay suficientes lecturas del sensor.',gx+gw/2,gy+gh/2,{s:10,c:'#5b7370',a:'center'});
+  const lg=[['#cfe9e4','5-95 % de las lecturas'],['#7ccabd','25-75 %'],['#0b6b5f','Mediana'],['#e3f6eb','Su rango']];
+  lg.forEach(([c,t],i)=>{const xx=gx+i*42;fill(c);doc.rect(xx,gy+gh+7,6,2.6,'F');T(t,xx+8,gy+gh+9.3,{s:7.5})});
+  // tratamiento
+  y=gy+gh+20;T('Tratamiento y comidas',M,y,{s:12,b:1});y+=6;
+  const rat=FR.map(k=>prof.ratios?.[k]!=null?k+' '+fmt(prof.ratios[k]):null).filter(Boolean).join(' · ');
+  const filas=[['Hidratos al día (media)',D.hc==null?'--':Math.round(D.hc)+' g'+(D.nReg<D.dias?' ('+D.nReg+' días con registros)':'')],['NovoRapid al día (media)',D.rap==null?'--':fmt(D.rap)+' u'],
+    ['Basal',prof.basal||(prof.basal_u?fmt(prof.basal_u)+' u':'--')],['Hipos tratadas apuntadas',String(D.hipos)],
+    ['Ratios (g de HC por unidad)',rat||'--'],['Sensibilidad · objetivo',(prof.isf?fmt(prof.isf)+' mg/dL por unidad':'--')+(prof.obj?' · objetivo '+fmt(prof.obj,0)+' mg/dL':'')]];
+  filas.forEach(([a,b],i)=>{const xx=M+(i%2)*(CW/2),yy=y+Math.floor(i/2)*7;T(a,xx,yy,{s:8.5,c:'#5b7370'});T(b,xx+46,yy,{s:8.5,b:1,w:CW/2-48})});
+  T('Página 1 de 2',W-M,290,{s:7.5,c:'#5b7370',a:'right'});T('Datos del sensor FreeStyle Libre (LibreLinkUp) y registros de la app Sintonía.',M,290,{s:7.5,c:'#5b7370'});
+  // ---- página 2
+  doc.addPage();fill('#0e8f7e');doc.rect(0,0,W,14,'F');T('Sintonía · '+(prof.nombre?prof.nombre+' · ':'')+fecha(D.ini)+' - '+fecha(D.fin),M,9,{s:10,b:1,c:'#ffffff'});
+  y=24;T('Día a día',M,y,{s:12,b:1});y+=6;
+  const cols=[['Día',M,'left'],['Media',M+42,'right'],['En rango',M+62,'right'],['Bajo',M+78,'right'],['Bajadas',M+96,'right'],['Hidratos',M+120,'right'],['NovoRapid',M+144,'right'],['Basal',M+162,'right'],['Lecturas',M+CW,'right']];
+  cols.forEach(([t,xx,a])=>T(t,xx,y,{s:8,b:1,c:'#5b7370',a}));y+=2;stroke('#c9d6d3');doc.setLineWidth(.3);doc.line(M,y,M+CW,y);y+=4.6;
+  for(const d of [...D.diasL].reverse()){const v=[dCorta(d.d),d.media==null?'--':Math.round(d.media),d.inr==null?'--':pct(d.inr),d.bajo==null?'--':pct(d.bajo),d.baj||'-',d.hc?Math.round(d.hc)+' g':'-',d.rap?fmt(d.rap)+' u':'-',d.bas?fmt(d.bas)+' u':'-',d.n||'-'];
+    if(d.inr!=null){fill(d.inr>=70?'#e3f6eb':d.inr>=50?'#fdf1de':'#fde8eb');doc.roundedRect(M+49,y-3.4,15,4.6,1,1,'F')}
+    cols.forEach(([,xx,a],i)=>T(v[i],xx,y,{s:8.5,a,b:i===2,c:i===4&&d.baj?'#d43d51':'#14302c'}));y+=6}
+  y+=4;T('Bajadas',M,y,{s:12,b:1});T('Lecturas del sensor por debajo de '+D.lo+' mg/dL',M+22,y,{s:8,c:'#5b7370'});y+=6;
+  if(!D.baj.length)T('No hubo bajadas en estas dos semanas.',M,y,{s:9});
+  else{const bc=[['Día',M,'left'],['Hora',M+44,'left'],['Duración',M+70,'right'],['Mínimo',M+94,'right'],['Apuntado',M+104,'left']];
+    bc.forEach(([t,xx,a])=>T(t,xx,y,{s:8,b:1,c:'#5b7370',a}));y+=2;doc.line(M,y,M+CW,y);y+=4.6;
+    const porHora=Array(24).fill(0);D.baj.forEach(b=>porHora[new Date(b.ini).getHours()]++);
+    for(const b of [...D.baj].reverse()){if(y>272){T('… y '+(D.baj.length-D.baj.indexOf(b))+' más.',M,y,{s:8.5,c:'#5b7370'});break}
+      const min=Math.max(5,Math.round((b.fin-b.ini)/60e3)+5);
+      T(dCorta(new Date(b.ini)),M,y,{s:8.5});T(hhmm(b.ini),M+44,y,{s:8.5});T('~'+min+' min',M+70,y,{s:8.5,a:'right'});T(b.min+' mg/dL',M+94,y,{s:8.5,b:1,a:'right',c:b.min<54?'#9b1c2e':'#d43d51'});
+      T(b.hc?'tomó '+fmt(b.hc,0)+' g de HC':'',M+104,y,{s:8.5,c:'#5b7370'});y+=5.4}
+    const fr=[['madrugada (0-6 h)',0,6],['mañana (6-12 h)',6,12],['tarde (12-18 h)',12,18],['noche (18-24 h)',18,24]].map(([k,a,b])=>[k,porHora.slice(a,b).reduce((s,x)=>s+x,0)]).filter(x=>x[1]);
+    if(y<278)T('Por franja: '+fr.map(([k,n])=>k+' '+n).join(' · '),M,y+2,{s:8.5,c:'#5b7370',w:CW})}
+  T('Página 2 de 2',W-M,290,{s:7.5,c:'#5b7370',a:'right'});
+  return doc}
+let infUrl=null;
+$('infBtn').addEventListener('click',async()=>{const b=$('infBtn'),o=$('infOut');b.disabled=true;b.lastChild.textContent='Preparando…';o.innerHTML='';
+  try{const D=await datosInforme(14);if(!D.n&&!events.length){o.innerHTML='<p class="hint">Todavía no hay datos para el informe.</p>';return}
+    const doc=await informePDF(D),nombre='Sintonia-informe-'+dkey(new Date())+'.pdf',blob=doc.output('blob');
+    if(infUrl)URL.revokeObjectURL(infUrl);infUrl=URL.createObjectURL(blob);const file=new File([blob],nombre,{type:'application/pdf'});
+    const share=navigator.canShare&&navigator.canShare({files:[file]});
+    o.innerHTML='<div class="alert info">Informe listo: '+(D.n?pct0(D.banda[2].p)+' en rango, ':'')+D.baj.length+' bajadas en 14 días.</div><div class="row">'+
+      (share?'<button id="infShare" class="pri" type="button">Enviar o guardar</button>':'')+'<a class="btn'+(share?'':' pri')+'" href="'+infUrl+'" target="_blank" rel="noopener" download="'+nombre+'">Ver PDF</a></div>';
+    if(share)$('infShare').onclick=()=>navigator.share({files:[file],title:'Informe de glucosa'}).catch(()=>{})}
+  catch(err){o.innerHTML='<div class="alert bad">'+esc('No se pudo preparar el informe'+(err?.message?' ('+err.message+')':'')+'.')+'</div>'}
+  finally{b.disabled=false;b.lastChild.textContent='Preparar informe PDF'}});
+const pct0=x=>Math.round(x)+' %';
+
+/* ---------- resumen de la semana (lo prepara el servidor el domingo por la tarde) ---------- */
+let resus=[],resuI=0;
+async function loadResumenes(){if(!sb)return;const {data,error}=await sb.from('resumenes').select('semana,titulo,texto').not('texto','is',null).order('semana',{ascending:false}).limit(12);
+  if(error)return;resus=data||[];resuI=0;renderResumen()}
+function renderResumen(){const box=$('semBox'),r=resus[resuI];box.classList.remove('hidden');
+  if(!r){$('semFecha').textContent='Cada domingo por la tarde te llega un aviso con cómo ha ido la semana y lo que se repite. Si no quieres esperar:';
+    $('semTxt').classList.add('hidden');$('semAnt').classList.add('hidden');$('semSig').classList.add('hidden');
+    if(!$('semYa'))$('semFecha').insertAdjacentHTML('afterend','<div class="row" id="semYaRow"><button id="semYa" class="blue" type="button">Ver el resumen de estos 7 días</button></div>');return}
+  $('semYaRow')?.remove();
+  const d=new Date(r.semana+'T12:00:00');
+  $('semFecha').textContent='Semana hasta el '+d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+(r.titulo?' · '+r.titulo:'');
+  $('semTxt').classList.remove('hidden');$('semTxt').textContent=r.texto;
+  $('semAnt').classList.toggle('hidden',resuI>=resus.length-1);$('semSig').classList.toggle('hidden',resuI===0)}
+$('semAnt').addEventListener('click',()=>{resuI++;renderResumen()});
+$('semSig').addEventListener('click',()=>{resuI--;renderResumen()});
+$('semBox').addEventListener('click',async e=>{const b=e.target.closest('#semYa');if(!b)return;b.disabled=true;b.textContent='Preparando… (tarda unos segundos)';
+  try{const {data,error}=await sb.functions.invoke('libre-sync',{body:{resumen:true}});if(error||data?.error)throw new Error(data?.error||error.message);await loadResumenes()}
+  catch(err){b.disabled=false;b.textContent='Ver el resumen de estos 7 días';$('semFecha').textContent='No se pudo preparar ahora'+(err?.message?' ('+err.message+')':'')+'.'}});
+
 /* ---------- perfil ---------- */
 function fillProfile(){const p=prof;
   FR.forEach(k=>{$('pR_'+k).value=p.ratios?.[k]??'';$('pH_'+k).value=p.horas?.[k]??DEF.horas[k]});
@@ -1234,8 +1483,8 @@ function fillProfile(){const p=prof;
   $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pNombre').value=p.nombre??'';$('pNoToma').value=p.notoma??'';$('pAlim').value=p.alim??'';
   $('pBasalU').value=p.basal_u??'';$('pBasalH').value=p.basal_hora??'';
   const a={...AV,...(p.avisos||{})};$('aBajo').checked=a.bajo;$('aPrev').checked=a.prevision;$('aAlto').checked=a.alto;$('aAltoU').value=a.altoUmbral;$('aAltoM').value=a.altoMin;
-  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;renderRaciones();saludo()}
-const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true};
+  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;$('aResumen').checked=a.resumen!==false;renderRaciones();saludo()}
+const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true,resumen:true};
 $('pSave').addEventListener('click',async()=>{
   const p={ratios:{},horas:{},trend:{}};FR.forEach(k=>{p.ratios[k]=num($('pR_'+k).value);p.horas[k]=$('pH_'+k).value||DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>p.trend[k]=num($('pT_'+k).value));
@@ -1244,7 +1493,7 @@ $('pSave').addEventListener('click',async()=>{
     ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),nombre:$('pNombre').value.trim(),notoma:$('pNoToma').value.trim(),alim:$('pAlim').value.trim(),
     basal_u:num($('pBasalU').value),basal_hora:$('pBasalH').value||null,
     avisos:{activo:true,bajo:$('aBajo').checked,prevision:$('aPrev').checked,alto:$('aAlto').checked,altoUmbral:num($('aAltoU').value)??200,altoMin:num($('aAltoM').value)??60,
-      sinComida:$('aComida').checked,sinSensor:$('aSensor').checked,basal:$('aBasal').checked}});
+      sinComida:$('aComida').checked,sinSensor:$('aSensor').checked,basal:$('aBasal').checked,resumen:$('aResumen').checked}});
   $('pSave').disabled=true;
   const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
   if(error)$('pMsg').textContent='No se pudo guardar.';else{prof={...DEF,...p};$('pMsg').textContent='Guardado.';calc();renderNow();saludo()}
@@ -1362,7 +1611,7 @@ $('sonido').addEventListener('change',()=>{localStorage.setItem(SK,$('sonido').c
 $('sonidoPrueba').addEventListener('click',()=>pitido('bajo'));
 $('pushBajas').addEventListener('change',async()=>{const s=await pushSub();if(s){await sb.rpc('guardar_push',{p_sub:s.toJSON(),p_solo_bajas:$('pushBajas').checked});pushEstado()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-['aBajo','aPrev','aAlto','aAltoU','aAltoM','aComida','aSensor','aBasal'].forEach(i=>$(i).addEventListener('change',()=>$('pSave').click()));
+['aBajo','aPrev','aAlto','aAltoU','aAltoM','aComida','aSensor','aBasal','aResumen'].forEach(i=>$(i).addEventListener('change',()=>$('pSave').click()));
 
 /* ---------- sesión ---------- */
 let creating=false;

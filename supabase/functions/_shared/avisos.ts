@@ -19,6 +19,23 @@ async function claves(admin: SupabaseClient) {
   return listo;
 }
 
+/** Envía una notificación a todos los móviles suscritos (los de "solo bajadas" se saltan salvo que sea bajada). */
+export async function enviarPush(admin: SupabaseClient, a: { titulo: string; texto: string; tag: string; url?: string; bajada?: boolean }) {
+  if (!(await claves(admin))) return 0;
+  const { data: subs } = await admin.from("push_subs").select("endpoint,sub,solo_bajas");
+  const payload = JSON.stringify({ title: a.titulo, body: a.texto, tag: a.tag, url: a.url ?? "./#hoy" });
+  let n = 0;
+  for (const s of subs ?? []) {
+    if (s.solo_bajas && !a.bajada) continue;
+    try { await webpush.sendNotification(s.sub, payload, { TTL: 6 * 3600, urgency: a.bajada ? "high" : "normal" }); n++; }
+    catch (err) {
+      const code = (err as { statusCode?: number }).statusCode;
+      if (code === 404 || code === 410) await admin.from("push_subs").delete().eq("endpoint", s.endpoint);
+    }
+  }
+  return n;
+}
+
 type Aviso = { tipo: string; titulo: string; texto: string; bajada?: boolean; espera: number; url?: string };
 
 // Ajustes por defecto (se pueden cambiar en Perfil → Avisos)

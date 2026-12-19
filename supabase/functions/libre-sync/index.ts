@@ -3,6 +3,7 @@
 // API no oficial de LibreLinkUp (la misma que usa nightscout-librelink-up).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { comprobarAvisos } from "../_shared/avisos.ts";
+import { resumenSemanal } from "../_shared/resumen.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -152,6 +153,11 @@ Deno.serve(async (req) => {
     const { data } = await u.rpc("es_miembro");
     if (data !== true) return json({ error: "no autorizado" }, 401);
   }
+  // Desde la app se puede pedir el resumen de la semana en el momento (sin aviso)
+  const cuerpo = await req.json().catch(() => ({}));
+  if (!okCron && cuerpo?.resumen === true) {
+    try { return json(await resumenSemanal(admin, { forzar: true })); } catch (err) { return json({ error: String((err as Error)?.message ?? err) }, 500); }
+  }
   let res: Response;
   try {
     res = json(await sync(!okCron));
@@ -162,5 +168,13 @@ Deno.serve(async (req) => {
   }
   // Avisos: se comprueban siempre (también si el Libre falla, para avisar de "sin datos del sensor")
   if (okCron) { try { await comprobarAvisos(admin); } catch (err) { console.error("avisos", err); } }
+  // Domingo por la tarde: resumen de la semana (solo una vez por semana)
+  // (en segundo plano: pedir el texto a Claude tarda más que la espera del cron)
+  if (okCron) {
+    const tarea = resumenSemanal(admin).catch((err) => console.error("resumen", err));
+    // deno-lint-ignore no-explicit-any
+    const rt = (globalThis as any).EdgeRuntime;
+    if (rt?.waitUntil) rt.waitUntil(tarea); else await tarea;
+  }
   return res;
 });
