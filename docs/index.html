@@ -57,35 +57,49 @@ svg{stroke-linecap:round;stroke-linejoin:round}
 .stat{background:#ffffff1f;border-radius:16px;padding:10px 12px}
 .stat b{display:block;font-size:24px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
 /* gráfica de glucosa de Hoy */
-.gbox{position:relative;margin-top:12px}
-.ghead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
-.ghead .lbl{font-size:13px}
-.grange{display:flex;gap:4px;background:#00000024;border-radius:99px;padding:3px}
-.grange button{min-height:30px;padding:2px 11px;font-size:13px;border-radius:99px;background:transparent;color:#fff;font-weight:800;box-shadow:none}
-.grange button.on{background:#fff;color:var(--hero1)}
-#chart{width:100%;height:200px;display:block;touch-action:pan-y;cursor:crosshair;overflow:visible;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#chart:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
-#chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:gdraw 1.3s cubic-bezier(.3,.7,.2,1) forwards}
-#chart .fade{opacity:0;animation:gfade .8s .5s ease-out forwards}
+.gbox{position:relative;margin-top:14px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ghead .lbl{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grange{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));background:#00000026;border-radius:99px;padding:3px;box-shadow:inset 0 0 0 1px #ffffff14}
+.grange::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:99px;background:#fff;box-shadow:0 2px 8px rgb(0 40 35/.25);transform:translateX(calc(var(--i,3)*100%));transition:transform .38s cubic-bezier(.3,1.25,.5,1)}
+.grange button{position:relative;min-height:30px;padding:2px 6px;font-size:13px;border-radius:99px;background:transparent;color:#fff;font-weight:800;box-shadow:none;transition:color .25s}
+.grange button.on{color:#0d7f71}
+.gpanel{position:relative;margin-top:8px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgb(3 46 42/.36),rgb(3 46 42/.2));box-shadow:inset 0 0 0 1px #ffffff1c,inset 0 1px 0 #ffffff30,0 10px 26px rgb(0 40 35/.16)}
+#chart{width:100%;height:216px;display:block;touch-action:pan-y;cursor:crosshair;outline:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#chart:focus,#chart:focus-visible{outline:0}
+#chart.kb:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:20px}
+#chart text{font-family:inherit;font-variant-numeric:tabular-nums}
+#chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:gdraw 1.15s cubic-bezier(.3,.7,.2,1) forwards}
+#chart .fade{opacity:0;animation:gfade .7s .45s ease-out forwards}
 #chart .pop{transform-box:fill-box;transform-origin:center;animation:gpop .45s cubic-bezier(.3,1.6,.5,1) both}
-#chart .pulse{transform-box:fill-box;transform-origin:center;animation:gpulse 2.4s ease-out infinite}
+#chart .pulse{transform-box:fill-box;transform-origin:center;animation:gpulse 2.6s ease-out infinite}
+#chart .scan{animation:gscan 1.25s cubic-bezier(.4,.2,.3,1) forwards}
 @keyframes gdraw{to{stroke-dashoffset:0}}
 @keyframes gfade{to{opacity:1}}
 @keyframes gpop{from{transform:scale(0)}}
-@keyframes gpulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}
-.gtip{position:absolute;top:36px;transform:translateX(-50%);background:rgb(4 30 27/.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff38;color:#fff;border-radius:16px;padding:8px 12px 9px;font-size:13px;font-weight:700;pointer-events:none;white-space:nowrap;box-shadow:0 10px 28px rgb(0 0 0/.25);z-index:3;line-height:1.3}
-.gtip .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
-.gtip .v small{font-size:12px;opacity:.75;margin-left:3px}
-.gtip .h{opacity:.8}
-.gtip .e{display:flex;align-items:center;gap:7px;margin-top:5px}
-.gtip .e i{width:20px;height:20px;border-radius:7px;background:#fff;display:grid;place-items:center;flex:none}
-.gtip .e svg{width:13px;height:13px}
-.tir{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;font-weight:700}
-.tir b{font-size:15px;font-weight:900}
-.tir .bar{flex:1;display:flex;height:8px;border-radius:99px;overflow:hidden;background:#ffffff22;gap:2px}
-.tir .bar span{display:block;height:100%;border-radius:99px;transition:width .6s}
-.tir .x{opacity:.85;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){#chart .draw,#chart .fade,#chart .pop{animation:none;stroke-dasharray:none;opacity:1}#chart .pulse{animation:none;opacity:0}}
+@keyframes gpulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.6);opacity:0}}
+@keyframes gscan{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--w));opacity:0}}
+.gtip{position:absolute;top:8px;left:0;background:rgb(4 34 31/.74);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid #ffffff33;color:#fff;border-radius:16px;padding:7px 12px 9px;font-size:13px;font-weight:700;pointer-events:none;white-space:nowrap;box-shadow:0 10px 28px rgb(0 0 0/.28),inset 0 1px 0 #ffffff26;z-index:3;line-height:1.3;max-width:calc(100% - 12px);overflow:hidden;animation:gtipin .18s ease-out}
+@keyframes gtipin{from{opacity:0;scale:.94}}
+.gtip .h{opacity:.78;font-size:12px;letter-spacing:.02em}
+.gtip .v{display:flex;align-items:baseline;gap:4px;font-size:24px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.gtip .v small{font-size:12px;font-weight:700;opacity:.75}
+.gtip .v u{text-decoration:none;font-size:17px;margin-left:2px}
+.gtip .s{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800}
+.gtip .s::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.gtip .e{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12.5px}
+.gtip .e i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.gtip .e svg{width:12px;height:12px}
+.gtip .v+.e,.gtip .h+.e{margin-top:7px;padding-top:7px;border-top:1px solid #ffffff24}
+.tir{margin-top:10px;font-size:12.5px;font-weight:700}
+.tir .bar{display:flex;height:7px;gap:3px}
+.tir .bar span{display:block;height:100%;min-width:5px;border-radius:99px}
+.tir .bar .ok{background:#fff;box-shadow:0 0 10px #ffffff66}
+.tir .leg{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:6px;margin-top:5px;white-space:nowrap}
+.tir .leg span{opacity:.88}.tir .leg span:last-child{text-align:right}
+.tir .leg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.tir .leg strong{font-size:13.5px;font-weight:800}.tir .leg b{font-size:16px;font-weight:900;margin-right:2px}
+@media(prefers-reduced-motion:reduce){#chart .draw,#chart .fade,#chart .pop{animation:none;opacity:1}#chart .draw{stroke-dasharray:none}#chart .pulse,#chart .scan{animation:none;opacity:0}.grange::before,.grange button{transition:none}.gtip{animation:none}}
 /* en Dosis, Historial y Perfil la cabecera se queda pequeña */
 body:not(.v-hoy) .hero{padding-bottom:40px}
 body:not(.v-hoy) .now .stat,body:not(.v-hoy) .gbox,body:not(.v-hoy) #nowAgo,body:not(.v-hoy) .now .g>.lbl:first-child{display:none}
@@ -223,9 +237,9 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div class="stat"><span class="lbl">Carbohidratos hoy</span><b id="nowHc">0 g</b></div>
   </div>
   <div class="gbox" id="gbox">
-    <div class="ghead"><span class="lbl" id="gHint">Toca o desliza la curva</span><div class="grange" role="group" aria-label="Horas a mostrar"><button type="button" data-h="3">3 h</button><button type="button" data-h="6">6 h</button><button type="button" data-h="12">12 h</button><button type="button" data-h="24">24 h</button></div></div>
-    <svg id="chart" role="img" tabindex="0" aria-label="Gráfica de glucosa. Usa las flechas para recorrerla."></svg>
-    <div id="gtip" class="gtip hidden" aria-live="polite"></div>
+    <div class="ghead"><span class="lbl" id="gHint">Toca o desliza</span><div class="grange" role="group" aria-label="Horas a mostrar"><button type="button" data-h="3">3 h</button><button type="button" data-h="6">6 h</button><button type="button" data-h="12">12 h</button><button type="button" data-h="24">24 h</button></div></div>
+    <div class="gpanel"><svg id="chart" role="img" tabindex="0" aria-label="Gráfica de glucosa. Usa las flechas para recorrerla."></svg>
+    <div id="gtip" class="gtip hidden" aria-live="polite"></div></div>
     <div class="tir" id="tir"></div>
   </div>
 </div></header>
@@ -574,9 +588,11 @@ function renderToday(){const t0=new Date();t0.setHours(0,0,0,0);const ev=eventsS
   $('today').innerHTML=ev.length?ev.map(e=>evRow(e)).join(''):'<p class="hint">Todavía no hay nada registrado hoy.</p>'}
 
 /* ---------- gráfica de glucosa (Hoy) ----------
-   Curva suave coloreada por rango, banda objetivo, iconos de lo apuntado debajo,
-   y se puede tocar o deslizar para ver el valor y lo que pasó a esa hora. */
-const GC={lo:'#ff8fa0',ok:'#ffffff',hi:'#ffcf5c'};
+   Curva suave coloreada por rango (sin inventar valores: no se pasa de las lecturas
+   reales y se corta si faltan más de 40 min), banda objetivo, lo apuntado en una fila
+   de fichas de color unidas a la curva, y se puede tocar o deslizar para ver el valor
+   y lo que pasó a esa hora. */
+const GC={lo:'#ff9aa9',ok:'#ffffff',hi:'#ffd166'},GBG='#0a4f47',GST={lo:'Baja',ok:'En rango',hi:'Alta'};
 const EVK={rapida:['#6a54d6','NovoRapid'],basal:['#2f74d0','Basal'],comida:['#d97706','Comida'],hipo:['#d43d51','Hipo'],actividad:['#1f9d55','Actividad'],nota:['#5f7774','Nota']};
 let gH=[3,6,12,24].includes(+localStorage.getItem('glucosa_horas'))?+localStorage.getItem('glucosa_horas'):24;
 let gAnim=true,gG=null,gX=null,gTipT=0;
@@ -587,100 +603,134 @@ function gPath(P){ // curva suave sin pasarse de los valores reales (no inventa 
     const mn=Math.min(p1[1],p2[1]),mx=Math.max(p1[1],p2[1]),cl=y=>Math.max(mn,Math.min(mx,y));
     d+='C'+[p1[0]+(p2[0]-p0[0])/6,cl(p1[1]+(p2[1]-p0[1])/6),p2[0]-(p3[0]-p1[0])/6,cl(p2[1]-(p3[1]-p1[1])/6),p2[0],p2[1]].map(n=>n.toFixed(1)).join(',')}
   return d}
-function gIcon(tipo,x,y,sz,col){return (IC[tipo]||IC.nota).replace('<svg ','<svg x="'+(x-sz/2).toFixed(1)+'" y="'+(y-sz/2).toFixed(1)+'" width="'+sz+'" height="'+sz+'" color="'+col+'" stroke-width="2.4" ')}
+function gIcon(tipo,x,y,sz,col){return (IC[tipo]||IC.nota).replace('<svg ','<svg x="'+(x-sz/2).toFixed(1)+'" y="'+(y-sz/2).toFixed(1)+'" width="'+sz+'" height="'+sz+'" color="'+col+'" stroke-width="2.5" ')}
+function gEvLabel(e){if(e.tipo==='rapida'||e.tipo==='basal')return e.u!=null?fmt(e.u)+' u':'';
+  if(e.tipo==='comida'||e.tipo==='hipo')return e.hc?fmt(e.hc,0)+' g':'';
+  if(e.tipo==='actividad')return e.min?fmt(e.min,0)+' min':'';return ''}
+const gCut=x=>x.length>32?x.slice(0,31).trimEnd()+'…':x;
 function gValAt(t){const S=gG.sen;if(!S.length)return null;let best=null,bd=Infinity;
   for(const p of gG.pts){const d=Math.abs(p.t-t);if(d<bd){bd=d;best=p}}
   return bd<=Math.max(20*60e3,(gG.t1-gG.t0)/60)?best:null}
-function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=200;
+function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=216;
   const now=Date.now(),span=gH*36e5,t1=now+Math.max(10*60e3,span*.05),t0=t1-span;
-  const pts=glucoseSince(t0);const sen=pts.filter(p=>!p.man),man=pts.filter(p=>p.man);
+  const all=glucoseSince(t0-40*60e3),pts=all.filter(p=>p.t>=t0);const sen=pts.filter(p=>!p.man),man=pts.filter(p=>p.man);
   const lo=num(prof.lo)||70,hi=num(prof.hi)||180;
-  const vmin=40,vmax=Math.max(260,...pts.map(p=>p.v+25));
-  const top=10,bot=h-52,lane=h-32;
+  const vmin=40,vmax=Math.max(250,...pts.map(p=>p.v+25));
+  const top=14,bot=h-68,lane=h-41,R=12;
   const X=t=>(t-t0)/(t1-t0)*w,Y=v=>bot-(Math.max(vmin,Math.min(vmax,v))-vmin)/(vmax-vmin)*(bot-top);
-  const yHi=Y(hi),yLo=Y(lo),f=y=>((y-top)/(bot-top)).toFixed(4);
+  const yHi=Y(hi),yLo=Y(lo),f=y=>Math.max(0,Math.min(1,(y-top)/(bot-top))).toFixed(4),n1=n=>n.toFixed(1);
   const an=gAnim&&pts.length>0;
   let s='<defs><linearGradient id="gS" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+top+'" y2="'+bot+'">'+
-    '<stop offset="0" stop-color="'+GC.hi+'"/><stop offset="'+f(yHi)+'" stop-color="'+GC.hi+'"/><stop offset="'+f(yHi)+'" stop-color="'+GC.ok+'"/>'+
-    '<stop offset="'+f(yLo)+'" stop-color="'+GC.ok+'"/><stop offset="'+f(yLo)+'" stop-color="'+GC.lo+'"/><stop offset="1" stop-color="'+GC.lo+'"/></linearGradient>'+
-    '<linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
-    '<filter id="gGlow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>';
-  // horas
-  const step=gH<=3?1:gH<=6?1:gH<=12?3:6;const tt=new Date(t0);tt.setMinutes(0,0,0);tt.setHours(tt.getHours()+1);
+    '<stop offset="0" stop-color="'+GC.hi+'"/><stop offset="'+f(yHi-3)+'" stop-color="'+GC.hi+'"/><stop offset="'+f(yHi+3)+'" stop-color="'+GC.ok+'"/>'+
+    '<stop offset="'+f(yLo-3)+'" stop-color="'+GC.ok+'"/><stop offset="'+f(yLo+3)+'" stop-color="'+GC.lo+'"/><stop offset="1" stop-color="'+GC.lo+'"/></linearGradient>'+
+    '<linearGradient id="gA" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+top+'" y2="'+bot+'"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+    '<linearGradient id="gAh" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+top+'" y2="'+yHi+'"><stop offset="0" stop-color="'+GC.hi+'" stop-opacity=".55"/><stop offset="1" stop-color="'+GC.hi+'" stop-opacity=".12"/></linearGradient>'+
+    '<linearGradient id="gAl" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+yLo+'" y2="'+bot+'"><stop offset="0" stop-color="'+GC.lo+'" stop-opacity=".15"/><stop offset="1" stop-color="'+GC.lo+'" stop-opacity=".65"/></linearGradient>'+
+    '<linearGradient id="gB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>'+
+    '<linearGradient id="gSc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>'+
+    '<linearGradient id="gCx" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+top+'" y2="'+(lane-R)+'"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>'+
+    '<clipPath id="gCh"><rect x="0" y="0" width="'+w+'" height="'+n1(yHi)+'"/></clipPath><clipPath id="gCl"><rect x="0" y="'+n1(yLo)+'" width="'+w+'" height="'+n1(bot-yLo+4)+'"/></clipPath>'+
+    '<filter id="gGlow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs>';
+  // rejilla de puntos: horas y niveles
+  for(let v=100;v<vmax;v+=50){if(Math.abs(v-hi)<15||Math.abs(v-lo)<15)continue;s+='<line x1="0" x2="'+w+'" y1="'+n1(Y(v))+'" y2="'+n1(Y(v))+'" stroke="#fff" stroke-opacity=".16" stroke-dasharray="1 7"/>'}
+  const step=gH<=6?1:gH<=12?3:6;const tt=new Date(t0);tt.setMinutes(0,0,0);tt.setHours(tt.getHours()+1);
   while(tt.getHours()%step)tt.setHours(tt.getHours()+1);
-  for(;+tt<t1;tt.setHours(tt.getHours()+step)){const x=X(+tt);if(x<14||x>w-14)continue;
-    s+='<line x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="'+bot+'" stroke="#fff" opacity=".07"/><text x="'+x+'" y="'+(h-3)+'" fill="#fff" opacity=".6" font-size="11" font-weight="700" text-anchor="middle">'+pad(tt.getHours())+':00</text>'}
+  for(;+tt<t1;tt.setHours(tt.getHours()+step)){const x=X(+tt);if(x<22||x>w-22)continue;
+    s+='<line x1="'+n1(x)+'" x2="'+n1(x)+'" y1="'+top+'" y2="'+bot+'" stroke="#fff" stroke-opacity=".2" stroke-dasharray="1 7"/><text x="'+n1(x)+'" y="'+(h-9)+'" fill="#fff" opacity=".62" font-size="11" font-weight="700" text-anchor="middle">'+pad(tt.getHours())+':00</text>'}
+  if(gH>=12){const m=new Date(now);m.setHours(0,0,0,0);const x=X(+m);if(x>44&&x<w-34)s+='<line x1="'+n1(x)+'" x2="'+n1(x)+'" y1="'+top+'" y2="'+bot+'" stroke="#fff" stroke-opacity=".22"/>'+
+    '<text x="'+n1(x-6)+'" y="'+(top+9)+'" fill="#fff" opacity=".5" font-size="10" font-weight="800" text-anchor="end">ayer</text><text x="'+n1(x+6)+'" y="'+(top+9)+'" fill="#fff" opacity=".8" font-size="10" font-weight="800">hoy</text>'}
   // banda objetivo
-  s+='<rect x="0" y="'+yHi+'" width="'+w+'" height="'+(yLo-yHi)+'" rx="10" fill="#fff" opacity=".10"/>'+
-     '<line x1="0" x2="'+w+'" y1="'+yHi+'" y2="'+yHi+'" stroke="'+GC.hi+'" stroke-opacity=".45" stroke-dasharray="2 6"/>'+
-     '<line x1="0" x2="'+w+'" y1="'+yLo+'" y2="'+yLo+'" stroke="'+GC.lo+'" stroke-opacity=".55" stroke-dasharray="2 6"/>'+
-     '<text x="'+(w-4)+'" y="'+(yHi-5)+'" fill="#fff" opacity=".7" font-size="11" font-weight="800" text-anchor="end">'+hi+'</text>'+
-     '<text x="'+(w-4)+'" y="'+(yLo+13)+'" fill="#fff" opacity=".7" font-size="11" font-weight="800" text-anchor="end">'+lo+'</text>';
+  s+='<rect x="-2" y="'+n1(yHi)+'" width="'+(w+4)+'" height="'+n1(yLo-yHi)+'" fill="url(#gB)"/>'+
+     '<line x1="0" x2="'+w+'" y1="'+n1(yHi)+'" y2="'+n1(yHi)+'" stroke="'+GC.hi+'" stroke-opacity=".5" stroke-dasharray="2 5"/>'+
+     '<line x1="0" x2="'+w+'" y1="'+n1(yLo)+'" y2="'+n1(yLo)+'" stroke="'+GC.lo+'" stroke-opacity=".6" stroke-dasharray="2 5"/>'+
+     '<text x="'+(w-9)+'" y="'+n1(yHi-5)+'" fill="'+GC.hi+'" opacity=".9" font-size="10.5" font-weight="800" text-anchor="end">'+hi+'</text>'+
+     '<text x="'+(w-9)+'" y="'+n1(yLo+13)+'" fill="'+GC.lo+'" opacity=".95" font-size="10.5" font-weight="800" text-anchor="end">'+lo+'</text>';
   // ahora
-  const xn=X(now);s+='<line x1="'+xn+'" x2="'+xn+'" y1="'+top+'" y2="'+bot+'" stroke="#fff" opacity=".3" stroke-dasharray="1 4"/>';
+  const xn=X(now);s+='<line x1="'+n1(xn)+'" x2="'+n1(xn)+'" y1="'+top+'" y2="'+bot+'" stroke="#fff" stroke-opacity=".35" stroke-dasharray="1 4"/>';
   // curva (se corta si faltan lecturas más de 40 min)
-  const segs=[];let cur=[];for(const p of sen){if(cur.length&&p.t-cur[cur.length-1].t>40*60e3){segs.push(cur);cur=[]}cur.push(p)}if(cur.length)segs.push(cur);
-  for(const g of segs){if(g.length<2)continue;const P=g.map(p=>[X(p.t),Y(p.v)]);const d=gPath(P);
-    s+='<path class="'+(an?'fade':'')+'" d="'+d+'L'+P[P.length-1][0].toFixed(1)+','+bot+'L'+P[0][0].toFixed(1)+','+bot+'Z" fill="url(#gA)"/>'+
-       '<path class="'+(an?'draw':'')+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="7" opacity=".45" filter="url(#gGlow)"/>'+
-       '<path class="'+(an?'draw':'')+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="2.8"/>'}
-  for(const p of man){const c=GC[gState(p.v,lo,hi)];s+='<circle class="'+(an?'pop':'')+'" cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="4.5" fill="#0d7f71" stroke="'+c+'" stroke-width="2.2"/>'}
-  const last=pts[pts.length-1];
-  if(last&&now-last.t<60*60e3){const c=GC[gState(last.v,lo,hi)],x=X(last.t),y=Y(last.v);
-    s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/><circle class="'+(an?'pop':'')+'" cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'" stroke="#0d7f71" stroke-width="2.5"/>'}
-  // lo apuntado: iconos en una fila bajo la curva (si se tocan, se agrupan)
+  const segs=[];let cur=[];for(const p of all){if(p.man)continue;if(cur.length&&p.t-cur[cur.length-1].t>40*60e3){segs.push(cur);cur=[]}cur.push(p)}if(cur.length)segs.push(cur);
+  for(const g of segs){if(g.length<2){if(g.length)s+='<circle cx="'+n1(X(g[0].t))+'" cy="'+n1(Y(g[0].v))+'" r="1.8" fill="'+GC[gState(g[0].v,lo,hi)]+'"/>';continue}
+    const P=g.map(p=>[X(p.t),Y(p.v)]);const d=gPath(P),xa=n1(P[0][0]),xb=n1(P[P.length-1][0]),fa=an?'fade':'',dr=an?'draw':'';
+    s+='<path class="'+fa+'" d="'+d+'L'+xb+','+bot+'L'+xa+','+bot+'Z" fill="url(#gA)"/>'+
+       '<path class="'+fa+'" d="'+d+'L'+xb+','+n1(yHi)+'L'+xa+','+n1(yHi)+'Z" fill="url(#gAh)" clip-path="url(#gCh)"/>'+
+       '<path class="'+fa+'" d="'+d+'L'+xb+','+n1(yLo)+'L'+xa+','+n1(yLo)+'Z" fill="url(#gAl)" clip-path="url(#gCl)"/>'+
+       '<path class="'+dr+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="8" opacity=".5" filter="url(#gGlow)"/>'+
+       '<path class="'+dr+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="2.6"/>'}
+  if(an)s+='<rect class="scan" x="-90" y="'+top+'" width="90" height="'+(bot-top)+'" fill="url(#gSc)" style="--w:'+Math.round(xn+90)+'px"/>';
+  // lo apuntado: fichas de color en una fila bajo la curva, unidas a ella (si se tocan, se agrupan)
   const evs=eventsSince(t0).filter(e=>e.tipo!=='glucosa'&&e.t<=t1).sort((a,b)=>a.t-b.t);const groups=[];
-  for(const e of evs){const x=X(e.t),g=groups[groups.length-1];if(g&&x-g.x<24)g.e.push(e);else groups.push({x,e:[e]})}
-  const ord=['hipo','rapida','comida','basal','actividad','nota'];
-  groups.forEach((g,i)=>{const m=g.e.slice().sort((a,b)=>ord.indexOf(a.tipo)-ord.indexOf(b.tipo))[0];const col=(EVK[m.tipo]||EVK.nota)[0];
-    const gv=gValAtRaw(sen,m.t);const x=Math.max(11,Math.min(w-11,g.x));
-    if(gv!=null)s+='<line x1="'+x+'" x2="'+x+'" y1="'+(Y(gv)+4)+'" y2="'+(lane-12)+'" stroke="#fff" opacity=".22" stroke-dasharray="2 3"/>';
-    s+='<g class="'+(an?'pop':'')+'" style="animation-delay:'+(an?(.5+i*.04).toFixed(2):0)+'s"><circle cx="'+x+'" cy="'+lane+'" r="11" fill="#fff"/>'+gIcon(m.tipo,x,lane,13,col);
-    if(g.e.length>1)s+='<circle cx="'+(x+9)+'" cy="'+(lane-9)+'" r="7" fill="#0b5a51" stroke="#fff" stroke-width="1.5"/><text x="'+(x+9)+'" y="'+(lane-5.5)+'" fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">'+g.e.length+'</text>';
-    else if(gH<=6&&(m.tipo==='rapida'||m.tipo==='basal'||m.tipo==='comida'||m.tipo==='hipo')){const tx=m.tipo==='comida'||m.tipo==='hipo'?fmt(m.hc,0)+'g':fmt(m.u)+'u';
-      s+='<text x="'+(x+14)+'" y="'+(lane+4)+'" fill="#fff" font-size="11" font-weight="800">'+tx+'</text>'}
-    s+='</g>'});
-  if(!pts.length)s+='<text x="'+w/2+'" y="'+(bot/2+6)+'" fill="#fff" opacity=".6" text-anchor="middle" font-size="13" font-weight="700">Aquí verás la curva de las últimas '+gH+' horas</text>';
+  for(const e of evs){const x=Math.max(R+3,Math.min(w-R-3,X(e.t))),g=groups[groups.length-1];if(g&&x-g.x<2*R+3)g.e.push(e);else groups.push({x,e:[e]})}
+  if(groups.length)s+='<line x1="0" x2="'+w+'" y1="'+lane+'" y2="'+lane+'" stroke="#fff" stroke-opacity=".13"/>';
+  const ord=['hipo','rapida','comida','basal','actividad','nota'];let sEv='',sDot='';
+  groups.forEach((g,i)=>{const m=g.e.slice().sort((a,b)=>ord.indexOf(a.tipo)-ord.indexOf(b.tipo))[0];const col=(EVK[m.tipo]||EVK.nota)[0];g.m=m;
+    const gv=gValAtRaw(sen,m.t),x=g.x,xs=n1(x),dl=an?(.45+i*.04).toFixed(2):0;
+    if(gv!=null){sEv+='<line class="'+(an?'fade':'')+'" x1="'+xs+'" x2="'+xs+'" y1="'+n1(Y(gv)+5)+'" y2="'+(lane-R-1)+'" stroke="#fff" stroke-opacity=".34" stroke-dasharray="1.5 3.5"/>';
+      sDot+='<circle class="'+(an?'pop':'')+'" style="animation-delay:'+dl+'s" cx="'+xs+'" cy="'+n1(Y(gv))+'" r="3.6" fill="'+col+'" stroke="#fff" stroke-width="1.6"/>'}
+    sEv+='<g class="'+(an?'pop':'')+'" style="animation-delay:'+dl+'s">';
+    const tx=g.e.length===1?gEvLabel(m):'',tw=tx.length*6.3,nx=groups[i+1]?groups[i+1].x-R-5:w-6;
+    if(tx&&x+R+5+tw+9<nx)sEv+='<rect x="'+n1(x-R)+'" y="'+(lane-R)+'" width="'+n1(2*R+5+tw+9)+'" height="'+2*R+'" rx="'+R+'" fill="#fff" fill-opacity=".16"/>'+
+      '<text x="'+n1(x+R+5)+'" y="'+(lane+4)+'" fill="#fff" font-size="11.5" font-weight="800">'+tx+'</text>';
+    sEv+='<circle cx="'+xs+'" cy="'+lane+'" r="'+(R-.8)+'" fill="'+col+'" stroke="#fff" stroke-width="1.6"/>'+gIcon(m.tipo,x,lane,13,'#fff');
+    if(g.e.length>1)sEv+='<circle cx="'+n1(x+9)+'" cy="'+(lane-9.5)+'" r="7" fill="#fff"/><text x="'+n1(x+9)+'" y="'+(lane-6)+'" fill="'+GBG+'" font-size="9.5" font-weight="900" text-anchor="middle">'+g.e.length+'</text>';
+    sEv+='</g>'});
+  s+=sEv+sDot;
+  for(const p of man){const c=GC[gState(p.v,lo,hi)];s+='<circle class="'+(an?'pop':'')+'" cx="'+n1(X(p.t))+'" cy="'+n1(Y(p.v))+'" r="4.6" fill="'+GBG+'" stroke="'+c+'" stroke-width="2.2"/>'}
+  const last=pts[pts.length-1];
+  if(last&&now-last.t<60*60e3){const c=GC[gState(last.v,lo,hi)],x=n1(X(last.t)),y=n1(Y(last.v));
+    s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/><circle class="'+(an?'pop':'')+'" cx="'+x+'" cy="'+y+'" r="5.6" fill="'+c+'" stroke="'+GBG+'" stroke-width="2.4"/>'}
+  if(!pts.length){const cy=(yHi+yLo)/2-13;
+    s+='<line x1="24" x2="'+(w-24)+'" y1="'+n1(cy)+'" y2="'+n1(cy)+'" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-dasharray="1 8"/>'+
+      '<circle cx="'+w/2+'" cy="'+n1(cy)+'" r="15" fill="'+GBG+'" stroke="#fff" stroke-opacity=".35"/>'+gIcon('glucosa',w/2,cy,16,'#fff')+
+      '<text x="'+w/2+'" y="'+n1(cy+35)+'" fill="#fff" opacity=".9" text-anchor="middle" font-size="13.5" font-weight="800">Aún no hay lecturas</text>'+
+      '<text x="'+w/2+'" y="'+n1(yLo+24)+'" fill="#fff" opacity=".65" text-anchor="middle" font-size="12" font-weight="700">Aquí aparecerá la curva de las últimas '+gH+' h</text>'}
   s+='<g id="gx"></g>';
   svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=s;
-  gG={t0,t1,w,h,top,bot,lane,X,Y,lo,hi,sen,pts,groups,now};if(an)gAnim=false;
+  gG={t0,t1,w,h,top,bot,lane,R,X,Y,lo,hi,sen,pts,groups,now};if(an)gAnim=false;
   // tiempo en rango de lo que se ve
   const tir=$('tir');if(sen.length>3){const n=sen.length,c={lo:0,ok:0,hi:0};for(const p of sen)c[gState(p.v,lo,hi)]++;const pc=k=>Math.round(c[k]/n*100);
-    tir.innerHTML='<span>En rango <b>'+pc('ok')+' %</b></span><div class="bar" aria-hidden="true">'+(c.lo?'<span style="width:'+pc('lo')+'%;background:'+GC.lo+'"></span>':'')+'<span style="width:'+pc('ok')+'%;background:#fff"></span>'+(c.hi?'<span style="width:'+pc('hi')+'%;background:'+GC.hi+'"></span>':'')+'</div>'+
-      '<span class="x">↓ '+pc('lo')+' % · ↑ '+pc('hi')+' %</span>'}
+    tir.innerHTML='<div class="bar" aria-hidden="true">'+(c.lo?'<span style="flex:'+c.lo+';background:'+GC.lo+'"></span>':'')+(c.ok?'<span class="ok" style="flex:'+c.ok+'"></span>':'')+(c.hi?'<span style="flex:'+c.hi+';background:'+GC.hi+'"></span>':'')+'</div>'+
+      '<div class="leg"><span><i style="background:'+GC.lo+'"></i>Baja '+pc('lo')+' %</span><strong><b>'+pc('ok')+' %</b> en rango</strong><span><i style="background:'+GC.hi+'"></i>Alta '+pc('hi')+' %</span></div>'}
   else tir.innerHTML='';
-  document.querySelectorAll('.grange button').forEach(b=>b.classList.toggle('on',+b.dataset.h===gH));
+  const gr=document.querySelector('.grange');gr.style.setProperty('--i',[3,6,12,24].indexOf(gH));
+  gr.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.h===gH);b.setAttribute('aria-pressed',+b.dataset.h===gH)});
   if(gX!=null)gShow(gX,true)}
 function gValAtRaw(S,t){if(!S.length||t<S[0].t-15*60e3||t>S[S.length-1].t+15*60e3)return null;let i=S.findIndex(p=>p.t>=t);
   if(i<=0)return S[Math.max(0,i)].v;const a=S[i-1],b=S[i];if(b.t-a.t>40*60e3)return null;return a.v+(b.v-a.v)*(t-a.t)/(b.t-a.t)}
-function gShow(x,keep){if(!gG)return;const G=gG;x=Math.max(0,Math.min(G.w,x));
+function gShow(x,keep,y){if(!gG)return;const G=gG;x=Math.max(0,Math.min(G.w,x));
   let t=G.t0+x/G.w*(G.t1-G.t0);if(t>G.now)t=G.now;
-  // si el dedo está sobre un icono, saltar a esa hora
-  const near=G.groups.find(g=>Math.abs(g.x-x)<13);if(near)t=near.e[0].t;
-  const p=gValAt(t);const tShow=p&&!near?p.t:t;const xs=G.X(tShow);gX=xs;
-  let s='<line x1="'+xs+'" x2="'+xs+'" y1="'+G.top+'" y2="'+(G.lane-12)+'" stroke="#fff" stroke-width="1.5" opacity=".8"/>';
-  const gv=near?gValAtRaw(G.sen,t):p?.v;
-  if(gv!=null){const c=GC[gState(gv,G.lo,G.hi)];s+='<circle cx="'+xs+'" cy="'+G.Y(gv)+'" r="9" fill="'+c+'" opacity=".3"/><circle cx="'+xs+'" cy="'+G.Y(gv)+'" r="5.5" fill="'+c+'" stroke="#0d7f71" stroke-width="2.5"/>'}
+  // si el dedo está sobre una ficha, saltar a esa hora
+  const near=G.groups.find(g=>Math.abs(g.x-x)<G.R+2&&(y==null||y>G.bot+2))||G.groups.find(g=>Math.abs(g.x-x)<5);if(near)t=near.m.t;
+  const p=gValAt(t);const tShow=p&&!near?p.t:t;const xs=near?near.x:G.X(tShow);gX=xs;
+  let s='<line x1="'+xs+'" x2="'+xs+'" y1="'+G.top+'" y2="'+(G.lane-G.R-1)+'" stroke="url(#gCx)" stroke-width="1.5"/>';
+  const gv=near?gValAtRaw(G.sen,t):p?.v,st=gv!=null?gState(gv,G.lo,G.hi):null;
+  if(gv!=null){const c=GC[st],cy=G.Y(gv);s+='<circle cx="'+xs+'" cy="'+cy+'" r="12" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-opacity=".6"/><circle cx="'+xs+'" cy="'+cy+'" r="5.6" fill="'+c+'" stroke="'+GBG+'" stroke-width="2.4"/>'}
+  if(near)s+='<circle cx="'+xs+'" cy="'+G.lane+'" r="'+(G.R+3)+'" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity=".9"/>';
+  else s+='<path d="M'+(xs-4)+','+(G.h-1)+'l4,-5l4,5z" fill="#fff" opacity=".85"/>';
   $('gx').innerHTML=s;
   const tip=$('gtip');let h='<div class="h">'+hhmm(tShow)+(p?.man&&!near?' · apuntada':'')+'</div>';
-  if(gv!=null)h+='<div class="v">'+fmt(gv,0)+'<small>mg/dL</small> '+(p?.tr&&!near?TR[p.tr]:'')+'</div>';
-  const list=near?near.e:G.groups.filter(g=>Math.abs(g.x-xs)<13).flatMap(g=>g.e);
+  if(gv!=null)h+='<div class="v">'+fmt(gv,0)+'<small>mg/dL</small>'+(p?.tr&&!near?'<u>'+TR[p.tr]+'</u>':'')+'</div><div class="s" style="color:'+GC[st]+'">'+GST[st]+'</div>';
+  const list=near?near.e:G.groups.filter(g=>Math.abs(g.x-xs)<G.R+2).flatMap(g=>g.e);
   for(const e of list.slice(0,4)){const k=EVK[e.tipo]||EVK.nota,x2=evText(e);
-    h+='<div class="e"><i>'+(IC[e.tipo]||IC.nota).replace('<svg ','<svg color="'+k[0]+'" stroke-width="2.4" ')+'</i>'+esc(hhmm(e.t)+' · '+x2.k.replace(/ · .*/,'')+(x2.v&&e.tipo!=='nota'?' · '+x2.v:(e.tipo==='nota'?' · '+x2.v:'')).slice(0,44))+'</div>'}
+    h+='<div class="e"><i style="background:'+k[0]+'">'+(IC[e.tipo]||IC.nota).replace('<svg ','<svg stroke-width="2.5" ')+'</i>'+esc(gCut(hhmm(e.t)+' · '+x2.k.replace(/ · .*/,'')+(x2.v?' · '+x2.v:'')))+'</div>'}
+  if(list.length>4)h+='<div class="e" style="opacity:.75">y '+(list.length-4)+' más</div>';
   if(gv==null&&!list.length)h+='<div>Sin lectura</div>';
-  tip.innerHTML=h;tip.classList.remove('hidden');
-  const bw=$('gbox').clientWidth,tw=tip.offsetWidth;tip.style.left=Math.max(tw/2,Math.min(bw-tw/2,xs/G.w*bw))+'px';
+  const was=tip.classList.contains('hidden');tip.innerHTML=h;tip.classList.remove('hidden');
+  const bw=tip.parentNode.clientWidth,tw=tip.offsetWidth,px=xs/G.w*bw;
+  let side=tip.dataset.side;if(was||!side)side=px<bw/2?'r':'l';
+  if(side==='r'&&px+16+tw>bw-6)side='l';else if(side==='l'&&px-16-tw<6)side='r';tip.dataset.side=side;
+  tip.style.left=Math.max(6,Math.min(bw-6-tw,side==='r'?px+16:px-16-tw))+'px';
   clearTimeout(gTipT);if(!keep)gTipT=setTimeout(gHide,4000)}
 function gHide(){gX=null;$('gtip').classList.add('hidden');const g=$('gx');if(g)g.innerHTML=''}
 {const svg=$('chart');let down=false;
-  const px=e=>{const r=svg.getBoundingClientRect();return (e.clientX-r.left)/r.width*(gG?.w||r.width)};
-  svg.addEventListener('pointerdown',e=>{down=true;gShow(px(e),true)});
-  svg.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')gShow(px(e),true)});
+  const pt=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width*(gG?.w||r.width),(e.clientY-r.top)/r.height*(gG?.h||r.height)]};
+  svg.addEventListener('pointerdown',e=>{down=true;svg.classList.remove('kb');gShow(...pt(e).slice(0,1),true,pt(e)[1])});
+  svg.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse'){const q=pt(e);gShow(q[0],true,q[1])}});
   const up=()=>{down=false;clearTimeout(gTipT);gTipT=setTimeout(gHide,3500)};
   svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')up()});
+  svg.addEventListener('keyup',e=>{if(e.key==='Tab')svg.classList.add('kb')});
   svg.addEventListener('keydown',e=>{if(!gG)return;const st=gG.w/(gH*6);
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();gShow((gX??gG.X(gG.now))+(e.key==='ArrowLeft'?-st:st))}else if(e.key==='Escape')gHide()});
-  svg.addEventListener('blur',gHide);
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();svg.classList.add('kb');gShow((gX??gG.X(gG.now))+(e.key==='ArrowLeft'?-st:st))}else if(e.key==='Escape')gHide()});
+  svg.addEventListener('blur',()=>{svg.classList.remove('kb');gHide()});
   document.querySelectorAll('.grange button').forEach(b=>b.addEventListener('click',()=>{gH=+b.dataset.h;localStorage.setItem('glucosa_horas',gH);gAnim=true;gHide();drawChart()}));
   new ResizeObserver(()=>drawChart()).observe(svg)}
 
