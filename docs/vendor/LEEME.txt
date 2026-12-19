@@ -1,0 +1,4 @@
+Librerías de terceros, copiadas tal cual de npm para que la app no dependa de otra web:
+- zxing.min.js: @zxing/library 0.21.3 (umd/index.min.js). Licencia Apache-2.0. Lector de códigos de barras.
+- jspdf.umd.min.js: jspdf 2.5.2 (dist/jspdf.umd.min.js). Licencia MIT. Genera el informe PDF.
+Solo se cargan cuando se usan (escáner o informe).
