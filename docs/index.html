@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Glucosa D</title>
+<title>Sintonía</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Glucosa D">
+<meta name="apple-mobile-web-app-title" content="Sintonía">
 <meta name="theme-color" content="#0d7f71">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -44,7 +44,7 @@ svg{stroke-linecap:round;stroke-linejoin:round}
 .brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
 .brand .logo{display:flex;align-items:center;gap:8px}
 .brand .logo i{width:28px;height:28px;border-radius:9px;background:#ffffff26;display:grid;place-items:center}
-.brand .logo svg{width:18px;height:18px}
+.brand .logo svg{width:22px;height:22px}
 #sync{background:#ffffff1f!important;border-radius:99px!important;padding:4px 12px!important;font-size:13px;font-weight:700}
 .now{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px;align-items:end}
 .big{font-size:60px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -56,10 +56,39 @@ svg{stroke-linecap:round;stroke-linejoin:round}
 .pill.lo{color:#c42a40}.pill.hi{color:#b45f00}.pill.ok{color:#178a4a}
 .stat{background:#ffffff1f;border-radius:16px;padding:10px 12px}
 .stat b{display:block;font-size:24px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
-#chart{width:100%;height:120px;display:block;margin-top:14px}
+/* gráfica de glucosa de Hoy */
+.gbox{position:relative;margin-top:12px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.ghead .lbl{font-size:13px}
+.grange{display:flex;gap:4px;background:#00000024;border-radius:99px;padding:3px}
+.grange button{min-height:30px;padding:2px 11px;font-size:13px;border-radius:99px;background:transparent;color:#fff;font-weight:800;box-shadow:none}
+.grange button.on{background:#fff;color:var(--hero1)}
+#chart{width:100%;height:200px;display:block;touch-action:pan-y;cursor:crosshair;overflow:visible;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#chart:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
+#chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:gdraw 1.3s cubic-bezier(.3,.7,.2,1) forwards}
+#chart .fade{opacity:0;animation:gfade .8s .5s ease-out forwards}
+#chart .pop{transform-box:fill-box;transform-origin:center;animation:gpop .45s cubic-bezier(.3,1.6,.5,1) both}
+#chart .pulse{transform-box:fill-box;transform-origin:center;animation:gpulse 2.4s ease-out infinite}
+@keyframes gdraw{to{stroke-dashoffset:0}}
+@keyframes gfade{to{opacity:1}}
+@keyframes gpop{from{transform:scale(0)}}
+@keyframes gpulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}
+.gtip{position:absolute;top:36px;transform:translateX(-50%);background:rgb(4 30 27/.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff38;color:#fff;border-radius:16px;padding:8px 12px 9px;font-size:13px;font-weight:700;pointer-events:none;white-space:nowrap;box-shadow:0 10px 28px rgb(0 0 0/.25);z-index:3;line-height:1.3}
+.gtip .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.gtip .v small{font-size:12px;opacity:.75;margin-left:3px}
+.gtip .h{opacity:.8}
+.gtip .e{display:flex;align-items:center;gap:7px;margin-top:5px}
+.gtip .e i{width:20px;height:20px;border-radius:7px;background:#fff;display:grid;place-items:center;flex:none}
+.gtip .e svg{width:13px;height:13px}
+.tir{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;font-weight:700}
+.tir b{font-size:15px;font-weight:900}
+.tir .bar{flex:1;display:flex;height:8px;border-radius:99px;overflow:hidden;background:#ffffff22;gap:2px}
+.tir .bar span{display:block;height:100%;border-radius:99px;transition:width .6s}
+.tir .x{opacity:.85;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#chart .draw,#chart .fade,#chart .pop{animation:none;stroke-dasharray:none;opacity:1}#chart .pulse{animation:none;opacity:0}}
 /* en Dosis, Historial y Perfil la cabecera se queda pequeña */
 body:not(.v-hoy) .hero{padding-bottom:40px}
-body:not(.v-hoy) .now .stat,body:not(.v-hoy) #chart,body:not(.v-hoy) #nowAgo,body:not(.v-hoy) .now .g>.lbl:first-child{display:none}
+body:not(.v-hoy) .now .stat,body:not(.v-hoy) .gbox,body:not(.v-hoy) #nowAgo,body:not(.v-hoy) .now .g>.lbl:first-child{display:none}
 body:not(.v-hoy) .now{grid-template-columns:1fr;margin-top:10px}
 body:not(.v-hoy) .now .g{display:flex;align-items:center;gap:12px}
 body:not(.v-hoy) .big{font-size:36px}
@@ -178,7 +207,7 @@ input[type=checkbox]{accent-color:var(--pri)}
 <body>
 <div id="login" class="hidden" style="position:fixed;inset:0;z-index:20;background:var(--hero);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px">
   <form id="lForm" style="width:100%;max-width:380px">
-    <h1 style="font-size:40px;margin-bottom:6px">Glucosa D</h1>
+    <div style="width:64px;height:64px;border-radius:20px;background:#ffffff26;display:grid;place-items:center;margin-bottom:14px"><svg aria-hidden="true" width="46" height="46" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><mask id="sintonia-wave2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M7 40C12.5 40 13.5 32 19 32S25 44.5 30 44.5S34.5 39.5 39 39.5H57" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#sintonia-wave2)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M32 5.5C26.5 15 13 26.5 13 39.5A19 19 0 0 0 51 39.5C51 26.5 37.5 15 32 5.5Z"/></svg></div><h1 style="font-size:40px;margin-bottom:6px">Sintonía</h1>
     <p style="opacity:.8;margin:0 0 18px">Entra con tu cuenta.</p>
     <label style="color:#fff">Email<input id="lEmail" type="email" autocomplete="username" required></label>
     <label style="color:#fff;margin-top:10px">Contraseña<input id="lPass" type="password" autocomplete="current-password" minlength="8" required></label>
@@ -187,13 +216,18 @@ input[type=checkbox]{accent-color:var(--pri)}
   </form>
 </div>
 <header class="hero"><div class="in">
-  <div class="brand"><span class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></i>Glucosa D</span><button id="sync" type="button" class="lbl" style="background:none;border:0;color:#fff;min-height:32px;padding:0;font-weight:600">Conectando…</button></div>
+  <div class="brand"><span class="logo"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><mask id="sintonia-wave" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M7 40C12.5 40 13.5 32 19 32S25 44.5 30 44.5S34.5 39.5 39 39.5H57" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#sintonia-wave)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M32 5.5C26.5 15 13 26.5 13 39.5A19 19 0 0 0 51 39.5C51 26.5 37.5 15 32 5.5Z"/></svg></i>Sintonía</span><button id="sync" type="button" class="lbl" style="background:none;border:0;color:#fff;min-height:32px;padding:0;font-weight:600">Conectando…</button></div>
   <div class="now">
     <div class="g"><div class="lbl">Última glucosa</div><div class="big"><span id="nowG">--</span><small>mg/dL</small> <span id="nowT"></span></div><div class="lbl" id="nowAgo">Sin lecturas hoy</div><span class="pill hidden" id="nowSt"></span></div>
     <div class="stat"><span class="lbl">Insulina activa</span><b id="nowIob">0 u</b></div>
     <div class="stat"><span class="lbl">Carbohidratos hoy</span><b id="nowHc">0 g</b></div>
   </div>
-  <svg id="chart" role="img" aria-label="Gráfico de glucosa de hoy"></svg>
+  <div class="gbox" id="gbox">
+    <div class="ghead"><span class="lbl" id="gHint">Toca o desliza la curva</span><div class="grange" role="group" aria-label="Horas a mostrar"><button type="button" data-h="3">3 h</button><button type="button" data-h="6">6 h</button><button type="button" data-h="12">12 h</button><button type="button" data-h="24">24 h</button></div></div>
+    <svg id="chart" role="img" tabindex="0" aria-label="Gráfica de glucosa. Usa las flechas para recorrerla."></svg>
+    <div id="gtip" class="gtip hidden" aria-live="polite"></div>
+    <div class="tir" id="tir"></div>
+  </div>
 </div></header>
 
 <main>
@@ -204,7 +238,7 @@ input[type=checkbox]{accent-color:var(--pri)}
   <div class="card">
     <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></span><h2>Cuéntame qué ha pasado</h2></div>
     <textarea id="say" placeholder="Ej.: Me he pinchado 5 de NovoRapid y he comido lentejas con un trozo de pan. Estoy en 145 con flecha hacia arriba."></textarea>
-    <p class="hint" id="sayHint">Para hablar, pulsa el micrófono del teclado del iPhone o usa Siri ("Oye Siri, apunta en Glucosa"). Puedes juntar varias cosas en un mensaje.</p>
+    <p class="hint" id="sayHint">Para hablar, pulsa el micrófono del teclado del iPhone o usa Siri ("Oye Siri, apunta en Sintonía"). Puedes juntar varias cosas en un mensaje.</p>
     <div class="acts">
       <label class="btn act photo" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
       <label class="btn act photo" for="photo" id="labelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Etiqueta</label>
@@ -378,7 +412,7 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
   <div class="card">
     <div class="ttl"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h2>Apuntar con Siri</h2></div>
-    <p class="hint" style="margin-top:0">Para decir "Oye Siri, apunta en Glucosa" sin abrir la app. Crea tu clave y pégala en el atajo. Solo se enseña una vez; si creas otra, la anterior deja de funcionar.</p>
+    <p class="hint" style="margin-top:0">Para decir "Oye Siri, apunta en Sintonía" sin abrir la app. Crea tu clave y pégala en el atajo. Solo se enseña una vez; si creas otra, la anterior deja de funcionar.</p>
     <p class="hint" id="atEst"></p>
     <div class="row" style="margin-top:10px"><button id="atNew" class="blue" type="button">Crear clave del atajo</button><button id="atDel" type="button" class="hidden">Desactivar</button></div>
     <div id="atOut" class="out hidden"></div>
@@ -539,24 +573,117 @@ function renderNow(){
 function renderToday(){const t0=new Date();t0.setHours(0,0,0,0);const ev=eventsSince(+t0).slice().reverse();
   $('today').innerHTML=ev.length?ev.map(e=>evRow(e)).join(''):'<p class="hint">Todavía no hay nada registrado hoy.</p>'}
 
-function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=120;
-  const t1=Date.now()+30*60e3,t0=t1-24*36e5;   // últimas 24 h
+/* ---------- gráfica de glucosa (Hoy) ----------
+   Curva suave coloreada por rango, banda objetivo, iconos de lo apuntado debajo,
+   y se puede tocar o deslizar para ver el valor y lo que pasó a esa hora. */
+const GC={lo:'#ff8fa0',ok:'#ffffff',hi:'#ffcf5c'};
+const EVK={rapida:['#6a54d6','NovoRapid'],basal:['#2f74d0','Basal'],comida:['#d97706','Comida'],hipo:['#d43d51','Hipo'],actividad:['#1f9d55','Actividad'],nota:['#5f7774','Nota']};
+let gH=[3,6,12,24].includes(+localStorage.getItem('glucosa_horas'))?+localStorage.getItem('glucosa_horas'):24;
+let gAnim=true,gG=null,gX=null,gTipT=0;
+const gState=(v,lo,hi)=>v<lo?'lo':v>hi?'hi':'ok';
+function gPath(P){ // curva suave sin pasarse de los valores reales (no inventa picos)
+  let d='M'+P[0][0].toFixed(1)+','+P[0][1].toFixed(1);
+  for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+    const mn=Math.min(p1[1],p2[1]),mx=Math.max(p1[1],p2[1]),cl=y=>Math.max(mn,Math.min(mx,y));
+    d+='C'+[p1[0]+(p2[0]-p0[0])/6,cl(p1[1]+(p2[1]-p0[1])/6),p2[0]-(p3[0]-p1[0])/6,cl(p2[1]-(p3[1]-p1[1])/6),p2[0],p2[1]].map(n=>n.toFixed(1)).join(',')}
+  return d}
+function gIcon(tipo,x,y,sz,col){return (IC[tipo]||IC.nota).replace('<svg ','<svg x="'+(x-sz/2).toFixed(1)+'" y="'+(y-sz/2).toFixed(1)+'" width="'+sz+'" height="'+sz+'" color="'+col+'" stroke-width="2.4" ')}
+function gValAt(t){const S=gG.sen;if(!S.length)return null;let best=null,bd=Infinity;
+  for(const p of gG.pts){const d=Math.abs(p.t-t);if(d<bd){bd=d;best=p}}
+  return bd<=Math.max(20*60e3,(gG.t1-gG.t0)/60)?best:null}
+function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=200;
+  const now=Date.now(),span=gH*36e5,t1=now+Math.max(10*60e3,span*.05),t0=t1-span;
   const pts=glucoseSince(t0);const sen=pts.filter(p=>!p.man),man=pts.filter(p=>p.man);
-  const lo=num(prof.lo)||70,hi=num(prof.hi)||180;const ymax=Math.max(300,...pts.map(p=>p.v+20));
-  const X=t=>(t-t0)/(t1-t0)*w,Y=v=>h-14-(v/ymax)*(h-20);
-  let s='<rect x="0" y="'+Y(hi)+'" width="'+w+'" height="'+(Y(lo)-Y(hi))+'" fill="#fff" opacity=".16"/>';
-  s+='<text x="4" y="'+(Y(hi)-4)+'" fill="#fff" opacity=".6" font-size="11">'+hi+'</text><text x="4" y="'+(Y(lo)+12)+'" fill="#fff" opacity=".6" font-size="11">'+lo+'</text>';
-  for(let k=1;k<=4;k++){const tt=new Date(t0);tt.setMinutes(0,0,0);tt.setHours(tt.getHours()+k*6);if(+tt<t1)s+='<text x="'+X(+tt)+'" y="'+(h-1)+'" fill="#fff" opacity=".5" font-size="11" text-anchor="middle">'+pad(tt.getHours())+':00</text>'}
-  s+='<line x1="'+X(Date.now())+'" x2="'+X(Date.now())+'" y1="0" y2="'+(h-14)+'" stroke="#fff" opacity=".25"/>';
-  if(sen.length>1){let d='',prev=null;for(const p of sen){d+=(prev&&p.t-prev<40*60e3?'L':'M')+X(p.t).toFixed(1)+','+Y(p.v).toFixed(1);prev=p.t}
-    s+='<path fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" d="'+d+'"/>'}
-  const last=sen[sen.length-1];if(last){const c=last.v<lo?'#ff9aa6':last.v>hi?'#ffd166':'#fff';s+='<circle cx="'+X(last.t)+'" cy="'+Y(last.v)+'" r="5" fill="'+c+'"/>'}
-  for(const p of man){const c=p.v<lo?'#ff9aa6':p.v>hi?'#ffd166':'#fff';s+='<circle cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="4.5" fill="none" stroke="'+c+'" stroke-width="2"/>'}
-  for(const e of eventsSince(t0).filter(e=>e.tipo==='rapida'))s+='<rect x="'+(X(e.t)-2)+'" y="'+(h-24)+'" width="4" height="10" fill="#e4ddff"/>';
-  for(const e of eventsSince(t0).filter(e=>e.tipo==='comida'))s+='<circle cx="'+X(e.t)+'" cy="'+(h-19)+'" r="4" fill="#ffd166"/>';
-  if(!pts.length)s+='<text x="'+w/2+'" y="'+h/2+'" fill="#fff" opacity=".55" text-anchor="middle" font-size="13">Aquí verás la curva de las últimas 24 horas</text>';
-  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=s}
-const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
+  const lo=num(prof.lo)||70,hi=num(prof.hi)||180;
+  const vmin=40,vmax=Math.max(260,...pts.map(p=>p.v+25));
+  const top=10,bot=h-52,lane=h-32;
+  const X=t=>(t-t0)/(t1-t0)*w,Y=v=>bot-(Math.max(vmin,Math.min(vmax,v))-vmin)/(vmax-vmin)*(bot-top);
+  const yHi=Y(hi),yLo=Y(lo),f=y=>((y-top)/(bot-top)).toFixed(4);
+  const an=gAnim&&pts.length>0;
+  let s='<defs><linearGradient id="gS" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+top+'" y2="'+bot+'">'+
+    '<stop offset="0" stop-color="'+GC.hi+'"/><stop offset="'+f(yHi)+'" stop-color="'+GC.hi+'"/><stop offset="'+f(yHi)+'" stop-color="'+GC.ok+'"/>'+
+    '<stop offset="'+f(yLo)+'" stop-color="'+GC.ok+'"/><stop offset="'+f(yLo)+'" stop-color="'+GC.lo+'"/><stop offset="1" stop-color="'+GC.lo+'"/></linearGradient>'+
+    '<linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+    '<filter id="gGlow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>';
+  // horas
+  const step=gH<=3?1:gH<=6?1:gH<=12?3:6;const tt=new Date(t0);tt.setMinutes(0,0,0);tt.setHours(tt.getHours()+1);
+  while(tt.getHours()%step)tt.setHours(tt.getHours()+1);
+  for(;+tt<t1;tt.setHours(tt.getHours()+step)){const x=X(+tt);if(x<14||x>w-14)continue;
+    s+='<line x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="'+bot+'" stroke="#fff" opacity=".07"/><text x="'+x+'" y="'+(h-3)+'" fill="#fff" opacity=".6" font-size="11" font-weight="700" text-anchor="middle">'+pad(tt.getHours())+':00</text>'}
+  // banda objetivo
+  s+='<rect x="0" y="'+yHi+'" width="'+w+'" height="'+(yLo-yHi)+'" rx="10" fill="#fff" opacity=".10"/>'+
+     '<line x1="0" x2="'+w+'" y1="'+yHi+'" y2="'+yHi+'" stroke="'+GC.hi+'" stroke-opacity=".45" stroke-dasharray="2 6"/>'+
+     '<line x1="0" x2="'+w+'" y1="'+yLo+'" y2="'+yLo+'" stroke="'+GC.lo+'" stroke-opacity=".55" stroke-dasharray="2 6"/>'+
+     '<text x="'+(w-4)+'" y="'+(yHi-5)+'" fill="#fff" opacity=".7" font-size="11" font-weight="800" text-anchor="end">'+hi+'</text>'+
+     '<text x="'+(w-4)+'" y="'+(yLo+13)+'" fill="#fff" opacity=".7" font-size="11" font-weight="800" text-anchor="end">'+lo+'</text>';
+  // ahora
+  const xn=X(now);s+='<line x1="'+xn+'" x2="'+xn+'" y1="'+top+'" y2="'+bot+'" stroke="#fff" opacity=".3" stroke-dasharray="1 4"/>';
+  // curva (se corta si faltan lecturas más de 40 min)
+  const segs=[];let cur=[];for(const p of sen){if(cur.length&&p.t-cur[cur.length-1].t>40*60e3){segs.push(cur);cur=[]}cur.push(p)}if(cur.length)segs.push(cur);
+  for(const g of segs){if(g.length<2)continue;const P=g.map(p=>[X(p.t),Y(p.v)]);const d=gPath(P);
+    s+='<path class="'+(an?'fade':'')+'" d="'+d+'L'+P[P.length-1][0].toFixed(1)+','+bot+'L'+P[0][0].toFixed(1)+','+bot+'Z" fill="url(#gA)"/>'+
+       '<path class="'+(an?'draw':'')+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="7" opacity=".45" filter="url(#gGlow)"/>'+
+       '<path class="'+(an?'draw':'')+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="2.8"/>'}
+  for(const p of man){const c=GC[gState(p.v,lo,hi)];s+='<circle class="'+(an?'pop':'')+'" cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="4.5" fill="#0d7f71" stroke="'+c+'" stroke-width="2.2"/>'}
+  const last=pts[pts.length-1];
+  if(last&&now-last.t<60*60e3){const c=GC[gState(last.v,lo,hi)],x=X(last.t),y=Y(last.v);
+    s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/><circle class="'+(an?'pop':'')+'" cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'" stroke="#0d7f71" stroke-width="2.5"/>'}
+  // lo apuntado: iconos en una fila bajo la curva (si se tocan, se agrupan)
+  const evs=eventsSince(t0).filter(e=>e.tipo!=='glucosa'&&e.t<=t1).sort((a,b)=>a.t-b.t);const groups=[];
+  for(const e of evs){const x=X(e.t),g=groups[groups.length-1];if(g&&x-g.x<24)g.e.push(e);else groups.push({x,e:[e]})}
+  const ord=['hipo','rapida','comida','basal','actividad','nota'];
+  groups.forEach((g,i)=>{const m=g.e.slice().sort((a,b)=>ord.indexOf(a.tipo)-ord.indexOf(b.tipo))[0];const col=(EVK[m.tipo]||EVK.nota)[0];
+    const gv=gValAtRaw(sen,m.t);const x=Math.max(11,Math.min(w-11,g.x));
+    if(gv!=null)s+='<line x1="'+x+'" x2="'+x+'" y1="'+(Y(gv)+4)+'" y2="'+(lane-12)+'" stroke="#fff" opacity=".22" stroke-dasharray="2 3"/>';
+    s+='<g class="'+(an?'pop':'')+'" style="animation-delay:'+(an?(.5+i*.04).toFixed(2):0)+'s"><circle cx="'+x+'" cy="'+lane+'" r="11" fill="#fff"/>'+gIcon(m.tipo,x,lane,13,col);
+    if(g.e.length>1)s+='<circle cx="'+(x+9)+'" cy="'+(lane-9)+'" r="7" fill="#0b5a51" stroke="#fff" stroke-width="1.5"/><text x="'+(x+9)+'" y="'+(lane-5.5)+'" fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">'+g.e.length+'</text>';
+    else if(gH<=6&&(m.tipo==='rapida'||m.tipo==='basal'||m.tipo==='comida'||m.tipo==='hipo')){const tx=m.tipo==='comida'||m.tipo==='hipo'?fmt(m.hc,0)+'g':fmt(m.u)+'u';
+      s+='<text x="'+(x+14)+'" y="'+(lane+4)+'" fill="#fff" font-size="11" font-weight="800">'+tx+'</text>'}
+    s+='</g>'});
+  if(!pts.length)s+='<text x="'+w/2+'" y="'+(bot/2+6)+'" fill="#fff" opacity=".6" text-anchor="middle" font-size="13" font-weight="700">Aquí verás la curva de las últimas '+gH+' horas</text>';
+  s+='<g id="gx"></g>';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=s;
+  gG={t0,t1,w,h,top,bot,lane,X,Y,lo,hi,sen,pts,groups,now};if(an)gAnim=false;
+  // tiempo en rango de lo que se ve
+  const tir=$('tir');if(sen.length>3){const n=sen.length,c={lo:0,ok:0,hi:0};for(const p of sen)c[gState(p.v,lo,hi)]++;const pc=k=>Math.round(c[k]/n*100);
+    tir.innerHTML='<span>En rango <b>'+pc('ok')+' %</b></span><div class="bar" aria-hidden="true">'+(c.lo?'<span style="width:'+pc('lo')+'%;background:'+GC.lo+'"></span>':'')+'<span style="width:'+pc('ok')+'%;background:#fff"></span>'+(c.hi?'<span style="width:'+pc('hi')+'%;background:'+GC.hi+'"></span>':'')+'</div>'+
+      '<span class="x">↓ '+pc('lo')+' % · ↑ '+pc('hi')+' %</span>'}
+  else tir.innerHTML='';
+  document.querySelectorAll('.grange button').forEach(b=>b.classList.toggle('on',+b.dataset.h===gH));
+  if(gX!=null)gShow(gX,true)}
+function gValAtRaw(S,t){if(!S.length||t<S[0].t-15*60e3||t>S[S.length-1].t+15*60e3)return null;let i=S.findIndex(p=>p.t>=t);
+  if(i<=0)return S[Math.max(0,i)].v;const a=S[i-1],b=S[i];if(b.t-a.t>40*60e3)return null;return a.v+(b.v-a.v)*(t-a.t)/(b.t-a.t)}
+function gShow(x,keep){if(!gG)return;const G=gG;x=Math.max(0,Math.min(G.w,x));
+  let t=G.t0+x/G.w*(G.t1-G.t0);if(t>G.now)t=G.now;
+  // si el dedo está sobre un icono, saltar a esa hora
+  const near=G.groups.find(g=>Math.abs(g.x-x)<13);if(near)t=near.e[0].t;
+  const p=gValAt(t);const tShow=p&&!near?p.t:t;const xs=G.X(tShow);gX=xs;
+  let s='<line x1="'+xs+'" x2="'+xs+'" y1="'+G.top+'" y2="'+(G.lane-12)+'" stroke="#fff" stroke-width="1.5" opacity=".8"/>';
+  const gv=near?gValAtRaw(G.sen,t):p?.v;
+  if(gv!=null){const c=GC[gState(gv,G.lo,G.hi)];s+='<circle cx="'+xs+'" cy="'+G.Y(gv)+'" r="9" fill="'+c+'" opacity=".3"/><circle cx="'+xs+'" cy="'+G.Y(gv)+'" r="5.5" fill="'+c+'" stroke="#0d7f71" stroke-width="2.5"/>'}
+  $('gx').innerHTML=s;
+  const tip=$('gtip');let h='<div class="h">'+hhmm(tShow)+(p?.man&&!near?' · apuntada':'')+'</div>';
+  if(gv!=null)h+='<div class="v">'+fmt(gv,0)+'<small>mg/dL</small> '+(p?.tr&&!near?TR[p.tr]:'')+'</div>';
+  const list=near?near.e:G.groups.filter(g=>Math.abs(g.x-xs)<13).flatMap(g=>g.e);
+  for(const e of list.slice(0,4)){const k=EVK[e.tipo]||EVK.nota,x2=evText(e);
+    h+='<div class="e"><i>'+(IC[e.tipo]||IC.nota).replace('<svg ','<svg color="'+k[0]+'" stroke-width="2.4" ')+'</i>'+esc(hhmm(e.t)+' · '+x2.k.replace(/ · .*/,'')+(x2.v&&e.tipo!=='nota'?' · '+x2.v:(e.tipo==='nota'?' · '+x2.v:'')).slice(0,44))+'</div>'}
+  if(gv==null&&!list.length)h+='<div>Sin lectura</div>';
+  tip.innerHTML=h;tip.classList.remove('hidden');
+  const bw=$('gbox').clientWidth,tw=tip.offsetWidth;tip.style.left=Math.max(tw/2,Math.min(bw-tw/2,xs/G.w*bw))+'px';
+  clearTimeout(gTipT);if(!keep)gTipT=setTimeout(gHide,4000)}
+function gHide(){gX=null;$('gtip').classList.add('hidden');const g=$('gx');if(g)g.innerHTML=''}
+{const svg=$('chart');let down=false;
+  const px=e=>{const r=svg.getBoundingClientRect();return (e.clientX-r.left)/r.width*(gG?.w||r.width)};
+  svg.addEventListener('pointerdown',e=>{down=true;gShow(px(e),true)});
+  svg.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')gShow(px(e),true)});
+  const up=()=>{down=false;clearTimeout(gTipT);gTipT=setTimeout(gHide,3500)};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')up()});
+  svg.addEventListener('keydown',e=>{if(!gG)return;const st=gG.w/(gH*6);
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();gShow((gX??gG.X(gG.now))+(e.key==='ArrowLeft'?-st:st))}else if(e.key==='Escape')gHide()});
+  svg.addEventListener('blur',gHide);
+  document.querySelectorAll('.grange button').forEach(b=>b.addEventListener('click',()=>{gH=+b.dataset.h;localStorage.setItem('glucosa_horas',gH);gAnim=true;gHide();drawChart()}));
+  new ResizeObserver(()=>drawChart()).observe(svg)}
+
 
 /* ---------- foto ---------- */
 document.querySelectorAll('label[for=photo]').forEach(l=>l.addEventListener('click',()=>{fotoModo=l.id==='labelBtn'?'etiqueta':'plato'}));
@@ -980,7 +1107,7 @@ $('review').addEventListener('click',e=>{if(e.target.closest('[data-cerrar]'))$(
 $('bkBtn').addEventListener('click',async()=>{const b=$('bkBtn');b.disabled=true;b.lastChild.textContent='Preparando…';
   try{const all=async(tabla,cols)=>{let out=[];for(let p=0;p<200;p++){const {data,error}=await sb.from(tabla).select(cols).order('t').range(p*1000,p*1000+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break}return out};
     const [ev,lec]=await Promise.all([all('eventos','id,t,tipo,datos'),all('lecturas','t,v,tr')]);
-    const blob=new Blob([JSON.stringify({app:'Glucosa D',fecha:new Date().toISOString(),perfil:prof,eventos:ev,lecturas:lec})],{type:'application/json'});
+    const blob=new Blob([JSON.stringify({app:'Sintonía',fecha:new Date().toISOString(),perfil:prof,eventos:ev,lecturas:lec})],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='glucosa-d-copia-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),5000);b.lastChild.textContent='Descargada'}
   catch{b.lastChild.textContent='No se pudo'}finally{b.disabled=false;setTimeout(()=>b.lastChild.textContent='Descargar copia de seguridad',2500)}});

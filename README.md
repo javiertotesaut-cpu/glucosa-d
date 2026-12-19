@@ -1,4 +1,4 @@
-# Glucosa D
+# Sintonía (antes Glucosa D)
 
 App web (instalable en iPhone) para el día a día con diabetes tipo 1: registro por texto/voz y foto,
 calculadora de NovoRapid con ratios propios, historial y lectura automática del FreeStyle Libre vía LibreLinkUp.
@@ -14,14 +14,14 @@ LibreLinkUp no tiene API oficial; se usa la misma vía que nightscout-librelink-
 - `supabase/functions/_shared`: cuenta de la calculadora y hora de Madrid compartidas, y los avisos (`avisos.ts`), que `libre-sync` comprueba tras cada lectura.
 - Avisos (web push): migración `005_avisos.sql`, secretos `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` en las funciones y la clave pública en `docs/config.js` (`vapid`). Se generan con `npx web-push generate-vapid-keys`. `docs/sw.js` muestra las notificaciones.
 
-## Atajo de Siri "Apunta en Glucosa"
+## Atajo de Siri "Apunta en Sintonía"
 
 1. En la app: Perfil → Apuntar con Siri → Crear clave del atajo. Copia la dirección y la clave.
-2. En el iPhone, app Atajos → `+` → nombre "Apunta en Glucosa".
+2. En el iPhone, app Atajos → `+` → nombre "Apunta en Sintonía".
 3. Acción **Dictar texto** (idioma Español; dejar de escuchar: tras una pausa).
 4. Acción **Obtener contenido de URL**: pega la dirección; Método `POST`; Cuerpo `JSON` con dos campos de texto: `clave` (pega la clave) y `texto` (elige la variable "Texto dictado").
 5. Acción **Mostrar resultado** con el "Contenido de la URL". Con Siri, lo lee en voz alta.
-6. Opcional: Ajustes → Botón de acción → Atajo, o Ajustes → Accesibilidad → Tocar → Tocar atrás → Doble toque → "Apunta en Glucosa".
+6. Opcional: Ajustes → Botón de acción → Atajo, o Ajustes → Accesibilidad → Tocar → Tocar atrás → Doble toque → "Apunta en Sintonía".
 
 ## Entrenos del Apple Watch (automático, gratis)
 
