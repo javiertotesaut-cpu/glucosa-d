@@ -126,8 +126,8 @@ Deno.serve(async (req) => {
   const prompt = `Eres el asistente de registro de una mujer con diabetes tipo 1 en España. Convierte su mensaje (dictado por voz, puede tener errores de transcripción) en eventos para su diario.
 Fecha y hora actual: ${now.fecha} ${now.hhmm} (hora de Madrid).
 Perfil: rango ${prof.lo}-${prof.hi} mg/dL. Insulina rápida: NovoRapid. Basal: ${prof.basal || "no indicada"}.
-Rutina habitual: ${prof.rutina || "no indicada"}
-Comidas de siempre (usar estos valores si coinciden): ${prof.alim || "ninguna"}
+${prof.nombre ? "Se llama " + prof.nombre + ".\n" : ""}Rutina habitual: ${prof.rutina || "no indicada"}
+${prof.notoma ? "Alimentos que no toma (alergias, intolerancias o gustos): " + prof.notoma + ". Si un plato es dudoso, no supongas que lleva alguno de estos. Si ella dice que lo ha tomado, apúntalo tal cual.\n" : ""}Comidas de siempre (usar estos valores si coinciden): ${prof.alim || "ninguna"}
 ${alimentosPrompt(prof)}
 ${s ? `Glucosa actual del sensor: ${s.v} mg/dL${s.tr ? " (" + TRN[s.tr] + ")" : ""} a las ${madrid(s.t).hhmm}. No la registres como evento salvo que ella diga otro valor, y no le preguntes la glucosa.` : ""}
 
