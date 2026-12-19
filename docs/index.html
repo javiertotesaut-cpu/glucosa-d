@@ -624,7 +624,7 @@ function renderReview(resumen,pregunta){
 /* Dosis directamente en Hoy: usa la misma cuenta que la calculadora (ratios de Perfil) */
 let dupHoy=false;
 function quickDose(hc,gp){$('dHc').value=Math.round(hc);delete $('dReal').dataset.touched;delete $('dG').dataset.touched;delete $('dFr').dataset.touched;
-  $('dG').value='';$('dTr').value='';autoFranja();if(gp){$('dG').value=gp.v;$('dTr').value=gp.tr||''}calc();
+  $('dG').value='';$('dTr').value='';if(!$('dEj').dataset.touched)$('dEj').checked=false;autoFranja();if(gp){$('dG').value=gp.v;$('dTr').value=gp.tr||''}calc();
   return {total:lastCalc?.total??null,alerts:$('dAlerts').innerHTML,fr:$('dFr').value,g:num($('dG').value)}}
 function doseBox(d,id){
   const head='<div class="lbl" style="opacity:1;color:var(--ins);font-weight:800">Dosis orientativa de NovoRapid</div>';
@@ -635,7 +635,9 @@ function doseBox(d,id){
     '<button type="button" class="ghost" data-vercuenta="1" style="align-self:flex-end">Ver la cuenta</button></div></div>'}
 function updRvDose(){const box=$('rvDose');if(!box)return;
   const hc=pending.filter(x=>x.tipo==='comida').reduce((s,x)=>s+(x.hc||0),0);
-  box.innerHTML=doseBox(quickDose(hc,pending.find(x=>x.tipo==='glucosa')),'rvU')}
+  // lo que acaba de contar (ejercicio hecho o previsto) también cuenta, aunque aún no esté guardado
+  const prev=events;events=[...events,...pending.filter(x=>x.tipo==='actividad')].sort((a,b)=>a.t-b.t);
+  try{box.innerHTML=doseBox(quickDose(hc,pending.find(x=>x.tipo==='glucosa')),'rvU')}finally{events=prev}}
 function doseEv(u,id){const ev={id:uid(),t:Date.now(),tipo:'rapida',u,origen:'calculadora'};if(lastCalc?.total!=null)ev.nota='Calculadora sugería '+fmt(lastCalc.total)+' u';return ev}
 function dupCheck(){const dup=events.find(e=>e.tipo==='rapida'&&Math.abs(Date.now()-e.t)<20*60e3);
   if(dup&&!dupHoy){dupHoy=true;$('review').insertAdjacentHTML('afterbegin','<div class="alert warn">Ya hay '+fmt(dup.u)+' u apuntadas a las '+hhmm(dup.t)+'. Si es otra dosis distinta, pulsa otra vez.</div>');return false}
@@ -691,7 +693,7 @@ function actCerca(at=Date.now()){
   return {prevista,hecha}}
 let lastCalc=null;
 function calc(){
-  const hc=num($('dHc').value)||0,g=num($('dG').value),tr=$('dTr').value,fr=$('dFr').value,ej=$('dEj').checked;
+  const hc=num($('dHc').value)||0,g=num($('dG').value),tr=$('dTr').value,fr=$('dFr').value;let ej=$('dEj').checked;
   const ratio=num(prof.ratios?.[fr]),isf=num(prof.isf),obj=num(prof.obj),lo=num(prof.lo)||70,paso=num(prof.paso)||1;
   const A=[],S=[];let ok=true;
   const needRatio=fr!=='correccion'&&hc>0;
@@ -700,7 +702,7 @@ function calc(){
   else if(g!=null&&g<100&&(tr==='baja'||tr==='baja_rapido'))A.push(['warn','Está baja y bajando. Mejor comer primero y ponerse la insulina después, o reducir la dosis.']);
   if(g!=null&&g>=250)A.push(['warn','Glucosa de 250 o más: buen momento para mirar cetonas.']);
   const ac=actCerca();
-  if(ac.prevista&&!$('dEj').dataset.touched&&!$('dEj').checked){$('dEj').checked=true}
+  if(ac.prevista&&!$('dEj').dataset.touched&&!$('dEj').checked){$('dEj').checked=true;ej=true}
   if(ac.prevista)A.push(['info','Ejercicio previsto a las '+hhmm(ac.prevista.t)+(ac.prevista.desc?' ('+ac.prevista.desc+')':'')+': se aplica la reducción por ejercicio.']);
   else if(ac.hecha)A.push(['info','Hizo '+(ac.hecha.desc||'ejercicio')+' a las '+hhmm(ac.hecha.t)+': la sensibilidad puede estar más alta unas horas.']);
   const lr=lastRapid();if(lr&&lr.t<=Date.now()&&Date.now()-lr.t<2*36e5)A.push(['warn','Se puso '+fmt(lr.u)+' u de NovoRapid a las '+hhmm(lr.t)+'. Ojo con acumular dosis.']);
