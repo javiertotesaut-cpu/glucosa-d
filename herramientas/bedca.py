@@ -14,7 +14,8 @@ Uso personal y no comercial, citando la fuente, según las condiciones de BEDCA.
 import json, sys, time, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 
-URL = "https://www.bedca.net/bdpub/procquery.php"
+# La web de BEDCA a veces solo atiende por http; se prueba https y luego http.
+URLS = ["https://www.bedca.net/bdpub/procquery.php", "http://www.bedca.net/bdpub/procquery.php"]
 RAIZ = Path(__file__).resolve().parent.parent
 HEAD = {"Content-Type": "text/xml", "User-Agent": "glucosa-d", "Origin": "https://www.bedca.net",
         "Referer": "https://www.bedca.net/bdpub/index.php"}
@@ -24,10 +25,13 @@ ATTRS_DET = ["f_id", "f_ori_name", "f_eng_name", "c_id", "c_eng_name", "best_loc
 def q(xml: str) -> ET.Element:
     for intento in range(4):
         try:
-            req = urllib.request.Request(URL, data=xml.encode(), headers=HEAD)
+            req = urllib.request.Request(URLS[0], data=xml.encode(), headers=HEAD)
             with urllib.request.urlopen(req, timeout=60) as r:
                 return ET.fromstring(r.read())
         except Exception as e:  # noqa: BLE001
+            if len(URLS) > 1 and intento == 0:
+                print(f"{URLS.pop(0)} no responde ({e}); pruebo {URLS[0]}", file=sys.stderr)
+                continue
             if intento == 3:
                 raise
             time.sleep(2 * (intento + 1))
