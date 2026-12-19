@@ -91,6 +91,12 @@ section[data-v]{display:none}section[data-v].on{display:block}
 @keyframes s{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .hidden{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:40px;padding:6px 12px;border-radius:99px;font-size:14px;background:var(--soft);border-color:var(--line)}
+.chips button small{color:var(--mute);font-weight:600;margin-left:4px}
+.act.mic.on{background:var(--bad);color:#fff}
+.sw{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:600;margin-top:8px}
+.sw input{width:22px;height:22px;margin:0;flex:none}
 </style>
 </head>
 <body>
@@ -117,18 +123,27 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <main>
 <!-- HOY -->
 <section data-v="hoy">
+  <div id="cola" class="alert warn hidden"></div>
+  <div id="basalBox" class="card hidden"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Basal de hoy</h3><p class="hint" id="basalTxt" style="margin:2px 0 0"></p></div><button id="basalOk" class="pri" type="button">Apuntar</button></div></div>
   <div class="card">
     <h2>Cuéntame qué ha pasado</h2>
     <textarea id="say" placeholder="Ej.: Me he pinchado 5 de NovoRapid y he comido lentejas con un trozo de pan. Estoy en 145 con flecha hacia arriba."></textarea>
-    <p class="hint">Para hablar, pulsa el micrófono del teclado del iPhone. Puedes juntar varias cosas en un mensaje.</p>
+    <p class="hint" id="sayHint">Para hablar, pulsa el micrófono del teclado del iPhone o usa Siri ("Oye Siri, apunta en Glucosa"). Puedes juntar varias cosas en un mensaje.</p>
     <div class="acts">
       <label class="btn act" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
+      <button id="mic" class="act mic hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hablar</span></button>
       <button id="go" class="act pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>Interpretar</span></button>
     </div>
     <input id="photo" type="file" accept="image/*" class="hidden">
     <div class="row" style="margin-top:10px"><img id="thumb" alt="Foto de la comida"><button id="clearPhoto" class="hidden" type="button">Quitar foto</button></div>
     <div id="aiOff" class="alert info hidden">El asistente no está disponible en esta vista. Puedes usar el registro rápido de abajo.</div>
     <div id="review"></div>
+  </div>
+
+  <div class="card" id="favBox">
+    <h3>Lo de siempre</h3>
+    <p class="hint" style="margin-top:0">Un toque y queda apuntado a esta hora. Sale de lo que más come.</p>
+    <div class="chips" id="favs"></div>
   </div>
 
   <div class="card">
@@ -194,6 +209,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <div class="row" style="margin-top:12px">
       <button id="aBtn" class="pri" type="button">Buscar patrones</button>
       <button id="cBtn" type="button">Copiar resumen</button>
+      <button id="bkBtn" type="button">Descargar copia de seguridad</button>
     </div>
     <div id="aOut" class="out hidden"></div>
   </div>
@@ -243,9 +259,33 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <h2>Su día a día</h2>
     <p class="hint" style="margin-top:0">Esto lo lee el asistente para entenderla mejor al estimar comidas y buscar patrones.</p>
     <label>Insulina basal (nombre, dosis y hora)<input id="pBasal" placeholder="Ej.: Tresiba 14 u a las 22:00"></label>
+    <div class="grid2" style="margin-top:10px">
+      <label>Unidades de basal<input id="pBasalU" type="number" inputmode="decimal" step="0.5"></label>
+      <label>Hora de la basal<input id="pBasalH" type="time"></label>
+    </div>
+    <p class="hint">Con esto, en Hoy aparece "Apuntar basal" con un toque y te avisa si se te olvida.</p>
     <label style="margin-top:10px">Rutina habitual<textarea id="pRutina" placeholder="Horario de trabajo, días de deporte, a qué hora suele comer, cómo duerme…"></textarea></label>
     <label style="margin-top:10px">Comidas de siempre y sus carbohidratos<textarea id="pAlim" placeholder="Ej.: Mi tostada de siempre con tomate = 30 g. Café con leche = 6 g."></textarea></label>
     <div class="row" style="margin-top:12px"><button id="pSave" class="pri" type="button">Guardar perfil</button><span id="pMsg" class="hint"></span></div>
+  </div>
+  <div class="card">
+    <h2>Avisos</h2>
+    <p class="hint" style="margin-top:0">Notificaciones en este móvil. En iPhone hace falta tener la app añadida a la pantalla de inicio. No sustituyen a las alarmas de la app del Libre.</p>
+    <p class="hint" id="pushEst"></p>
+    <div class="row" style="margin-top:8px"><button id="pushOn" class="blue" type="button">Activar avisos en este móvil</button><button id="pushOff" type="button" class="hidden">Quitar de este móvil</button></div>
+    <label class="sw"><input id="pushBajas" type="checkbox"> En este móvil, solo bajadas</label>
+    <h3 style="margin-top:16px">Qué avisar</h3>
+    <label class="sw"><input id="aBajo" type="checkbox"> Glucosa baja</label>
+    <label class="sw"><input id="aPrev" type="checkbox"> Va a bajar pronto (unos 20 min antes)</label>
+    <label class="sw"><input id="aAlto" type="checkbox"> Alta mantenida, con la corrección sugerida</label>
+    <div class="grid2" style="margin-top:6px">
+      <label>Alta a partir de (mg/dL)<input id="aAltoU" type="number" inputmode="numeric"></label>
+      <label>Durante (minutos)<input id="aAltoM" type="number" inputmode="numeric"></label>
+    </div>
+    <label class="sw"><input id="aComida" type="checkbox"> Subida sin comida apuntada</label>
+    <label class="sw"><input id="aSensor" type="checkbox"> Sensor sin datos más de 30 min</label>
+    <label class="sw"><input id="aBasal" type="checkbox"> Basal olvidada</label>
+    <p class="hint" id="avMsg">Los cambios se guardan solos.</p>
   </div>
   <div class="card">
     <h2>Quién puede entrar</h2>
@@ -334,7 +374,7 @@ async function loadProfile(){const {data,error}=await sb.from('perfil').select('
 async function loadLibre(){const {data}=await sb.rpc('libre_resumen');libre=(data&&data[0])||null}
 let loading=false;
 async function refresh(){if(!sb||loading)return;loading=true;
-  try{await Promise.all([loadEvents(),loadSensor(),loadProfile(),loadLibre()]);syncLabel();renderAll()}
+  try{await Promise.all([loadEvents(),loadSensor(),loadProfile(),loadLibre()]);syncLabel();if(!(editing&&document.activeElement?.closest('.edit')))renderAll()}
   catch(err){$('sync').textContent='Sin conexión'}finally{loading=false}}
 function syncLabel(){const s=sensor[sensor.length-1];let t;
   if(libre?.ultimo_error&&(!libre.ultimo_ok||new Date(libre.actualizado)>new Date(libre.ultimo_ok)))t='Libre: error';
@@ -342,10 +382,36 @@ function syncLabel(){const s=sensor[sensor.length-1];let t;
   else t=libre?'Libre: esperando datos':'Libre sin conectar';
   $('sync').textContent=t;$('sync').title=libre?.ultimo_error||''}
 
+/* Sin cobertura: lo que no se puede guardar queda en el móvil y se envía al volver la conexión */
+const QK='glucosa_cola';
+const cola=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch{return []}};
+const setCola=q=>{localStorage.setItem(QK,JSON.stringify(q));renderCola()};
+function renderCola(){const n=cola().length;$('cola').classList.toggle('hidden',!n);$('cola').textContent=n?n+(n===1?' registro pendiente':' registros pendientes')+' de enviar (sin conexión). Se enviará solo.':''}
+async function flushCola(){const q=cola();if(!q.length||!sb)return;
+  const {error}=await sb.from('eventos').upsert(q.map(evToRow),{onConflict:'id',ignoreDuplicates:true});if(!error)setCola([])}
+addEventListener('online',()=>flushCola().then(refresh));
 async function addEvents(list){
-  const {error}=await sb.from('eventos').insert(list.map(evToRow));
-  if(error){alert2('No se pudo guardar. Revisa la conexión e inténtalo de nuevo.');return false}
+  let error=null;try{({error}=await sb.from('eventos').insert(list.map(evToRow)))}catch(e){error=e}
+  if(error){const offline=!navigator.onLine||/fetch|network|Load failed/i.test(String(error.message||error));
+    if(!offline){alert2('No se pudo guardar. Inténtalo de nuevo.');return false}
+    setCola([...cola(),...list])}
   events=[...events,...list].sort((a,b)=>a.t-b.t);renderAll();return true}
+let editing=null;
+function editForm(e){const f=(lbl,k,v,st)=>'<label>'+lbl+'<input data-ef="'+k+'" type="number" inputmode="decimal" step="'+(st||'any')+'" value="'+esc(v??'')+'"></label>';
+  let b='<label>Hora<input data-ef="hora" type="time" value="'+hhmm(e.t)+'"></label>';
+  if(e.tipo==='glucosa')b=f('mg/dL','v',e.v)+b;else if(e.tipo==='rapida'||e.tipo==='basal')b=f('Unidades','u',e.u,'0.5')+b;
+  else if(e.tipo==='comida'||e.tipo==='hipo')b=f('Carbohidratos (g)','hc',e.hc)+b;
+  else if(e.tipo==='actividad')b=f('Minutos','min',e.min)+b;
+  const txt=e.tipo==='comida'?'desc':e.tipo==='nota'?'texto':e.tipo==='actividad'?'desc':'nota';
+  return '<div class="edit" data-edit="'+esc(e.id)+'"><div class="grid2">'+b+'</div><label style="margin-top:8px">Texto<input data-ef="'+txt+'" data-txt="1" value="'+esc(e[txt]??'')+'"></label>'+
+    '<div class="row" style="margin-top:8px"><button type="button" class="pri" data-edsave="'+esc(e.id)+'">Guardar cambios</button><button type="button" data-edcancel="1">Cancelar</button></div></div>'}
+async function saveEdit(id,box){const e=events.find(x=>x.id===id);if(!e)return;const n={...e};
+  box.querySelectorAll('[data-ef]').forEach(i=>{const k=i.dataset.ef;
+    if(k==='hora'){const m=/^(\d{1,2}):(\d{2})/.exec(i.value);if(m){const d=new Date(e.t);d.setHours(+m[1],+m[2],0,0);n.t=+d}}
+    else if(i.dataset.txt)n[k]=i.value.trim();else{const v=num(i.value);if(v!=null)n[k]=v}});
+  const r=evToRow(n);const {error}=await sb.from('eventos').update({t:r.t,datos:r.datos}).eq('id',id);
+  if(error){alert('No se pudo guardar el cambio.');return}
+  events=events.map(x=>x.id===id?n:x).sort((a,b)=>a.t-b.t);editing=null;renderAll()}
 async function delEvent(id){const {error}=await sb.from('eventos').delete().eq('id',id);if(!error){events=events.filter(e=>e.id!==id);renderAll()}}
 function alert2(msg){$('review').insertAdjacentHTML('afterbegin','<div class="alert bad">'+esc(msg)+'</div>')}
 
@@ -364,14 +430,15 @@ function evText(e){
     case 'basal':return {k:'Basal',v:fmt(e.u)+' u'};
     case 'comida':return {k:'Comida · '+fmt(e.hc,0)+' g HC',v:e.desc||''};
     case 'hipo':return {k:'Hipo tratada',v:fmt(e.hc,0)+' g HC'};
-    case 'actividad':return {k:'Actividad',v:(e.desc||'')+(e.min?' · '+e.min+' min':'')+(e.int?' · '+e.int:'')};
+    case 'actividad':return {k:e.prevista?'Ejercicio previsto':'Actividad'+(e.origen==='reloj'?' · reloj':''),v:(e.desc||'')+(e.min?' · '+fmt(e.min,0)+' min':'')+(e.int?' · '+e.int:'')};
     default:return {k:'Nota'+(e.cat?' · '+e.cat:''),v:e.texto||''};
   }
 }
 function evRow(e,del=true){const x=evText(e);
   const col={glucosa:'var(--ok)',rapida:'var(--acc)',basal:'var(--blue)',comida:'var(--warn)',hipo:'var(--bad)'}[e.tipo]||'var(--mute)';
   return '<div class="ev"><div class="t">'+hhmm(e.t)+'</div><div><div class="k"><i class="dot" style="background:'+col+'"></i>'+esc(x.k)+'</div><div>'+esc(x.v)+(e.nota?' <span class="hint">· '+esc(e.nota)+'</span>':'')+'</div></div>'+
-  (del?'<button type="button" data-del="'+esc(e.id)+'" aria-label="Borrar">Borrar</button>':'')+'</div>'}
+  (del?'<div class="row" style="gap:4px;justify-content:flex-end"><button type="button" data-ed="'+esc(e.id)+'">Editar</button><button type="button" data-del="'+esc(e.id)+'" aria-label="Borrar">Borrar</button></div>':'')+'</div>'+
+  (editing===e.id?editForm(e):'')}
 
 /* ---------- cabecera + hoy ---------- */
 function renderNow(){
@@ -408,9 +475,12 @@ const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
 
 /* ---------- foto ---------- */
 $('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-  try{photoBlob=await shrink(f)}catch{photoBlob=f}
+  try{photoBlob=await shrink(f)}catch{try{photoBlob=await shrinkImg(f)}catch{photoBlob=null;$('review').innerHTML='<div class="alert bad">No he podido leer esa foto. Prueba a hacerla desde aquí con la cámara.</div>';return}}
   $('thumb').src=URL.createObjectURL(photoBlob);$('thumb').style.display='block';$('clearPhoto').classList.remove('hidden')});
 $('clearPhoto').addEventListener('click',()=>{photoBlob=null;$('photo').value='';$('thumb').style.display='none';$('clearPhoto').classList.add('hidden')});
+async function shrinkImg(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
+  const m=1280,sc=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('foto')),'image/jpeg',.85))}finally{URL.revokeObjectURL(url)}}
 async function shrink(file){const bmp=await createImageBitmap(file);const m=1280,sc=Math.min(1,m/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
@@ -418,7 +488,7 @@ async function shrink(file){const bmp=await createImageBitmap(file);const m=1280
 /* ---------- interpretar ---------- */
 function ctx(){return 'Perfil: rango '+(prof.lo||70)+'-'+(prof.hi||180)+' mg/dL. Insulina rápida: NovoRapid. Basal: '+(prof.basal||'no indicada')+
   '.\nRutina habitual: '+(prof.rutina||'no indicada')+'\nComidas de siempre (usar estos valores si coinciden): '+(prof.alim||'ninguna')}
-function sensorNow(){const s=sensor[sensor.length-1];return s&&Date.now()-s.t<20*60e3?`Glucosa actual del sensor: ${s.v} mg/dL${s.tr?' ('+TRN[s.tr]+')':''} a las ${hhmm(s.t)}. No la registres como evento salvo que ella diga otro valor.`:''}
+function sensorNow(){const s=sensor[sensor.length-1];return s&&Date.now()-s.t<20*60e3?`Glucosa actual del sensor: ${s.v} mg/dL${s.tr?' ('+TRN[s.tr]+')':''} a las ${hhmm(s.t)}. No la registres como evento salvo que ella diga otro valor, y no le preguntes la glucosa.`:''}
 $('go').addEventListener('click',async()=>{
   const txt=$('say').value.trim();if(!txt&&!photoBlob)return;
   const now=new Date();
@@ -437,7 +507,7 @@ Cada evento tiene "tipo" y "hora" ("HH:MM", 24 h; si dice "hace media hora" calc
 - {"tipo":"basal","u":unidades}
 - {"tipo":"comida","desc":texto breve,"items":[{"n":alimento y ración estimada,"hc":gramos}],"hc":total gramos de carbohidratos,"conf":"alta|media|baja","sup":supuestos en una frase}
 - {"tipo":"hipo","hc":gramos tomados para remontar}
-- {"tipo":"actividad","desc":texto,"min":minutos|null,"int":"suave|moderada|intensa"|null}
+- {"tipo":"actividad","desc":texto,"min":minutos|null,"km":kilómetros|null,"int":"suave|moderada|intensa"|null,"prevista":true si la va a hacer (aún no la ha hecho)}
 - {"tipo":"nota","cat":"estrés|enfermedad|regla|sueño|alcohol|cambio de rutina|viaje|otro","texto":texto}
 Para comidas estima carbohidratos con raciones españolas habituales; con foto, usa el tamaño del plato y los cubiertos como referencia y fíjate bien en cada alimento. Explica los supuestos. Si falta un dato clave (cantidad, tipo de pan, si llevaba azúcar), pon una sola pregunta corta en "pregunta". "resumen" es una frase en español de lo que has entendido. No calcules dosis: eso lo hace la calculadora de la app.`;
   const lbl=$('go').querySelector('span');$('go').disabled=true;lbl.textContent='Pensando…';
@@ -451,14 +521,16 @@ Para comidas estima carbohidratos con raciones españolas habituales; con foto, 
 });
 function toEvent(e){const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec(e.hora||'');
   if(m)d.setHours(+m[1],+m[2],0,0);if(e.ayer)d.setDate(d.getDate()-1);
-  if(!e.ayer&&+d>Date.now()+5*60e3)d.setDate(d.getDate()-1);
-  const o={id:uid(),t:+d,tipo:e.tipo,origen:photoBlob?'foto':'voz'};
+  const prev=e.tipo==='actividad'&&e.prevista===true;
+  if(!e.ayer&&!prev&&+d>Date.now()+5*60e3)d.setDate(d.getDate()-1);
+  if(prev&&+d<Date.now()-60*60e3)d.setDate(d.getDate()+1);
+  const o={id:uid(),t:+d,tipo:e.tipo,origen:photoBlob?'foto':'voz'};if(prev)o.prevista=true;
   switch(e.tipo){
     case 'glucosa':o.v=num(e.v);o.tr=TR[e.tr]?e.tr:null;if(o.v==null)return null;break;
     case 'rapida':case 'basal':o.u=num(e.u);if(o.u==null)return null;break;
     case 'comida':o.desc=String(e.desc||'');o.items=(e.items||[]).map(i=>({n:String(i.n||''),hc:num(i.hc)||0}));o.hc=num(e.hc)??o.items.reduce((s,i)=>s+i.hc,0);o.conf=String(e.conf||'');o.sup=String(e.sup||'');break;
     case 'hipo':o.hc=num(e.hc)||15;break;
-    case 'actividad':o.desc=String(e.desc||'');o.min=num(e.min);o.int=e.int?String(e.int):null;break;
+    case 'actividad':o.desc=String(e.desc||'');o.min=num(e.min);o.km=num(e.km);o.int=e.int?String(e.int):null;break;
     case 'nota':o.cat=String(e.cat||'otro');o.texto=String(e.texto||'');break;
     default:return null}
   return o}
@@ -503,7 +575,11 @@ $('qAdd').addEventListener('click',async()=>{const v=num($('qVal').value);if(v==
   if(tp==='glucosa')e.v=v;else if(tp==='rapida'||tp==='basal')e.u=v;else{e.hc=v;if(tp==='comida')e.desc=$('qNota').value.trim()||'Comida'}
   if($('qNota').value.trim()&&tp!=='comida')e.nota=$('qNota').value.trim();
   if(await addEvents([e])){$('qVal').value='';$('qNota').value='';$('qHora').value=hhmm(Date.now())}});
-document.addEventListener('click',async e=>{const b=e.target.closest('button[data-del]');if(!b)return;b.disabled=true;await delEvent(b.dataset.del)});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del){b.disabled=true;await delEvent(b.dataset.del)}
+  else if(b.dataset.ed){editing=editing===b.dataset.ed?null:b.dataset.ed;renderAll()}
+  else if(b.dataset.edcancel){editing=null;renderAll()}
+  else if(b.dataset.edsave){b.disabled=true;await saveEdit(b.dataset.edsave,b.closest('.edit'));b.disabled=false}});
 
 /* ---------- calculadora ---------- */
 function franjaAt(d){const mins=d.getHours()*60+d.getMinutes();let f='cena',best=-1;
@@ -513,6 +589,11 @@ function autoFranja(){if(!$('dFr').dataset.touched)$('dFr').value=franjaAt(new D
 $('dFr').addEventListener('change',()=>{$('dFr').dataset.touched=1});
 $('dG').addEventListener('input',()=>{$('dG').dataset.touched=1});
 ['dHc','dG','dTr','dFr','dEj'].forEach(i=>$(i).addEventListener('input',calc));
+$('dEj').addEventListener('change',()=>{$('dEj').dataset.touched=1});
+function actCerca(at=Date.now()){
+  const prevista=events.find(e=>e.tipo==='actividad'&&e.prevista&&e.t>=at-30*60e3&&e.t<=at+2*36e5);
+  const hecha=events.filter(e=>e.tipo==='actividad'&&!e.prevista&&e.t<=at&&e.t>=at-8*36e5&&(e.int==='moderada'||e.int==='intensa'||(e.min||0)>=30||(e.km||0)>=3)).pop();
+  return {prevista,hecha}}
 let lastCalc=null;
 function calc(){
   const hc=num($('dHc').value)||0,g=num($('dG').value),tr=$('dTr').value,fr=$('dFr').value,ej=$('dEj').checked;
@@ -523,7 +604,11 @@ function calc(){
   if(g!=null&&g<lo){A.push(['bad','Glucosa por debajo de '+lo+'. Primero hay que remontar (por ejemplo 15 g de hidratos rápidos y volver a mirar en 15 min). No se calcula bolo.']);ok=false}
   else if(g!=null&&g<100&&(tr==='baja'||tr==='baja_rapido'))A.push(['warn','Está baja y bajando. Mejor comer primero y ponerse la insulina después, o reducir la dosis.']);
   if(g!=null&&g>=250)A.push(['warn','Glucosa de 250 o más: buen momento para mirar cetonas.']);
-  const lr=lastRapid();if(lr&&Date.now()-lr.t<2*36e5)A.push(['warn','Se puso '+fmt(lr.u)+' u de NovoRapid a las '+hhmm(lr.t)+'. Ojo con acumular dosis.']);
+  const ac=actCerca();
+  if(ac.prevista&&!$('dEj').dataset.touched&&!$('dEj').checked){$('dEj').checked=true}
+  if(ac.prevista)A.push(['info','Ejercicio previsto a las '+hhmm(ac.prevista.t)+(ac.prevista.desc?' ('+ac.prevista.desc+')':'')+': se aplica la reducción por ejercicio.']);
+  else if(ac.hecha)A.push(['info','Hizo '+(ac.hecha.desc||'ejercicio')+' a las '+hhmm(ac.hecha.t)+': la sensibilidad puede estar más alta unas horas.']);
+  const lr=lastRapid();if(lr&&lr.t<=Date.now()&&Date.now()-lr.t<2*36e5)A.push(['warn','Se puso '+fmt(lr.u)+' u de NovoRapid a las '+hhmm(lr.t)+'. Ojo con acumular dosis.']);
   if(tr&&!num(prof.trend?.[tr]))A.push(['info','Flecha '+TR[tr]+' ('+TRN[tr]+'): no cambia la cuenta porque no hay ajuste por flecha en Perfil.']);
   const iobv=iob();let total=null;
   if(ok){
@@ -549,14 +634,18 @@ function calc(){
   lastCalc={hc,g,tr,fr,total};
 }
 $('dReal').addEventListener('input',()=>{$('dReal').dataset.touched=1});
+let dupOk=false;
 $('dSave').addEventListener('click',async()=>{const u=num($('dReal').value);if(u==null){$('dReal').focus();return}
+  const dup=events.find(e=>e.tipo==='rapida'&&Math.abs(Date.now()-e.t)<20*60e3);
+  if(dup&&!dupOk){dupOk=true;$('dAlerts').insertAdjacentHTML('afterbegin','<div class="alert warn">Ya hay '+fmt(dup.u)+' u apuntadas a las '+hhmm(dup.t)+'. Si es otra dosis distinta, pulsa otra vez "Registrar dosis".</div>');return}
+  dupOk=false;
   const ev=[{id:uid(),t:Date.now(),tipo:'rapida',u,origen:'calculadora'}];
   if(lastCalc?.total!=null)ev[0].nota='Calculadora sugería '+fmt(lastCalc.total)+' u';
   if(lastCalc?.hc)ev[0].hc_calc=lastCalc.hc;
   const g=num($('dG').value);const lg=lastGlu();
   if(g!=null&&!(lg&&lg.v===g&&Date.now()-lg.t<20*60e3))ev.push({id:uid(),t:Date.now(),tipo:'glucosa',v:g,tr:$('dTr').value||null,origen:'calculadora'});
   $('dSave').disabled=true;
-  if(await addEvents(ev)){$('dSave').textContent='Registrada';['dHc','dG','dReal'].forEach(i=>{$(i).value='';delete $(i).dataset.touched});$('dTr').value='';$('dEj').checked=false;delete $('dFr').dataset.touched;
+  if(await addEvents(ev)){$('dSave').textContent='Registrada';['dHc','dG','dReal'].forEach(i=>{$(i).value='';delete $(i).dataset.touched});$('dTr').value='';$('dEj').checked=false;delete $('dEj').dataset.touched;delete $('dFr').dataset.touched;
     setTimeout(()=>{$('dSave').textContent='Registrar dosis';$('dSave').disabled=false;location.hash='#hoy'},1200)}else $('dSave').disabled=false});
 
 /* ---------- historial ---------- */
@@ -622,12 +711,19 @@ function fillProfile(){const p=prof;
   FR.forEach(k=>{$('pR_'+k).value=p.ratios?.[k]??'';$('pH_'+k).value=p.horas?.[k]??DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>$('pT_'+k).value=p.trend?.[k]??'');
   $('pIsf').value=p.isf??'';$('pObj').value=p.obj??'';$('pDia').value=p.dia??4;$('pLo').value=p.lo??70;$('pHi').value=p.hi??180;$('pPaso').value=String(p.paso??1);
-  $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pAlim').value=p.alim??''}
+  $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pAlim').value=p.alim??'';
+  $('pBasalU').value=p.basal_u??'';$('pBasalH').value=p.basal_hora??'';
+  const a={...AV,...(p.avisos||{})};$('aBajo').checked=a.bajo;$('aPrev').checked=a.prevision;$('aAlto').checked=a.alto;$('aAltoU').value=a.altoUmbral;$('aAltoM').value=a.altoMin;
+  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal}
+const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true};
 $('pSave').addEventListener('click',async()=>{
   const p={ratios:{},horas:{},trend:{}};FR.forEach(k=>{p.ratios[k]=num($('pR_'+k).value);p.horas[k]=$('pH_'+k).value||DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>p.trend[k]=num($('pT_'+k).value));
   Object.assign(p,{isf:num($('pIsf').value),obj:num($('pObj').value),dia:num($('pDia').value)??4,lo:num($('pLo').value)??70,hi:num($('pHi').value)??180,paso:num($('pPaso').value)??1,
-    ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),alim:$('pAlim').value.trim()});
+    ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),alim:$('pAlim').value.trim(),
+    basal_u:num($('pBasalU').value),basal_hora:$('pBasalH').value||null,
+    avisos:{activo:true,bajo:$('aBajo').checked,prevision:$('aPrev').checked,alto:$('aAlto').checked,altoUmbral:num($('aAltoU').value)??200,altoMin:num($('aAltoM').value)??60,
+      sinComida:$('aComida').checked,sinSensor:$('aSensor').checked,basal:$('aBasal').checked}});
   $('pSave').disabled=true;
   const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
   if(error)$('pMsg').textContent='No se pudo guardar.';else{prof={...DEF,...p};$('pMsg').textContent='Guardado.';calc();renderNow()}
@@ -653,6 +749,73 @@ async function copyBtn(b,txt){try{await navigator.clipboard.writeText(txt);const
 $('atCopyUrl').addEventListener('click',e=>copyBtn(e.currentTarget,atUrl()));
 $('atCopyKey').addEventListener('click',e=>copyBtn(e.currentTarget,atKey));
 
+/* ---------- basal con un toque ---------- */
+function renderBasal(){const u=num(prof.basal_u),h=prof.basal_hora;const box=$('basalBox');
+  if(!u||!h){box.classList.add('hidden');return}
+  const m=/^(\d{1,2}):(\d{2})/.exec(h);const at=new Date();at.setHours(+m[1],+m[2],0,0);
+  const t0=new Date();t0.setHours(0,0,0,0);const hecha=events.some(e=>e.tipo==='basal'&&e.t>=+t0);
+  const mostrar=!hecha&&Date.now()>=+at-60*60e3;box.classList.toggle('hidden',!mostrar);
+  $('basalTxt').textContent=fmt(u)+' u'+(prof.basal?' · '+prof.basal:'')+' · a las '+h}
+$('basalOk').addEventListener('click',async()=>{const u=num(prof.basal_u);if(!u)return;$('basalOk').disabled=true;
+  await addEvents([{id:uid(),t:Date.now(),tipo:'basal',u,origen:'boton'}]);$('basalOk').disabled=false});
+
+/* ---------- lo de siempre (favoritas) ---------- */
+function favoritas(){const c={};
+  for(const e of events){if(e.tipo!=='comida'||!e.desc||!(e.hc>0))continue;const k=e.desc.trim().toLowerCase();
+    (c[k]=c[k]||{desc:e.desc.trim(),hcs:[],n:0,items:e.items,last:0});c[k].n++;c[k].hcs.push(e.hc);if(e.t>c[k].last){c[k].last=e.t;c[k].items=e.items;c[k].desc=e.desc.trim()}}
+  return Object.values(c).filter(x=>x.n>=2).map(x=>{const s=[...x.hcs].sort((a,b)=>a-b);return {...x,hc:Math.round(s[Math.floor(s.length/2)])}})
+    .sort((a,b)=>b.n-a.n||b.last-a.last).slice(0,8)}
+let favList=[];
+function renderFavs(){favList=favoritas();$('favBox').classList.toggle('hidden',!favList.length);
+  $('favs').innerHTML=favList.map((f,i)=>'<button type="button" data-fav="'+i+'">'+esc(f.desc)+'<small>'+fmt(f.hc,0)+' g</small></button>').join('')}
+$('favs').addEventListener('click',async e=>{const b=e.target.closest('button[data-fav]');if(!b)return;const f=favList[+b.dataset.fav];if(!f)return;
+  b.disabled=true;const ok=await addEvents([{id:uid(),t:Date.now(),tipo:'comida',desc:f.desc,hc:f.hc,items:f.items||[],origen:'favorita'}]);
+  if(ok){$('review').innerHTML='<div class="alert info">Apuntado: '+esc(f.desc)+' ('+fmt(f.hc,0)+' g). <button type="button" id="favDose" class="blue">Calcular dosis</button></div>';
+    const g=lastGlu();$('dHc').value=f.hc;if(g&&Date.now()-g.t<20*60e3){$('dG').value=g.v;$('dTr').value=g.tr||''}}});
+$('review').addEventListener('click',e=>{if(e.target.id==='favDose'){$('review').innerHTML='';location.hash='#dosis'}});
+
+/* ---------- micrófono dentro de la app ---------- */
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){$('mic').classList.remove('hidden');let rec=null,base='';
+    const stop=()=>{try{rec&&rec.stop()}catch{};};
+    $('mic').addEventListener('click',()=>{if(rec){stop();return}
+      rec=new SR();rec.lang='es-ES';rec.interimResults=true;rec.continuous=true;base=$('say').value.trim();
+      const lbl=$('mic').querySelector('span');$('mic').classList.add('on');lbl.textContent='Escuchando… toca para parar';
+      rec.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;$('say').value=(base?base+' ':'')+t.trim()};
+      rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){$('mic').classList.add('hidden');$('sayHint').textContent='El micrófono de la app no está disponible aquí: usa el del teclado o Siri.'}};
+      rec.onend=()=>{rec=null;$('mic').classList.remove('on');lbl.textContent='Hablar'};
+      try{rec.start()}catch{rec=null;$('mic').classList.remove('on');lbl.textContent='Hablar'}});}}
+
+/* ---------- copia de seguridad ---------- */
+$('bkBtn').addEventListener('click',async()=>{const b=$('bkBtn');b.disabled=true;b.textContent='Preparando…';
+  try{const all=async(tabla,cols)=>{let out=[];for(let p=0;p<200;p++){const {data,error}=await sb.from(tabla).select(cols).order('t').range(p*1000,p*1000+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break}return out};
+    const [ev,lec]=await Promise.all([all('eventos','id,t,tipo,datos'),all('lecturas','t,v,tr')]);
+    const blob=new Blob([JSON.stringify({app:'Glucosa D',fecha:new Date().toISOString(),perfil:prof,eventos:ev,lecturas:lec})],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='glucosa-d-copia-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);b.textContent='Descargada'}
+  catch{b.textContent='No se pudo'}finally{b.disabled=false;setTimeout(()=>b.textContent='Descargar copia de seguridad',2500)}});
+
+/* ---------- notificaciones ---------- */
+const b64ToU8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const r=atob(s+'='.repeat((4-s.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushSub(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;const reg=await navigator.serviceWorker.ready;return reg.pushManager.getSubscription()}
+async function pushEstado(){const est=$('pushEst');
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){est.textContent=navigator.standalone===false||/iPhone|iPad/.test(navigator.userAgent)?'Para recibir avisos, abre la app desde el icono de la pantalla de inicio.':'Este navegador no admite avisos.';$('pushOn').disabled=true;return}
+  if(!cfg.vapid){est.textContent='Los avisos todavía no están activados en el servidor.';$('pushOn').disabled=true;return}
+  const s=await pushSub();let reg=null;if(s){const {data}=await sb.rpc('estado_push',{p_endpoint:s.endpoint});reg=data&&data[0]}
+  $('pushOff').classList.toggle('hidden',!reg);$('pushOn').textContent=reg?'Volver a activar':'Activar avisos en este móvil';
+  if(reg)$('pushBajas').checked=!!reg.solo_bajas;
+  est.textContent=reg?'Avisos activados en este móvil'+(reg.solo_bajas?' (solo bajadas).':'.'):Notification.permission==='denied'?'Los avisos están bloqueados para esta app en Ajustes del iPhone.':'Este móvil no recibe avisos.'}
+$('pushOn').addEventListener('click',async()=>{const b=$('pushOn');b.disabled=true;
+  try{const p=await Notification.requestPermission();if(p!=='granted'){$('pushEst').textContent='Sin permiso para avisos.';return}
+    const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+    if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(cfg.vapid)});
+    const {error}=await sb.rpc('guardar_push',{p_sub:s.toJSON(),p_solo_bajas:$('pushBajas').checked});if(error)throw error;await pushEstado()}
+  catch(err){$('pushEst').textContent='No se pudo activar: '+(err.message||err)}finally{b.disabled=false}});
+$('pushOff').addEventListener('click',async()=>{const s=await pushSub();if(s){await sb.rpc('borrar_push',{p_endpoint:s.endpoint});await s.unsubscribe().catch(()=>{})}pushEstado()});
+$('pushBajas').addEventListener('change',async()=>{const s=await pushSub();if(s){await sb.rpc('guardar_push',{p_sub:s.toJSON(),p_solo_bajas:$('pushBajas').checked});pushEstado()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+['aBajo','aPrev','aAlto','aAltoU','aAltoM','aComida','aSensor','aBasal'].forEach(i=>$(i).addEventListener('change',()=>$('pSave').click()));
+
 /* ---------- sesión ---------- */
 let creating=false;
 $('lNew').addEventListener('click',()=>{creating=!creating;$('lGo').textContent=creating?'Crear cuenta':'Entrar';$('lNew').textContent=creating?'Ya tengo cuenta':'Crear cuenta';$('lPass').autocomplete=creating?'new-password':'current-password'});
@@ -670,12 +833,12 @@ async function start(){
   if(m!==true){$('login').classList.remove('hidden');$('lMsg').textContent='Esta cuenta todavía no tiene acceso. Pide a Javier que la autorice.';await sb.auth.signOut();return}
   $('login').classList.add('hidden');
   if(started)return;started=true;
-  await refresh();loadInv();loadAtajo().catch(()=>{});
+  await flushCola().catch(()=>{});await refresh();loadInv();loadAtajo().catch(()=>{});pushEstado().catch(()=>{});
   setInterval(refresh,60e3);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 }
 
-function renderAll(){renderNow();renderToday();if(location.hash==='#historial')renderHist();if(location.hash==='#dosis'){autoFranja();calc()}}
+function renderAll(){renderNow();renderToday();renderBasal();renderFavs();renderCola();if(location.hash==='#historial')renderHist();if(location.hash==='#dosis'){autoFranja();calc()}}
 fillProfile();route();renderAll();
 if(!sb){$('sync').textContent='Falta configurar';}
 else sb.auth.getSession().then(({data})=>{if(data.session)start();else $('login').classList.remove('hidden')});

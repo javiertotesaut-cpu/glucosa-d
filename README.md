@@ -9,7 +9,9 @@ calculadora de NovoRapid con ratios propios, historial y lectura automática del
 - `supabase/functions/asistente`: llama a Claude para interpretar texto/fotos y buscar patrones. Secreto: `ANTHROPIC_API_KEY`.
 
 LibreLinkUp no tiene API oficial; se usa la misma vía que nightscout-librelink-up y puede dejar de funcionar si Abbott la cambia.
-- `supabase/functions/atajo`: entrada por voz desde un Atajo de Siri. Recibe `{clave, texto}`, lo interpreta con Claude, lo guarda y devuelve una frase para que Siri la lea. Se despliega **sin verificación de JWT** (la autoriza la clave personal que se crea en Perfil → "Apuntar con Siri"; migración `004_atajo.sql`).
+- `supabase/functions/atajo`: entrada desde Atajos de Apple. Recibe `{clave, texto}` (lo dictado: lo interpreta Claude, lo guarda y devuelve una frase para Siri), `{clave, entreno:{...}}` (entreno del Apple Watch) o `{clave, salud:{km, pasos}}` (resumen del día). Se despliega **sin verificación de JWT** (la autoriza la clave personal que se crea en Perfil → "Apuntar con Siri"; migración `004_atajo.sql`).
+- `supabase/functions/_shared`: cuenta de la calculadora y hora de Madrid compartidas, y los avisos (`avisos.ts`), que `libre-sync` comprueba tras cada lectura.
+- Avisos (web push): migración `005_avisos.sql`, secretos `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` en las funciones y la clave pública en `docs/config.js` (`vapid`). Se generan con `npx web-push generate-vapid-keys`. `docs/sw.js` muestra las notificaciones.
 
 ## Atajo de Siri "Apunta en Glucosa"
 
@@ -19,3 +21,23 @@ LibreLinkUp no tiene API oficial; se usa la misma vía que nightscout-librelink-
 4. Acción **Obtener contenido de URL**: pega la dirección; Método `POST`; Cuerpo `JSON` con dos campos de texto: `clave` (pega la clave) y `texto` (elige la variable "Texto dictado").
 5. Acción **Mostrar resultado** con el "Contenido de la URL". Con Siri, lo lee en voz alta.
 6. Opcional: Ajustes → Botón de acción → Atajo, o Ajustes → Accesibilidad → Tocar → Tocar atrás → Doble toque → "Apunta en Glucosa".
+
+## Entrenos del Apple Watch (automático, gratis)
+
+App Atajos → Automatización → Nueva → **Entreno del Apple Watch** → "Al terminar" → Ejecutar inmediatamente. Acciones:
+1. **Obtener contenido de URL**: misma dirección; `POST`; cuerpo `JSON`: `clave` (texto) y `entreno` (diccionario) con `tipo` (tipo de entreno), `min` (duración en minutos), `km` (distancia), `kcal` (energía activa) y `fc` (pulso medio) usando los datos del entreno.
+
+Si el entreno se dispara dos veces, la función no lo duplica.
+
+## Kilómetros y pasos del día (automático, gratis)
+
+App Atajos → Automatización → Nueva → **Hora del día** 23:00, a diario, Ejecutar inmediatamente. Acciones:
+1. **Buscar muestras de Salud**: Distancia andando + corriendo, de hoy → **Calcular estadísticas** (suma) → variable `km`.
+2. **Buscar muestras de Salud**: Pasos, de hoy → suma → variable `pasos`.
+3. **Obtener contenido de URL**: `POST`, JSON con `clave` y `salud` (diccionario con `km` y `pasos`).
+
+Se guarda una nota "actividad del día" por día (si se repite, se reemplaza).
+
+## Avisos en el iPhone
+
+Con la app abierta desde el icono de la pantalla de inicio: Perfil → Avisos → **Activar avisos en este móvil**. Javier puede hacer lo mismo en su móvil y marcar "solo bajadas".

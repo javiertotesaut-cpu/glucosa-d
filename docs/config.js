@@ -1,2 +1,2 @@
 // Datos públicos del proyecto de Supabase (la clave publicable es segura en el navegador; los datos los protege RLS).
-window.GLUCOSA_CONFIG = { url: "https://jiviaiigpysdusvxqzsu.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImppdmlhaWlncHlzZHVzdnhxenN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjcxNTgsImV4cCI6MjExMzIwMzE1OH0.Y913p6n6f95LeuxJKJrGrVglb4Pn67v_V6PXfnJ09CA" };
+window.GLUCOSA_CONFIG = { vapid: "", url: "https://jiviaiigpysdusvxqzsu.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImppdmlhaWlncHlzZHVzdnhxenN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjcxNTgsImV4cCI6MjExMzIwMzE1OH0.Y913p6n6f95LeuxJKJrGrVglb4Pn67v_V6PXfnJ09CA" };
