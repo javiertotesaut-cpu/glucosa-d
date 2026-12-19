@@ -22,20 +22,25 @@ export function alimentosPrompt(prof: Perfil) {
     (BEDCA.length ? `\nTabla BEDCA (id|alimento). Si el alimento está, pon su id en "bedca" (el más parecido en cómo se ha cocinado):\n${BEDCA.map((a) => a[0] + "|" + a[1]).join("\n")}` : "");
 }
 
+// Algunos datos de BEDCA están mal (p. ej. arroz hervido con los hidratos del arroz crudo):
+// si la tabla y la estimación difieren mucho, no se usa la tabla.
+const bedcaRara = (tabla: number, ia: number | null) => ia != null && Math.abs(tabla - ia) > Math.max(15, ia * 0.6);
+
 // deno-lint-ignore no-explicit-any
 export function resolverItem(it: Record<string, any>, prof: Perfil) {
   const k = clave(it.clave || it.n), tu = ((prof.raciones ?? {}) as Record<string, Racion>)[k];
   let g = num(it.g), hc100 = num(it.hc100), f = "IA", esTu = false;
   const b = BEDCA_ID.get(num(it.bedca) ?? -1);
   if (tu && tu.hc100 != null) { hc100 = tu.hc100; f = "etiqueta"; }
-  else if (b) { hc100 = b[2]; f = "BEDCA"; }
+  else if (b && !bedcaRara(b[2], hc100)) { hc100 = b[2]; f = "BEDCA"; }
   if (tu && tu.g && it.dicho !== true) { g = tu.g; esTu = true; }
   // deno-lint-ignore no-explicit-any
   const o: Record<string, any> = { n: String(it.n ?? ""), clave: k, f };
   if (g != null && hc100 != null) { o.g = Math.round(g); o.hc100 = hc100; o.hc = g * hc100 / 100; } else { o.hc = num(it.hc) ?? 0; o.f = "IA"; }
+  if (b && f === "IA") o.dudosa = true; // la tabla y la estimación no cuadran: se usa la estimación y se pide revisar
   if (b) { o.bedca = b[0]; o.bn = b[1]; }
   if (esTu) o.tu = true;
   if (it.bebida === true) o.bebida = true;
-  if (!esTu && it.dicho !== true && ((o.bebida && o.hc >= 10) || o.hc >= 60)) o.rev = true;
+  if (!esTu && (o.dudosa || (it.dicho !== true && ((o.bebida && o.hc >= 10) || o.hc >= 60)))) o.rev = true;
   return o;
 }

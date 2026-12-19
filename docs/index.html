@@ -884,14 +884,17 @@ function resolverItem(it){
   const b=BEDCA_ID.get(num(it.bedca));
   if(it.etiqueta===true&&hc100!=null)f='etiqueta';
   else if(tu&&tu.hc100!=null){hc100=tu.hc100;f='etiqueta'}
-  else if(b){hc100=b[2];f='BEDCA';bn=b[1]}
+  else if(b&&!bedcaRara(b[2],hc100)){hc100=b[2];f='BEDCA';bn=b[1]}
   if(tu&&tu.g&&it.dicho!==true){g=tu.g;esTu=true}
   const o={n:String(it.n||''),clave:k,f};
+  if(b&&f==='IA')o.dudosa=true; // la tabla y la estimación no cuadran: se usa la estimación y se pide revisar
   if(g!=null&&hc100!=null){o.g=Math.round(g);o.hc100=hc100;o.hc=g*hc100/100}else{o.hc=num(it.hc)||0;o.f='IA'}
   if(b)o.bedca=b[0];if(bn)o.bn=bn;if(esTu)o.tu=true;if(it.bebida===true)o.bebida=true;
   // Donde más falla la IA: bebidas con azúcar y raciones grandes. Pedimos que lo mire, salvo que ya sea su ración o lo haya dicho ella.
-  if(!esTu&&it.dicho!==true&&((o.bebida&&o.hc>=10)||o.hc>=60))o.rev=true;
+  if(!esTu&&(o.dudosa||(it.dicho!==true&&((o.bebida&&o.hc>=10)||o.hc>=60))))o.rev=true;
   return o}
+/** Algunos datos de BEDCA están mal (p. ej. arroz hervido con los hidratos del arroz crudo): si la tabla y la estimación difieren mucho, no se usa la tabla */
+function bedcaRara(tabla,ia){return ia!=null&&Math.abs(tabla-ia)>Math.max(15,ia*0.6)}
 function itemsHtml(e,i){
   if(!e.items?.length)return '';
   return '<ul class="steps items" style="margin:0 0 8px">'+e.items.map((it,j)=>{
