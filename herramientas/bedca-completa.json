@@ -1,0 +1,5816 @@
+[
+ {
+  "id": 746,
+  "n": "Aceite de algodón",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 747,
+  "n": "Aceite de cacahuete",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 748,
+  "n": "Aceite de coco",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 753,
+  "n": "Aceite de colza",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 749,
+  "n": "Aceite de germen de trigo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2541,
+  "n": "Aceite de girasol",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 754,
+  "n": "Aceite de grano de uva",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 755,
+  "n": "Aceite de hígado de bacalao",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2542,
+  "n": "Aceite de lino",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 750,
+  "n": "Aceite de nuez",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2543,
+  "n": "Aceite de oliva",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2544,
+  "n": "Aceite de oliva virgen extra",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2545,
+  "n": "Aceite de oliva virgen extra, producción ecologica",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 751,
+  "n": "Aceite de palma",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 752,
+  "n": "Aceite de sésamo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2546,
+  "n": "Aceite de soja",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2214,
+  "n": "Aceituna",
+  "hc": 1.0,
+  "fibra": 4.8
+ },
+ {
+  "id": 2215,
+  "n": "Aceituna negra, con hueso",
+  "hc": 4.0,
+  "fibra": 3.5
+ },
+ {
+  "id": 2212,
+  "n": "Acelga, cruda",
+  "hc": 2.7,
+  "fibra": 1.0
+ },
+ {
+  "id": 2359,
+  "n": "Acelga, en conserva",
+  "hc": 2.3,
+  "fibra": 1.3
+ },
+ {
+  "id": 2360,
+  "n": "Acelgas, hervidas",
+  "hc": 4.37,
+  "fibra": 0.8
+ },
+ {
+  "id": 733,
+  "n": "Achicoria, cruda",
+  "hc": 2.8,
+  "fibra": 0.9
+ },
+ {
+  "id": 2425,
+  "n": "Agua de la red",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2426,
+  "n": "Agua mineral, mineralización debil",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1015,
+  "n": "Agua, con gas, embotellada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2216,
+  "n": "Aguacate",
+  "hc": 0.4,
+  "fibra": 6.3
+ },
+ {
+  "id": 2217,
+  "n": "Aguacate congelado",
+  "hc": 0.4,
+  "fibra": 6.3
+ },
+ {
+  "id": 2427,
+  "n": "Aguardiente",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2361,
+  "n": "Ajo",
+  "hc": 24.3,
+  "fibra": 1.2
+ },
+ {
+  "id": 2573,
+  "n": "Ajo, en polvo",
+  "hc": 72.73,
+  "fibra": 9.0
+ },
+ {
+  "id": 2362,
+  "n": "Ajo, frito",
+  "hc": 15.97,
+  "fibra": 1.55
+ },
+ {
+  "id": 2473,
+  "n": "Albahaca",
+  "hc": 20.5,
+  "fibra": 40.5
+ },
+ {
+  "id": 2218,
+  "n": "Albaricoque",
+  "hc": 9.5,
+  "fibra": 2.1
+ },
+ {
+  "id": 2474,
+  "n": "Albondigas en conserva",
+  "hc": 6.8,
+  "fibra": 5.05
+ },
+ {
+  "id": 1176,
+  "n": "Alcachofa, cruda",
+  "hc": 2.26,
+  "fibra": 9.4
+ },
+ {
+  "id": 2363,
+  "n": "Alcachofas en conserva",
+  "hc": 1.2,
+  "fibra": 9.4
+ },
+ {
+  "id": 2364,
+  "n": "Alcaparra",
+  "hc": 2.1,
+  "fibra": 1.5
+ },
+ {
+  "id": 790,
+  "n": "Alioli",
+  "hc": 2.84,
+  "fibra": 0.14
+ },
+ {
+  "id": 2640,
+  "n": "Almeja",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2641,
+  "n": "Almejas en conserva",
+  "hc": 1.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 896,
+  "n": "Almendra, cruda",
+  "hc": 6.2038,
+  "fibra": 8.3475
+ },
+ {
+  "id": 2181,
+  "n": "Almendra, cruda, con cáscara",
+  "hc": 5.36,
+  "fibra": 13.5
+ },
+ {
+  "id": 897,
+  "n": "Almendra, frita, salada",
+  "hc": 4.5,
+  "fibra": 15.0
+ },
+ {
+  "id": 2182,
+  "n": "Almendra, tostada",
+  "hc": 6.6,
+  "fibra": 13.4
+ },
+ {
+  "id": 893,
+  "n": "Almidón de arroz",
+  "hc": 85.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1012,
+  "n": "Almidón de maíz",
+  "hc": 91.3,
+  "fibra": 0.9
+ },
+ {
+  "id": 895,
+  "n": "Almidón de trigo",
+  "hc": 86.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 2183,
+  "n": "Altramuz",
+  "hc": 40.38,
+  "fibra": null
+ },
+ {
+  "id": 898,
+  "n": "Alubia blanca, en conserva",
+  "hc": 15.7,
+  "fibra": 4.4
+ },
+ {
+  "id": 899,
+  "n": "Alubia blanca, seca, cruda",
+  "hc": 41.6364,
+  "fibra": 19.7
+ },
+ {
+  "id": 900,
+  "n": "Alubia negra, seca, remojada, hervida",
+  "hc": 13.7,
+  "fibra": 8.7
+ },
+ {
+  "id": 922,
+  "n": "Anacardo, crudo",
+  "hc": 32.0,
+  "fibra": 1.4
+ },
+ {
+  "id": 2129,
+  "n": "Anchoas en aceite vegetal",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 735,
+  "n": "Anguila, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 736,
+  "n": "Anguila, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 737,
+  "n": "Anguila, hervida",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1169,
+  "n": "Angula, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1022,
+  "n": "Anís, seco",
+  "hc": 1.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 789,
+  "n": "Aperitivos de trigo",
+  "hc": 58.2,
+  "fibra": 6.3
+ },
+ {
+  "id": 2366,
+  "n": "Apio, crudo",
+  "hc": 1.5,
+  "fibra": 2.0
+ },
+ {
+  "id": 739,
+  "n": "Apio, en conserva en salmuera",
+  "hc": 1.3,
+  "fibra": 2.3
+ },
+ {
+  "id": 2368,
+  "n": "Arandano",
+  "hc": 6.05,
+  "fibra": 4.9
+ },
+ {
+  "id": 740,
+  "n": "Arenque, ahumado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 741,
+  "n": "Arenque, salado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2660,
+  "n": "Arroz",
+  "hc": 86.0,
+  "fibra": 0.2
+ },
+ {
+  "id": 2479,
+  "n": "Arroz con leche",
+  "hc": 16.4,
+  "fibra": 0.1
+ },
+ {
+  "id": 1120,
+  "n": "Arroz hinchado, para el desayuno, enriquecido",
+  "hc": 87.7,
+  "fibra": 1.4
+ },
+ {
+  "id": 904,
+  "n": "Arroz integral, crudo",
+  "hc": 81.3,
+  "fibra": 3.0
+ },
+ {
+  "id": 1009,
+  "n": "Arroz integral, hervido",
+  "hc": 22.9,
+  "fibra": 1.8
+ },
+ {
+  "id": 2661,
+  "n": "Arroz, hervido",
+  "hc": 85.28,
+  "fibra": 1.4
+ },
+ {
+  "id": 2130,
+  "n": "Atún en aceite de oliva isabel",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2131,
+  "n": "Atun en aceite vegetal",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2132,
+  "n": "Atún en escabeche",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 742,
+  "n": "Atún, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2133,
+  "n": "Atún, al natural",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2134,
+  "n": "Atún, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2135,
+  "n": "Atún, plancha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2219,
+  "n": "Avellana",
+  "hc": 10.5,
+  "fibra": 8.22
+ },
+ {
+  "id": 2184,
+  "n": "Avellana, cruda, con cáscara",
+  "hc": 10.5,
+  "fibra": 8.22
+ },
+ {
+  "id": 1010,
+  "n": "Avena, cruda",
+  "hc": 66.3,
+  "fibra": 10.6
+ },
+ {
+  "id": 2253,
+  "n": "Avestruz, solomillo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2475,
+  "n": "Azafrán",
+  "hc": 61.5,
+  "fibra": 3.9
+ },
+ {
+  "id": 2642,
+  "n": "Azúcar blanca",
+  "hc": 100.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 780,
+  "n": "Azúcar, moreno",
+  "hc": 97.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2136,
+  "n": "Bacaladilla",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 745,
+  "n": "Bacalao, ahumado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2302,
+  "n": "Bacalao, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 795,
+  "n": "Bacalao, fresco, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2304,
+  "n": "Bacalao, frito",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1163,
+  "n": "Bacalao, salado, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 797,
+  "n": "Bacalao, salado, remojado, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 680,
+  "n": "Bacón, ahumado, a la parrilla",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 682,
+  "n": "Bacon, crudo, con grasa separable",
+  "hc": 0.09,
+  "fibra": 0.0
+ },
+ {
+  "id": 2369,
+  "n": "Bambú, crudo",
+  "hc": 5.2,
+  "fibra": 2.2
+ },
+ {
+  "id": 766,
+  "n": "Barra chocolate, tipo \"bounty\"",
+  "hc": 58.0,
+  "fibra": 3.5
+ },
+ {
+  "id": 770,
+  "n": "Barra de chocolate, tipo \"Kit-kat\"",
+  "hc": 63.0,
+  "fibra": 1.3
+ },
+ {
+  "id": 769,
+  "n": "Barra de chocolate, tipo \"Mars\"",
+  "hc": 65.9,
+  "fibra": 0.6
+ },
+ {
+  "id": 2662,
+  "n": "Barrita cereales con chocolate",
+  "hc": 73.0,
+  "fibra": 1.5
+ },
+ {
+  "id": 2663,
+  "n": "Barrita cereales con frutas",
+  "hc": 78.0,
+  "fibra": 1.5
+ },
+ {
+  "id": 767,
+  "n": "Barrita cereales maíz y trigo",
+  "hc": 68.3,
+  "fibra": 1.1
+ },
+ {
+  "id": 768,
+  "n": "Barrita cereales trigo y chocolate",
+  "hc": 66.6,
+  "fibra": 1.4
+ },
+ {
+  "id": 2480,
+  "n": "Batido de chocolate",
+  "hc": 9.8,
+  "fibra": 0.8
+ },
+ {
+  "id": 2481,
+  "n": "Batido de fresa",
+  "hc": 11.2,
+  "fibra": 0.8
+ },
+ {
+  "id": 2482,
+  "n": "Batido de soja",
+  "hc": 3.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2519,
+  "n": "Batido fermentado de soja",
+  "hc": 17.06,
+  "fibra": 0.6
+ },
+ {
+  "id": 683,
+  "n": "Batido lácteo de cacao, bajo en calorías",
+  "hc": 4.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 685,
+  "n": "Batido lácteo, de fresa, bajo en calorías",
+  "hc": 22.9,
+  "fibra": 1.6
+ },
+ {
+  "id": 2491,
+  "n": "Bebida de soja",
+  "hc": 5.76,
+  "fibra": 1.3
+ },
+ {
+  "id": 2429,
+  "n": "Bebida energética",
+  "hc": 0.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 2430,
+  "n": "Bebida isotónica",
+  "hc": 7.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2306,
+  "n": "Berberechos",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2307,
+  "n": "Berberechos en conserva",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2370,
+  "n": "Berenjena",
+  "hc": 3.8,
+  "fibra": 2.4
+ },
+ {
+  "id": 730,
+  "n": "Berenjena, frita, en aceite de girasol",
+  "hc": 2.70609,
+  "fibra": 2.9
+ },
+ {
+  "id": 732,
+  "n": "Berro, crudo",
+  "hc": 0.3,
+  "fibra": 2.6
+ },
+ {
+  "id": 2312,
+  "n": "Besugo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 798,
+  "n": "Bígaro, hervido",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2664,
+  "n": "Bizcocho",
+  "hc": 39.6,
+  "fibra": 0.8
+ },
+ {
+  "id": 2476,
+  "n": "Bocadillo",
+  "hc": 35.28,
+  "fibra": 2.38
+ },
+ {
+  "id": 2313,
+  "n": "Bogavante",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 799,
+  "n": "Bogavante, hervido",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2665,
+  "n": "Bollería, genérico",
+  "hc": 52.8,
+  "fibra": 2.3
+ },
+ {
+  "id": 2647,
+  "n": "Bombón",
+  "hc": 66.0,
+  "fibra": 0.8
+ },
+ {
+  "id": 731,
+  "n": "Boniato, crudo",
+  "hc": 23.0,
+  "fibra": 2.9
+ },
+ {
+  "id": 800,
+  "n": "Bonito del norte, al vapor",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 801,
+  "n": "Bonito del norte, enlatado en aceite de soja",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2314,
+  "n": "Bonito en aceite vegetal",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 802,
+  "n": "Bonito, enlatado en aceite, escurrido",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2316,
+  "n": "Boquerón",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2318,
+  "n": "Boquerón, frito",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2371,
+  "n": "Borraja",
+  "hc": 3.06,
+  "fibra": null
+ },
+ {
+  "id": 803,
+  "n": "Breca, cruda",
+  "hc": 1.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1177,
+  "n": "Brécol, crudo",
+  "hc": 2.4,
+  "fibra": 3.0
+ },
+ {
+  "id": 2372,
+  "n": "Brécol, hervido",
+  "hc": 1.1,
+  "fibra": 0.65
+ },
+ {
+  "id": 2254,
+  "n": "Butifarra",
+  "hc": 5.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 804,
+  "n": "Caballa, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2319,
+  "n": "Caballa, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 805,
+  "n": "Caballa, enlatada en aceite, escurrida",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 806,
+  "n": "Cabracho o rascacio, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2711,
+  "n": "Cabrito lechal, costillar, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2685,
+  "n": "Cabrito lechal, costillar, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2686,
+  "n": "Cabrito lechal, espalda, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2687,
+  "n": "Cabrito lechal, pierna, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 686,
+  "n": "Cabrito, parte s/e, crudo, con grasa separable",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2185,
+  "n": "Cacahuete, crudo, con cáscara",
+  "hc": 7.91,
+  "fibra": 8.1
+ },
+ {
+  "id": 925,
+  "n": "Cacahuete, frito, salado",
+  "hc": 8.9,
+  "fibra": 8.4
+ },
+ {
+  "id": 2186,
+  "n": "Cacahuete, tostado, salado",
+  "hc": 7.1,
+  "fibra": 6.9
+ },
+ {
+  "id": 2648,
+  "n": "Cacao en polvo, azucarado",
+  "hc": 81.02,
+  "fibra": 3.5
+ },
+ {
+  "id": 2431,
+  "n": "Cacao, en polvo, azucarado, bajo en calorías",
+  "hc": 67.1,
+  "fibra": 0.8
+ },
+ {
+  "id": 681,
+  "n": "Café, con leche",
+  "hc": 2.45,
+  "fibra": 0.0
+ },
+ {
+  "id": 1019,
+  "n": "Café, en grano o molido, descafeinado",
+  "hc": 30.4,
+  "fibra": 58.2
+ },
+ {
+  "id": 1109,
+  "n": "Café, en polvo, sin reconstituir",
+  "hc": 8.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2432,
+  "n": "Café, en polvo, soluble",
+  "hc": 11.0,
+  "fibra": 20.7
+ },
+ {
+  "id": 2433,
+  "n": "Café, infusión",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2434,
+  "n": "Café, infusión, descafeinado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2435,
+  "n": "Café, sucedáneo, soluble",
+  "hc": 80.9,
+  "fibra": 0.1
+ },
+ {
+  "id": 2376,
+  "n": "Calabacín",
+  "hc": 2.0,
+  "fibra": 1.0
+ },
+ {
+  "id": 2377,
+  "n": "Calabacín, asado",
+  "hc": 1.76,
+  "fibra": 1.6
+ },
+ {
+  "id": 2378,
+  "n": "Calabaza, cruda",
+  "hc": 5.6,
+  "fibra": 2.4
+ },
+ {
+  "id": 1183,
+  "n": "Calabaza, hervida",
+  "hc": 2.1,
+  "fibra": 0.5
+ },
+ {
+  "id": 2320,
+  "n": "Calamar, asado",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 1164,
+  "n": "Calamar, conserva",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 807,
+  "n": "Calamar, crudo",
+  "hc": 1.09091,
+  "fibra": 0.0
+ },
+ {
+  "id": 2323,
+  "n": "Calamares en aceite vegetal",
+  "hc": 0.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 792,
+  "n": "Caldo vegetal",
+  "hc": 9.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 687,
+  "n": "Callos de ternera",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2321,
+  "n": "Camarón",
+  "hc": 1.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2477,
+  "n": "Canela, en polvo",
+  "hc": 80.59,
+  "fibra": 54.3
+ },
+ {
+  "id": 2478,
+  "n": "Canelones",
+  "hc": 9.7,
+  "fibra": 0.5
+ },
+ {
+  "id": 2324,
+  "n": "Cangrejo",
+  "hc": null,
+  "fibra": 0.0
+ },
+ {
+  "id": 2325,
+  "n": "Cangrejo de río crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 810,
+  "n": "Cangrejo, en conserva",
+  "hc": 1.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2379,
+  "n": "Canonigos",
+  "hc": 0.7,
+  "fibra": 1.5
+ },
+ {
+  "id": 2213,
+  "n": "Caqui",
+  "hc": 15.3,
+  "fibra": 2.5
+ },
+ {
+  "id": 2326,
+  "n": "Caracol",
+  "hc": 2.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2645,
+  "n": "Caramelo",
+  "hc": 95.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2380,
+  "n": "Cardo",
+  "hc": 3.5,
+  "fibra": 1.0
+ },
+ {
+  "id": 2327,
+  "n": "Cardo, tallo, en conserva",
+  "hc": 2.4,
+  "fibra": 1.7
+ },
+ {
+  "id": 2701,
+  "n": "Carne de cerdo de capa blanca, cabezada, parte magra, cruda",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2700,
+  "n": "Carne de cerdo de capa blanca, cabezada, partes grasa y magra, crudo",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2697,
+  "n": "Carne de cerdo de capa blanca, chuleta, parte magra, cruda",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2696,
+  "n": "Carne de cerdo de capa blanca, chuleta, partes grasa y magra, cruda",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2699,
+  "n": "Carne de cerdo de capa blanca, jamón, parte magra, crudo",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2698,
+  "n": "Carne de cerdo de capa blanca, jamón, partes grasa y magra, crudo",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2695,
+  "n": "Carne de cerdo de capa blanca, lomo, parte magra, crudo",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2694,
+  "n": "Carne de cerdo de capa blanca, lomo, partes grasa y magra, crudo",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2706,
+  "n": "Carne de vacuno, cadera, partes magra y grasa, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2710,
+  "n": "Carne de vacuno, carrillera, partes magra y grasa, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2704,
+  "n": "Carne de vacuno, costillar, partes magra y grasa, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2702,
+  "n": "Carne de vacuno, lomo, partes magra y grasa, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2708,
+  "n": "Carne de vacuno, rabo, partes magra y grasa, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2705,
+  "n": "Carne de vacuno, redondo, partes magra y grasa, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2703,
+  "n": "Carne de vacuno, solomillo, partes magra y grasa, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2680,
+  "n": "Carne picada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 811,
+  "n": "Carpa, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 812,
+  "n": "Carpa, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2187,
+  "n": "Castaña, cruda",
+  "hc": 36.5,
+  "fibra": 6.7
+ },
+ {
+  "id": 935,
+  "n": "Castaña, tostada",
+  "hc": 39.7,
+  "fibra": 7.1
+ },
+ {
+  "id": 2436,
+  "n": "Cava",
+  "hc": 1.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2338,
+  "n": "Caviar",
+  "hc": 4.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1014,
+  "n": "Cebada, cruda",
+  "hc": 64.0,
+  "fibra": 14.8
+ },
+ {
+  "id": 2381,
+  "n": "Cebolla",
+  "hc": 5.3,
+  "fibra": 1.8
+ },
+ {
+  "id": 2382,
+  "n": "Cebolla, asada",
+  "hc": 7.74,
+  "fibra": 1.45
+ },
+ {
+  "id": 2383,
+  "n": "Cebolla, hervida",
+  "hc": 3.7,
+  "fibra": 0.7
+ },
+ {
+  "id": 850,
+  "n": "Cebollino, crudo",
+  "hc": 1.9,
+  "fibra": 2.3
+ },
+ {
+  "id": 2256,
+  "n": "Cecina",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1187,
+  "n": "Centeno, crudo",
+  "hc": 79.8,
+  "fibra": 14.6
+ },
+ {
+  "id": 2328,
+  "n": "Centollo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2257,
+  "n": "Cerdo, chuleta, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2258,
+  "n": "Cerdo, costilla, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 688,
+  "n": "Cerdo, lomo, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2259,
+  "n": "Cerdo, lomo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2260,
+  "n": "Cerdo, panceta, cruda",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2261,
+  "n": "Cerdo, parte sin especificar",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 689,
+  "n": "Cerdo, pierna, cruda, con grasa separable",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 961,
+  "n": "Cerdo, solomillo, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1021,
+  "n": "Cerdo, solomillo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2666,
+  "n": "Cereales base trigo y chocolate",
+  "hc": 81.0,
+  "fibra": 4.5
+ },
+ {
+  "id": 1018,
+  "n": "Cereales desayuno base de arroz chocolateado",
+  "hc": 86.6,
+  "fibra": 1.7
+ },
+ {
+  "id": 1026,
+  "n": "Cereales desayuno base de arroz y miel",
+  "hc": 87.0,
+  "fibra": 1.0
+ },
+ {
+  "id": 1028,
+  "n": "Cereales desayuno base de arroz, trigo y fruta",
+  "hc": 76.6,
+  "fibra": 5.8
+ },
+ {
+  "id": 1031,
+  "n": "Cereales desayuno base de maíz y miel",
+  "hc": 83.0,
+  "fibra": 3.0
+ },
+ {
+  "id": 1032,
+  "n": "Cereales desayuno base de maíz y trigo",
+  "hc": 80.8,
+  "fibra": 3.4
+ },
+ {
+  "id": 1188,
+  "n": "Cereales desayuno base de maíz, trigo y avena",
+  "hc": 80.9,
+  "fibra": 2.4
+ },
+ {
+  "id": 1034,
+  "n": "Cereales desayuno base de trigo azucarado",
+  "hc": 84.0,
+  "fibra": 3.5
+ },
+ {
+  "id": 1035,
+  "n": "Cereales desayuno base de trigo y arroz",
+  "hc": 75.0,
+  "fibra": 2.5
+ },
+ {
+  "id": 1036,
+  "n": "Cereales desayuno base de trigo y frutas",
+  "hc": 71.0,
+  "fibra": 1.8
+ },
+ {
+  "id": 1038,
+  "n": "Cereales desayuno base de trigo y miel",
+  "hc": 88.0,
+  "fibra": 1.5
+ },
+ {
+  "id": 1039,
+  "n": "Cereales desayuno base de trigo, avena, maiz y miel",
+  "hc": 79.0,
+  "fibra": 3.0
+ },
+ {
+  "id": 1040,
+  "n": "Cereales desayuno base de trigo, avena, maíz, miel y nueces",
+  "hc": 80.0,
+  "fibra": 4.4
+ },
+ {
+  "id": 2155,
+  "n": "Cereales desayuno base muesli",
+  "hc": 65.8,
+  "fibra": 6.1
+ },
+ {
+  "id": 1042,
+  "n": "Cereales desayuno, maíz azucarado",
+  "hc": 88.0,
+  "fibra": 1.5
+ },
+ {
+  "id": 1119,
+  "n": "Cereales para el desayuno, ricos en fibra, tipo \"all-bran\"",
+  "hc": 45.6,
+  "fibra": 29.0
+ },
+ {
+  "id": 2667,
+  "n": "Cereales, en polvo, solubles (eko)",
+  "hc": 89.7,
+  "fibra": 2.3
+ },
+ {
+  "id": 2220,
+  "n": "Cereza",
+  "hc": 13.5,
+  "fibra": 1.5
+ },
+ {
+  "id": 2437,
+  "n": "Cerveza con alcohol",
+  "hc": 3.12,
+  "fibra": 0.0
+ },
+ {
+  "id": 2438,
+  "n": "Cerveza sin alcohol",
+  "hc": 5.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2439,
+  "n": "Cerveza, baja en alcohol",
+  "hc": 2.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 1108,
+  "n": "Cerveza, oscura, 8°- 9°",
+  "hc": 5.25714,
+  "fibra": 0.0
+ },
+ {
+  "id": 2384,
+  "n": "Champiñon",
+  "hc": 4.0,
+  "fibra": 2.5
+ },
+ {
+  "id": 2385,
+  "n": "Champiñones en conserva",
+  "hc": 0.07,
+  "fibra": 1.5
+ },
+ {
+  "id": 2221,
+  "n": "Chayote, crudo",
+  "hc": 4.51,
+  "fibra": 1.7
+ },
+ {
+  "id": 2649,
+  "n": "Chicle, sin azúcar",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 793,
+  "n": "Chile, rojo",
+  "hc": 6.4,
+  "fibra": 1.9
+ },
+ {
+  "id": 794,
+  "n": "Chile, verde",
+  "hc": 2.6,
+  "fibra": 1.9
+ },
+ {
+  "id": 2329,
+  "n": "Chipiron",
+  "hc": 0.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 2222,
+  "n": "Chirimoya",
+  "hc": 20.0,
+  "fibra": 1.9
+ },
+ {
+  "id": 2330,
+  "n": "Chirla",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2262,
+  "n": "Chistorra",
+  "hc": 0.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2650,
+  "n": "Chocolate blanco",
+  "hc": 58.8,
+  "fibra": 0.8
+ },
+ {
+  "id": 2651,
+  "n": "Chocolate con leche",
+  "hc": 54.1,
+  "fibra": 0.8
+ },
+ {
+  "id": 776,
+  "n": "Chocolate con leche y almendras",
+  "hc": 49.8,
+  "fibra": 3.9
+ },
+ {
+  "id": 777,
+  "n": "Chocolate con leche y arroz",
+  "hc": 63.0,
+  "fibra": 1.6
+ },
+ {
+  "id": 778,
+  "n": "Chocolate con nueces de macadamia",
+  "hc": 47.6,
+  "fibra": 1.8
+ },
+ {
+  "id": 781,
+  "n": "Chocolate negro, con almendras",
+  "hc": 41.5,
+  "fibra": 9.1
+ },
+ {
+  "id": 782,
+  "n": "Chocolate negro, con azúcar",
+  "hc": 63.0,
+  "fibra": null
+ },
+ {
+  "id": 788,
+  "n": "Chocolate, negro",
+  "hc": 64.8,
+  "fibra": null
+ },
+ {
+  "id": 2263,
+  "n": "Choped pork",
+  "hc": 3.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2264,
+  "n": "Chorizo",
+  "hc": 1.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 971,
+  "n": "Chufa, cruda",
+  "hc": 42.5402,
+  "fibra": 17.4
+ },
+ {
+  "id": 2668,
+  "n": "Churro",
+  "hc": 40.0,
+  "fibra": 1.2
+ },
+ {
+  "id": 962,
+  "n": "Ciervo, parte s/e, crudo, con grasa separable",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2331,
+  "n": "Cigala",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 1172,
+  "n": "Ciruela, con piel, cruda",
+  "hc": 12.0,
+  "fibra": 2.3
+ },
+ {
+  "id": 2223,
+  "n": "Ciruela, sin piel",
+  "hc": 11.0,
+  "fibra": 2.1
+ },
+ {
+  "id": 908,
+  "n": "Coco, desecado",
+  "hc": 11.8,
+  "fibra": 17.0
+ },
+ {
+  "id": 909,
+  "n": "Coco, fresco",
+  "hc": 15.2,
+  "fibra": 9.0
+ },
+ {
+  "id": 2386,
+  "n": "Col blanca, cruda",
+  "hc": 2.54,
+  "fibra": 4.2
+ },
+ {
+  "id": 1180,
+  "n": "Col de bruselas, cruda",
+  "hc": 3.5,
+  "fibra": 4.3
+ },
+ {
+  "id": 1178,
+  "n": "Col lombarda, hervida",
+  "hc": 2.75,
+  "fibra": 2.4
+ },
+ {
+  "id": 852,
+  "n": "Col rizada, cruda",
+  "hc": 1.4,
+  "fibra": 3.3
+ },
+ {
+  "id": 859,
+  "n": "Coliflor, congelada, cruda",
+  "hc": 2.1,
+  "fibra": 2.3
+ },
+ {
+  "id": 2387,
+  "n": "Coliflor, hervida",
+  "hc": 2.04,
+  "fibra": 1.6
+ },
+ {
+  "id": 2571,
+  "n": "Comino",
+  "hc": 45.4,
+  "fibra": 10.5
+ },
+ {
+  "id": 2572,
+  "n": "Complejo vitaminico",
+  "hc": 18.78,
+  "fibra": null
+ },
+ {
+  "id": 1107,
+  "n": "Coñac",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1162,
+  "n": "Conejo de granja, carne, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 964,
+  "n": "Conejo, entero, estofado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1165,
+  "n": "Confitura, frutas s/e, baja en calorías",
+  "hc": 55.0,
+  "fibra": 0.8
+ },
+ {
+  "id": 2332,
+  "n": "Congrio",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 966,
+  "n": "Corazón de cordero, crudo",
+  "hc": 0.21,
+  "fibra": 0.0
+ },
+ {
+  "id": 970,
+  "n": "Corazón de pollo, crudo",
+  "hc": 0.71,
+  "fibra": 0.0
+ },
+ {
+  "id": 2265,
+  "n": "Corazon de vaca, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 972,
+  "n": "Corazón, de cerdo, crudo",
+  "hc": 1.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 973,
+  "n": "Corazón, de vaca/buey, cocido",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1024,
+  "n": "Corazón, de vaca/buey, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2712,
+  "n": "Cordero lechal, costillar, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2688,
+  "n": "Cordero lechal, costillar, crudo",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2689,
+  "n": "Cordero lechal, espalda, cruda",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2690,
+  "n": "Cordero lechal, pierna, cruda",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2713,
+  "n": "Cordero ligero, costillar, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2691,
+  "n": "Cordero ligero, costillar, crudo",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2692,
+  "n": "Cordero ligero, espalda, cruda",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2693,
+  "n": "Cordero ligero, pierna, cruda",
+  "hc": 0.0,
+  "fibra": null
+ },
+ {
+  "id": 2266,
+  "n": "Cordero, costilla, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2267,
+  "n": "Cordero, parte sin especificar",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 974,
+  "n": "Cordero, pierna, con grasa, asada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2574,
+  "n": "Corteza de trigo",
+  "hc": 52.19,
+  "fibra": 6.25
+ },
+ {
+  "id": 2483,
+  "n": "Crema catalana",
+  "hc": 15.48,
+  "fibra": 0.0
+ },
+ {
+  "id": 2188,
+  "n": "Crema de almendras",
+  "hc": 59.7,
+  "fibra": 0.5
+ },
+ {
+  "id": 979,
+  "n": "Crema de cacahuete",
+  "hc": 11.2,
+  "fibra": 7.0
+ },
+ {
+  "id": 783,
+  "n": "Crema de chocolate con avellanas",
+  "hc": 56.02,
+  "fibra": 1.1
+ },
+ {
+  "id": 903,
+  "n": "Crema de chocolate y nata",
+  "hc": 9.9,
+  "fibra": 0.5
+ },
+ {
+  "id": 902,
+  "n": "Crema de chocolate, baja en calorías",
+  "hc": 13.9,
+  "fibra": 0.4
+ },
+ {
+  "id": 901,
+  "n": "Crema de coco",
+  "hc": 19.1,
+  "fibra": 0.01
+ },
+ {
+  "id": 877,
+  "n": "Crema de vainilla y mousse de chocolate",
+  "hc": 22.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 784,
+  "n": "Crema inglesa",
+  "hc": 11.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 787,
+  "n": "Crema pastelera",
+  "hc": 22.3,
+  "fibra": 0.3
+ },
+ {
+  "id": 2484,
+  "n": "Cremoso san millan",
+  "hc": 3.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2669,
+  "n": "Croissant",
+  "hc": 55.0,
+  "fibra": 2.2
+ },
+ {
+  "id": 1043,
+  "n": "Croissant de chocolate",
+  "hc": 79.1,
+  "fibra": 3.0
+ },
+ {
+  "id": 2268,
+  "n": "Croquetas de pollo",
+  "hc": 20.43,
+  "fibra": 2.45
+ },
+ {
+  "id": 2485,
+  "n": "Cuajada",
+  "hc": 6.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2440,
+  "n": "Cubata",
+  "hc": 7.35,
+  "fibra": 0.0
+ },
+ {
+  "id": 2622,
+  "n": "Cubito de caldo",
+  "hc": 5.0,
+  "fibra": 0.2
+ },
+ {
+  "id": 2621,
+  "n": "Curry",
+  "hc": 60.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2224,
+  "n": "Dátil",
+  "hc": 67.0,
+  "fibra": 7.1
+ },
+ {
+  "id": 2670,
+  "n": "Donut",
+  "hc": 42.0,
+  "fibra": 3.0
+ },
+ {
+  "id": 1044,
+  "n": "Donut, de chocolate",
+  "hc": 51.33,
+  "fibra": 1.9
+ },
+ {
+  "id": 815,
+  "n": "Dorada, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2333,
+  "n": "Dorada, plancha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2620,
+  "n": "Empanada de carne",
+  "hc": 12.01,
+  "fibra": 0.13
+ },
+ {
+  "id": 2619,
+  "n": "Empanadilla",
+  "hc": 29.74,
+  "fibra": 5.37
+ },
+ {
+  "id": 2388,
+  "n": "Endibia",
+  "hc": 0.7,
+  "fibra": 1.9
+ },
+ {
+  "id": 2618,
+  "n": "Eneldo, seco",
+  "hc": 42.2,
+  "fibra": 37.6
+ },
+ {
+  "id": 2671,
+  "n": "Ensaimada",
+  "hc": 38.4,
+  "fibra": 1.7
+ },
+ {
+  "id": 2389,
+  "n": "Ensalada",
+  "hc": 2.99,
+  "fibra": 1.26
+ },
+ {
+  "id": 2617,
+  "n": "Ensaladilla rusa",
+  "hc": 9.76,
+  "fibra": 2.27
+ },
+ {
+  "id": 2390,
+  "n": "Escarola",
+  "hc": 1.0,
+  "fibra": 2.6
+ },
+ {
+  "id": 1179,
+  "n": "Espárrago, verde",
+  "hc": 2.0,
+  "fibra": 1.7
+ },
+ {
+  "id": 2393,
+  "n": "Esparragos blancos en conserva",
+  "hc": 3.4,
+  "fibra": 1.0
+ },
+ {
+  "id": 2394,
+  "n": "Espinaca, en conserva",
+  "hc": 0.52,
+  "fibra": 6.3
+ },
+ {
+  "id": 2395,
+  "n": "Espinaca, hervida",
+  "hc": 1.94,
+  "fibra": 1.84
+ },
+ {
+  "id": 861,
+  "n": "Espinaca, picada, congelada, cruda",
+  "hc": 1.0,
+  "fibra": 2.9
+ },
+ {
+  "id": 2616,
+  "n": "Fabada",
+  "hc": 13.42,
+  "fibra": 7.8
+ },
+ {
+  "id": 2334,
+  "n": "Faneca, cruda",
+  "hc": 1.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2615,
+  "n": "Flamenquín",
+  "hc": 4.4,
+  "fibra": 0.31
+ },
+ {
+  "id": 2486,
+  "n": "Flan de huevo",
+  "hc": 20.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 876,
+  "n": "Flan de huevo, bajo en calorías",
+  "hc": 7.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2335,
+  "n": "Fletan, crudo",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2269,
+  "n": "Foie gras",
+  "hc": 3.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 914,
+  "n": "Frambuesa, cruda",
+  "hc": 7.0,
+  "fibra": 6.7
+ },
+ {
+  "id": 2225,
+  "n": "Fresa",
+  "hc": 7.0,
+  "fibra": 2.2
+ },
+ {
+  "id": 2602,
+  "n": "Fritos de maíz",
+  "hc": 51.0,
+  "fibra": 4.9
+ },
+ {
+  "id": 786,
+  "n": "Fructosa",
+  "hc": 100.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2189,
+  "n": "Frutos secos",
+  "hc": 25.35,
+  "fibra": 9.0
+ },
+ {
+  "id": 1161,
+  "n": "Fuet",
+  "hc": 5.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 1046,
+  "n": "Galleta ,tipo \"digestiva\", con chocolate",
+  "hc": 66.5,
+  "fibra": 3.1
+ },
+ {
+  "id": 2672,
+  "n": "Galleta salada",
+  "hc": 69.2,
+  "fibra": 3.2
+ },
+ {
+  "id": 1048,
+  "n": "Galleta, barquillo, con jalea de frutas",
+  "hc": 73.0,
+  "fibra": 2.0
+ },
+ {
+  "id": 1050,
+  "n": "Galleta, cubierta de chocolate",
+  "hc": 67.4,
+  "fibra": 2.9
+ },
+ {
+  "id": 2673,
+  "n": "Galleta, genérico",
+  "hc": 64.31,
+  "fibra": 3.21
+ },
+ {
+  "id": 1102,
+  "n": "Galleta, tipo \"Digestiva\"",
+  "hc": 63.2039,
+  "fibra": 4.6
+ },
+ {
+  "id": 2674,
+  "n": "Galletas integrales",
+  "hc": 42.9,
+  "fibra": 12.5
+ },
+ {
+  "id": 875,
+  "n": "Galletas saladas, con queso",
+  "hc": 49.1,
+  "fibra": 3.1
+ },
+ {
+  "id": 2675,
+  "n": "Galletas tipo maria",
+  "hc": 69.0,
+  "fibra": 3.1
+ },
+ {
+  "id": 1051,
+  "n": "Galletas, con chocolate, tipo \"cookies\"",
+  "hc": 64.3,
+  "fibra": 1.8
+ },
+ {
+  "id": 1052,
+  "n": "Galletas, de mantequilla",
+  "hc": 68.0,
+  "fibra": 1.6
+ },
+ {
+  "id": 975,
+  "n": "Gallina, entera, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2336,
+  "n": "Gallo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 816,
+  "n": "Gamba quisquilla, congelada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 817,
+  "n": "Gamba roja, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2337,
+  "n": "Gamba, hervida",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2191,
+  "n": "Garbanzo, en conserva",
+  "hc": 14.12,
+  "fibra": 4.1
+ },
+ {
+  "id": 2192,
+  "n": "Garbanzo, hervido",
+  "hc": 18.7,
+  "fibra": 13.6
+ },
+ {
+  "id": 1020,
+  "n": "Garbanzo, seco, crudo",
+  "hc": 49.2463,
+  "fibra": 14.9667
+ },
+ {
+  "id": 2614,
+  "n": "Gazpacho",
+  "hc": 1.6,
+  "fibra": 0.2
+ },
+ {
+  "id": 2613,
+  "n": "Gelatina",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1111,
+  "n": "Germen de trigo",
+  "hc": 33.3,
+  "fibra": 15.9
+ },
+ {
+  "id": 2441,
+  "n": "Ginebra",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2676,
+  "n": "Gofio",
+  "hc": 81.57,
+  "fibra": 1.87
+ },
+ {
+  "id": 2612,
+  "n": "Gomasio",
+  "hc": 0.14,
+  "fibra": 0.0
+ },
+ {
+  "id": 2652,
+  "n": "Gominola, genérica",
+  "hc": 69.95,
+  "fibra": 1.0
+ },
+ {
+  "id": 2226,
+  "n": "Granada",
+  "hc": 13.7,
+  "fibra": 3.5
+ },
+ {
+  "id": 2547,
+  "n": "Grasa de pollo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2396,
+  "n": "Grelo",
+  "hc": 0.1,
+  "fibra": 3.9
+ },
+ {
+  "id": 1185,
+  "n": "Grosella negra, cruda",
+  "hc": 7.10333,
+  "fibra": 7.0
+ },
+ {
+  "id": 999,
+  "n": "Grosella, cruda",
+  "hc": 5.0,
+  "fibra": 8.2
+ },
+ {
+  "id": 1166,
+  "n": "Guayaba, enlatada en almíbar",
+  "hc": 15.7,
+  "fibra": 3.6
+ },
+ {
+  "id": 938,
+  "n": "Guayaba, sin piel, cruda",
+  "hc": 11.9,
+  "fibra": 5.4
+ },
+ {
+  "id": 2611,
+  "n": "Guindilla, en polvo",
+  "hc": 31.7,
+  "fibra": 34.8
+ },
+ {
+  "id": 2610,
+  "n": "Guindilla, picante",
+  "hc": 6.7,
+  "fibra": 1.5
+ },
+ {
+  "id": 1175,
+  "n": "Guisante, congelado, crudo",
+  "hc": 8.8,
+  "fibra": 4.7
+ },
+ {
+  "id": 1045,
+  "n": "Guisante, congelado, hervido",
+  "hc": 6.89409,
+  "fibra": 7.3
+ },
+ {
+  "id": 1049,
+  "n": "Guisante, seco, crudo",
+  "hc": 56.0,
+  "fibra": 16.7
+ },
+ {
+  "id": 2193,
+  "n": "Guisantes en conserva",
+  "hc": 9.7,
+  "fibra": 3.36
+ },
+ {
+  "id": 2609,
+  "n": "Gusanito",
+  "hc": 50.9,
+  "fibra": 5.5
+ },
+ {
+  "id": 2194,
+  "n": "Haba, fresca",
+  "hc": 8.6,
+  "fibra": 4.2
+ },
+ {
+  "id": 2195,
+  "n": "Haba, frita",
+  "hc": 8.6,
+  "fibra": 4.2
+ },
+ {
+  "id": 1123,
+  "n": "Haba, seca",
+  "hc": 58.3,
+  "fibra": 25.0
+ },
+ {
+  "id": 1128,
+  "n": "Haba, seca, remojada, hervida",
+  "hc": 7.2,
+  "fibra": 6.5
+ },
+ {
+  "id": 1054,
+  "n": "Harina de avena",
+  "hc": 57.7,
+  "fibra": 10.0
+ },
+ {
+  "id": 1055,
+  "n": "Harina de avena, cocida en agua",
+  "hc": 8.0,
+  "fibra": 0.8
+ },
+ {
+  "id": 1056,
+  "n": "Harina de cebada",
+  "hc": 74.5,
+  "fibra": 10.1
+ },
+ {
+  "id": 1112,
+  "n": "Harina de centeno",
+  "hc": 75.9,
+  "fibra": 11.7
+ },
+ {
+  "id": 2644,
+  "n": "Harina de maíz",
+  "hc": 66.3,
+  "fibra": 9.42
+ },
+ {
+  "id": 1125,
+  "n": "Harina de soja",
+  "hc": 13.0,
+  "fibra": 17.3
+ },
+ {
+  "id": 2677,
+  "n": "Harina de trigo",
+  "hc": 71.5,
+  "fibra": 3.5
+ },
+ {
+  "id": 1113,
+  "n": "Harina de trigo, integral",
+  "hc": 62.6,
+  "fibra": 9.0
+ },
+ {
+  "id": 2487,
+  "n": "Helado de chocolate",
+  "hc": 28.2,
+  "fibra": 1.2
+ },
+ {
+  "id": 2488,
+  "n": "Helado de fresa",
+  "hc": 27.6,
+  "fibra": 0.9
+ },
+ {
+  "id": 2489,
+  "n": "Helado de nata",
+  "hc": 24.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2270,
+  "n": "Higado de pollo, crudo",
+  "hc": 1.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 967,
+  "n": "Hígado, de cerdo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1053,
+  "n": "Hígado, de vaca/buey, crudo",
+  "hc": 3.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2227,
+  "n": "Higos y brevas",
+  "hc": 16.0,
+  "fibra": 2.5
+ },
+ {
+  "id": 2608,
+  "n": "Hinojo",
+  "hc": 2.3,
+  "fibra": 3.3
+ },
+ {
+  "id": 2607,
+  "n": "Hojaldre",
+  "hc": 44.2,
+  "fibra": 1.5
+ },
+ {
+  "id": 2442,
+  "n": "Horchata",
+  "hc": 17.0,
+  "fibra": 0.1
+ },
+ {
+  "id": 757,
+  "n": "Huevo de codorniz, entero, crudo",
+  "hc": 0.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2127,
+  "n": "Huevo de gallina fresco",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1173,
+  "n": "Huevo de gallina, clara, cruda",
+  "hc": 0.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 758,
+  "n": "Huevo de gallina, escalfado",
+  "hc": 0.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 759,
+  "n": "Huevo de gallina, frito",
+  "hc": 0.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 2126,
+  "n": "Huevo de gallina, hervido, duro",
+  "hc": 0.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 760,
+  "n": "Huevo de gallina, pasado por agua",
+  "hc": 0.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 761,
+  "n": "Huevo de gallina, revuelto, con mantequilla",
+  "hc": 0.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2125,
+  "n": "Huevo de gallina, yema, cruda",
+  "hc": 2.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 762,
+  "n": "Huevo de gallina, yema, desecada",
+  "hc": 2.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 764,
+  "n": "Huevo de pato, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 763,
+  "n": "Huevo de pavo, entero, crudo",
+  "hc": 1.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 2443,
+  "n": "Infusión",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2653,
+  "n": "Jalea real",
+  "hc": 65.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2271,
+  "n": "Jamón asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 965,
+  "n": "Jamón cocido, categoría s/e",
+  "hc": 0.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2272,
+  "n": "Jamón cocido, enlatado",
+  "hc": 1.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 1781,
+  "n": "Jamón ibérico de bellota",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 1777,
+  "n": "Jamón ibérico de cebo",
+  "hc": 0.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 2273,
+  "n": "Jamón serrano",
+  "hc": 0.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 2606,
+  "n": "Jengibre",
+  "hc": 9.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2196,
+  "n": "Judía blanca",
+  "hc": 34.7,
+  "fibra": 23.2
+ },
+ {
+  "id": 2197,
+  "n": "Judía pinta",
+  "hc": 35.11,
+  "fibra": 24.9
+ },
+ {
+  "id": 878,
+  "n": "Judía verde, congelada, cruda",
+  "hc": 4.1,
+  "fibra": 3.4
+ },
+ {
+  "id": 2198,
+  "n": "Judía verde, cruda",
+  "hc": 3.7,
+  "fibra": 2.8
+ },
+ {
+  "id": 2397,
+  "n": "Judia verde, hervida",
+  "hc": 3.94,
+  "fibra": 2.25
+ },
+ {
+  "id": 2199,
+  "n": "Judías blancas, cocidas",
+  "hc": 54.8,
+  "fibra": 21.3
+ },
+ {
+  "id": 2398,
+  "n": "Judias verdes en conserva",
+  "hc": 1.63,
+  "fibra": 1.5
+ },
+ {
+  "id": 818,
+  "n": "Jurel, crudo",
+  "hc": 0.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2123,
+  "n": "Kebab",
+  "hc": 16.7,
+  "fibra": 1.6
+ },
+ {
+  "id": 1168,
+  "n": "Kefir",
+  "hc": 4.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2605,
+  "n": "Ketchup",
+  "hc": 21.7,
+  "fibra": 0.9
+ },
+ {
+  "id": 2228,
+  "n": "Kiwi",
+  "hc": 10.6,
+  "fibra": 1.9
+ },
+ {
+  "id": 2274,
+  "n": "Lacón",
+  "hc": 9.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2509,
+  "n": "Lactosa",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2339,
+  "n": "Langosta",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2340,
+  "n": "Langostino",
+  "hc": 1.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2604,
+  "n": "Lasaña",
+  "hc": 10.3,
+  "fibra": 0.8
+ },
+ {
+  "id": 2603,
+  "n": "Laurel, hoja",
+  "hc": 48.6,
+  "fibra": 26.3
+ },
+ {
+  "id": 907,
+  "n": "Leche condensada, entera, con azúcar",
+  "hc": 53.65,
+  "fibra": 0.0
+ },
+ {
+  "id": 2490,
+  "n": "Leche de almendra",
+  "hc": 60.0,
+  "fibra": 6.0
+ },
+ {
+  "id": 1000,
+  "n": "Leche de cabra",
+  "hc": 4.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 911,
+  "n": "Leche de coco",
+  "hc": 2.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 1002,
+  "n": "Leche de oveja",
+  "hc": 5.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2492,
+  "n": "Leche de vaca, desnatada, condensada, con azúcar",
+  "hc": 60.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2493,
+  "n": "Leche de vaca, entera",
+  "hc": 4.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 912,
+  "n": "Leche en polvo, semidesnatada",
+  "hc": 43.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2518,
+  "n": "Leche fermentada, bifidobacterium, entera, natural",
+  "hc": 4.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2494,
+  "n": "Leche materna",
+  "hc": 7.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 913,
+  "n": "Leche merengada",
+  "hc": 10.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 915,
+  "n": "Leche, desnatada, pasteurizada",
+  "hc": 4.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 916,
+  "n": "Leche, semidesnatada, pasteurizada",
+  "hc": 4.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2399,
+  "n": "Lechuga",
+  "hc": 1.4,
+  "fibra": 1.5
+ },
+ {
+  "id": 2548,
+  "n": "Lecitina de soja",
+  "hc": 8.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2275,
+  "n": "Lengua de cerdo, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2276,
+  "n": "Lengua de cordero, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 983,
+  "n": "Lengua, de buey, cruda",
+  "hc": 3.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 985,
+  "n": "Lengua, de ternera, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2341,
+  "n": "Lenguado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 820,
+  "n": "Lenguado, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2342,
+  "n": "Lenguado, frito",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2343,
+  "n": "Lenguado, plancha",
+  "hc": 0.47,
+  "fibra": 0.0
+ },
+ {
+  "id": 1126,
+  "n": "Lenteja, en conserva",
+  "hc": 11.4,
+  "fibra": 5.1
+ },
+ {
+  "id": 2200,
+  "n": "Lenteja, hervida",
+  "hc": 54.8,
+  "fibra": 11.2
+ },
+ {
+  "id": 1065,
+  "n": "Lenteja, seca, cruda",
+  "hc": 48.6954,
+  "fibra": 9.6975
+ },
+ {
+  "id": 2444,
+  "n": "Licor apricot",
+  "hc": 30.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2445,
+  "n": "Licor benedictine",
+  "hc": 33.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2446,
+  "n": "Licor curaçao",
+  "hc": 30.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2447,
+  "n": "Licor de café",
+  "hc": 46.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2428,
+  "n": "Licor de crema 15-17% vol.",
+  "hc": 20.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2448,
+  "n": "Licores de frutas",
+  "hc": 35.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 986,
+  "n": "Liebre, entera, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 821,
+  "n": "Lija, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1001,
+  "n": "Lima, cruda",
+  "hc": 1.0,
+  "fibra": 2.8
+ },
+ {
+  "id": 2449,
+  "n": "Limonada",
+  "hc": 1.9,
+  "fibra": 2.8
+ },
+ {
+  "id": 1003,
+  "n": "Litchi, crudo",
+  "hc": 14.6,
+  "fibra": 1.3
+ },
+ {
+  "id": 2400,
+  "n": "Lombarda",
+  "hc": 3.5,
+  "fibra": 2.5
+ },
+ {
+  "id": 2277,
+  "n": "Lomo embuchado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2322,
+  "n": "Longaniza",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2344,
+  "n": "Lubina",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 822,
+  "n": "Lucio, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 943,
+  "n": "Macedonia de frutas, conserva en su jugo",
+  "hc": 25.0,
+  "fibra": 1.1
+ },
+ {
+  "id": 2678,
+  "n": "Magdalena",
+  "hc": 39.9,
+  "fibra": 1.0
+ },
+ {
+  "id": 879,
+  "n": "Maíz, en mazorca, congelado, crudo",
+  "hc": 18.3,
+  "fibra": 3.8
+ },
+ {
+  "id": 1114,
+  "n": "Maíz, en mazorca, crudo",
+  "hc": 85.6,
+  "fibra": 2.7
+ },
+ {
+  "id": 2229,
+  "n": "Mandarina",
+  "hc": 9.0,
+  "fibra": 1.9
+ },
+ {
+  "id": 2230,
+  "n": "Mandarina, congelada",
+  "hc": 9.2,
+  "fibra": 1.8
+ },
+ {
+  "id": 1186,
+  "n": "Mango, crudo",
+  "hc": 13.4,
+  "fibra": 2.3
+ },
+ {
+  "id": 2549,
+  "n": "Manteca",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 756,
+  "n": "Mantequilla salada",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2550,
+  "n": "Mantequilla, baja en calorías",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2231,
+  "n": "Manzana",
+  "hc": 12.0,
+  "fibra": 2.0
+ },
+ {
+  "id": 2551,
+  "n": "Margarina de maíz",
+  "hc": 0.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2552,
+  "n": "Margarina, baja en calorías",
+  "hc": 0.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 1060,
+  "n": "Masa de hojaldre, cruda",
+  "hc": 31.6796,
+  "fibra": 1.5
+ },
+ {
+  "id": 2553,
+  "n": "Mayonesa con aceite de girasol",
+  "hc": 5.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 874,
+  "n": "Mayonesa, aceite de oliva",
+  "hc": 0.0971,
+  "fibra": 0.0
+ },
+ {
+  "id": 873,
+  "n": "Mayonesa, aceite de soja",
+  "hc": 0.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 2554,
+  "n": "Mayonesa, baja en calorías",
+  "hc": 10.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2345,
+  "n": "Mejillon",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 823,
+  "n": "Mejillón, en conserva, al natural",
+  "hc": 2.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2346,
+  "n": "Mejillón, en escabeche",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 824,
+  "n": "Mejillón, hervido",
+  "hc": 3.18182,
+  "fibra": 0.0
+ },
+ {
+  "id": 2232,
+  "n": "Melocotón",
+  "hc": 9.0,
+  "fibra": 1.4
+ },
+ {
+  "id": 2233,
+  "n": "Melocotón en almíbar",
+  "hc": 13.8,
+  "fibra": 1.3
+ },
+ {
+  "id": 946,
+  "n": "Melocotón, desecado",
+  "hc": 61.3,
+  "fibra": 8.2
+ },
+ {
+  "id": 2234,
+  "n": "Melón",
+  "hc": 6.0,
+  "fibra": 1.0
+ },
+ {
+  "id": 1006,
+  "n": "Membrillo, crudo",
+  "hc": 6.3,
+  "fibra": 6.4
+ },
+ {
+  "id": 2401,
+  "n": "Menestra de verduras, congelada",
+  "hc": 6.6,
+  "fibra": 4.0
+ },
+ {
+  "id": 872,
+  "n": "Menta, fresca",
+  "hc": 5.3,
+  "fibra": 6.8
+ },
+ {
+  "id": 2347,
+  "n": "Merluza fresca",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 825,
+  "n": "Merluza, congelada, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2348,
+  "n": "Merluza, rebozada, frita",
+  "hc": 3.52,
+  "fibra": 0.15
+ },
+ {
+  "id": 771,
+  "n": "Mermelada de albaricoque",
+  "hc": 3.4,
+  "fibra": 1.0
+ },
+ {
+  "id": 2654,
+  "n": "Mermelada de albaricoque y melocotón, baja en calorías",
+  "hc": 53.6,
+  "fibra": 2.8
+ },
+ {
+  "id": 772,
+  "n": "Mermelada de ciruela",
+  "hc": 3.4,
+  "fibra": 1.0
+ },
+ {
+  "id": 2655,
+  "n": "Mermelada de frambuesa",
+  "hc": 60.9,
+  "fibra": 1.2
+ },
+ {
+  "id": 2656,
+  "n": "Mermelada de fresa",
+  "hc": 59.6,
+  "fibra": 2.6
+ },
+ {
+  "id": 2657,
+  "n": "Mermelada de fresa, baja en calorías",
+  "hc": 53.6,
+  "fibra": 2.3
+ },
+ {
+  "id": 773,
+  "n": "Mermelada de grosella roja",
+  "hc": 58.7,
+  "fibra": 1.1
+ },
+ {
+  "id": 774,
+  "n": "Mermelada de mora",
+  "hc": 58.7,
+  "fibra": 1.1
+ },
+ {
+  "id": 775,
+  "n": "Mermelada de naranja",
+  "hc": 4.3,
+  "fibra": 0.2
+ },
+ {
+  "id": 826,
+  "n": "Mero, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2349,
+  "n": "Mero, plancha",
+  "hc": 0.32,
+  "fibra": 0.16
+ },
+ {
+  "id": 2643,
+  "n": "Miel",
+  "hc": 76.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2156,
+  "n": "Mijo",
+  "hc": 64.4,
+  "fibra": 8.5
+ },
+ {
+  "id": 2157,
+  "n": "Miso",
+  "hc": 26.47,
+  "fibra": 5.4
+ },
+ {
+  "id": 2601,
+  "n": "Mojo picon",
+  "hc": 1.78,
+  "fibra": 0.16
+ },
+ {
+  "id": 2278,
+  "n": "Molleja de cordero",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2280,
+  "n": "Morcilla",
+  "hc": 3.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 2281,
+  "n": "Morcilla, frita",
+  "hc": 15.0,
+  "fibra": 0.5
+ },
+ {
+  "id": 2282,
+  "n": "Mortadela",
+  "hc": 3.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2600,
+  "n": "Mostaza",
+  "hc": 5.0,
+  "fibra": 1.3
+ },
+ {
+  "id": 2496,
+  "n": "Mousse de chocolate",
+  "hc": 37.8,
+  "fibra": 2.3
+ },
+ {
+  "id": 917,
+  "n": "Mousse de queso fresco, con frutas",
+  "hc": 16.0,
+  "fibra": 0.2
+ },
+ {
+  "id": 918,
+  "n": "Mousse de queso fresco, desnatado, azucarado",
+  "hc": 11.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 919,
+  "n": "Mousse de queso fresco, desnatado, con frutas",
+  "hc": 19.2,
+  "fibra": 0.3
+ },
+ {
+  "id": 920,
+  "n": "Mousse de yogur, con frutas",
+  "hc": 17.7,
+  "fibra": null
+ },
+ {
+  "id": 921,
+  "n": "Mousse de yogur, natural",
+  "hc": 15.8,
+  "fibra": null
+ },
+ {
+  "id": 2158,
+  "n": "Muesli",
+  "hc": 61.0,
+  "fibra": 8.0
+ },
+ {
+  "id": 827,
+  "n": "Mújol, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 828,
+  "n": "Mújol, crudo",
+  "hc": 0.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 880,
+  "n": "Nabo, pelado, crudo",
+  "hc": 3.2,
+  "fibra": 2.0
+ },
+ {
+  "id": 1062,
+  "n": "Napolitana, rellena con crema de cacao",
+  "hc": 49.0,
+  "fibra": 7.2
+ },
+ {
+  "id": 2235,
+  "n": "Naranja",
+  "hc": 8.6,
+  "fibra": 2.0
+ },
+ {
+  "id": 2555,
+  "n": "Nata montada",
+  "hc": 3.27,
+  "fibra": 0.0
+ },
+ {
+  "id": 923,
+  "n": "Nata, líquida, para cocinar, 18% de grasa",
+  "hc": 3.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2497,
+  "n": "Natillas sabor vainilla",
+  "hc": 15.48,
+  "fibra": 0.0
+ },
+ {
+  "id": 2350,
+  "n": "Nécora",
+  "hc": null,
+  "fibra": 0.0
+ },
+ {
+  "id": 1106,
+  "n": "Néctar de albaricoque, envasado",
+  "hc": 13.8,
+  "fibra": 0.3
+ },
+ {
+  "id": 1027,
+  "n": "Néctar de ciruela",
+  "hc": 3.4,
+  "fibra": 1.0
+ },
+ {
+  "id": 1057,
+  "n": "Néctar de frutas exóticas, envasado",
+  "hc": 13.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 1061,
+  "n": "Néctar de mango, envasado",
+  "hc": 13.7,
+  "fibra": 0.2
+ },
+ {
+  "id": 1105,
+  "n": "Néctar de maracuyá, envasado",
+  "hc": 12.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 1104,
+  "n": "Néctar de melocotón",
+  "hc": 4.0,
+  "fibra": 0.5
+ },
+ {
+  "id": 1103,
+  "n": "Néctar de naranja, envasado",
+  "hc": 10.1,
+  "fibra": 0.1
+ },
+ {
+  "id": 1101,
+  "n": "Néctar de pera, envasado",
+  "hc": 15.7,
+  "fibra": 0.3
+ },
+ {
+  "id": 1100,
+  "n": "Néctar de piña",
+  "hc": 5.3,
+  "fibra": 0.3
+ },
+ {
+  "id": 1099,
+  "n": "Néctar de pomelo",
+  "hc": 3.4,
+  "fibra": 0.2
+ },
+ {
+  "id": 2236,
+  "n": "Nectarina",
+  "hc": 9.0,
+  "fibra": 2.2
+ },
+ {
+  "id": 881,
+  "n": "Níscalo, crudo",
+  "hc": 0.1,
+  "fibra": 6.89
+ },
+ {
+  "id": 956,
+  "n": "Níspero, con piel, crudo",
+  "hc": 12.1,
+  "fibra": 1.7
+ },
+ {
+  "id": 2237,
+  "n": "Nispero, conserva en su jugo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2238,
+  "n": "Nispero, sin piel , congelado",
+  "hc": 8.6,
+  "fibra": 2.1
+ },
+ {
+  "id": 2201,
+  "n": "Nuez",
+  "hc": 3.3,
+  "fibra": 5.2
+ },
+ {
+  "id": 2599,
+  "n": "Nuez moscada",
+  "hc": 49.29,
+  "fibra": 20.8
+ },
+ {
+  "id": 2202,
+  "n": "Nuez, cruda, con cáscara",
+  "hc": 3.3,
+  "fibra": 5.2
+ },
+ {
+  "id": 978,
+  "n": "Oca, sin piel, asada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2598,
+  "n": "Orégano, seco",
+  "hc": 68.92,
+  "fibra": 42.8
+ },
+ {
+  "id": 829,
+  "n": "Ostra, cruda",
+  "hc": 2.76,
+  "fibra": 0.0
+ },
+ {
+  "id": 2597,
+  "n": "Paella",
+  "hc": 17.44,
+  "fibra": 0.5
+ },
+ {
+  "id": 2596,
+  "n": "Paella marinera",
+  "hc": 25.13,
+  "fibra": 2.03
+ },
+ {
+  "id": 2159,
+  "n": "Palmera",
+  "hc": 61.0,
+  "fibra": 2.4
+ },
+ {
+  "id": 882,
+  "n": "Palmito, en conserva",
+  "hc": 8.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 830,
+  "n": "Palometa, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 871,
+  "n": "Palomitas de maíz, sin aceite, sin sal",
+  "hc": 62.9,
+  "fibra": 15.0
+ },
+ {
+  "id": 2160,
+  "n": "Pan blanco, de barra",
+  "hc": 47.0,
+  "fibra": 3.5
+ },
+ {
+  "id": 1064,
+  "n": "Pan blanco, de barra, sin sal",
+  "hc": 53.9,
+  "fibra": 3.5
+ },
+ {
+  "id": 2161,
+  "n": "Pan blanco, de molde, tostado",
+  "hc": 45.7,
+  "fibra": 3.6
+ },
+ {
+  "id": 2162,
+  "n": "Pan blanco, frito",
+  "hc": 51.5,
+  "fibra": 3.5
+ },
+ {
+  "id": 1066,
+  "n": "Pan blanco, tipo \"baguette\"",
+  "hc": 55.9,
+  "fibra": 3.5
+ },
+ {
+  "id": 2165,
+  "n": "Pan blanco, tostado",
+  "hc": 59.2,
+  "fibra": 4.5
+ },
+ {
+  "id": 2166,
+  "n": "Pan blanco, tostado sin sal",
+  "hc": 59.2,
+  "fibra": 4.5
+ },
+ {
+  "id": 1067,
+  "n": "Pan de avena",
+  "hc": 48.5,
+  "fibra": 4.0
+ },
+ {
+  "id": 1070,
+  "n": "Pan de cebada",
+  "hc": 39.9,
+  "fibra": 4.6
+ },
+ {
+  "id": 2167,
+  "n": "Pan de centeno",
+  "hc": 45.8,
+  "fibra": 6.46
+ },
+ {
+  "id": 2168,
+  "n": "Pan de leche",
+  "hc": 52.1,
+  "fibra": 2.3
+ },
+ {
+  "id": 1071,
+  "n": "Pan de maíz",
+  "hc": 48.1,
+  "fibra": 2.4
+ },
+ {
+  "id": 2163,
+  "n": "Pan integral",
+  "hc": 44.0,
+  "fibra": 6.0
+ },
+ {
+  "id": 2164,
+  "n": "Pan integral, de molde, tostado",
+  "hc": 44.0,
+  "fibra": 6.0
+ },
+ {
+  "id": 2169,
+  "n": "Pan integral, sin sal",
+  "hc": 44.0,
+  "fibra": 6.0
+ },
+ {
+  "id": 2170,
+  "n": "Pan integral, tostado",
+  "hc": 48.7,
+  "fibra": 8.7
+ },
+ {
+  "id": 2171,
+  "n": "Pan rallado",
+  "hc": 51.5,
+  "fibra": 3.5
+ },
+ {
+  "id": 2173,
+  "n": "Pan tostado integral",
+  "hc": 59.2,
+  "fibra": 4.5
+ },
+ {
+  "id": 2174,
+  "n": "Pan, tipo hamburguesa",
+  "hc": 47.5,
+  "fibra": 4.1
+ },
+ {
+  "id": 2283,
+  "n": "Panceta, frita",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2351,
+  "n": "Panga, cruda",
+  "hc": 0.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 1008,
+  "n": "Papaya, cruda",
+  "hc": 7.6,
+  "fibra": 1.9
+ },
+ {
+  "id": 2239,
+  "n": "Paraguaya",
+  "hc": 10.2,
+  "fibra": 2.2
+ },
+ {
+  "id": 1118,
+  "n": "Pasta alimenticia, con huevo, cruda",
+  "hc": 69.2,
+  "fibra": 2.8
+ },
+ {
+  "id": 1072,
+  "n": "Pasta alimenticia, con huevo, hervida",
+  "hc": 22.9,
+  "fibra": 1.0
+ },
+ {
+  "id": 1073,
+  "n": "Pasta alimenticia, con vegetales, cruda",
+  "hc": 67.0,
+  "fibra": 6.0
+ },
+ {
+  "id": 1117,
+  "n": "Pasta alimenticia, cruda",
+  "hc": 70.9,
+  "fibra": 5.0
+ },
+ {
+  "id": 1074,
+  "n": "Pasta alimenticia, integral, cruda",
+  "hc": 66.2,
+  "fibra": 11.5
+ },
+ {
+  "id": 1076,
+  "n": "Pasta alimenticia, integral, hervida",
+  "hc": 23.2,
+  "fibra": 4.0
+ },
+ {
+  "id": 1077,
+  "n": "Pasta alimenticia, rellena con carne, hervida",
+  "hc": 12.7,
+  "fibra": 1.8
+ },
+ {
+  "id": 2240,
+  "n": "Pasta de fruta",
+  "hc": 62.2,
+  "fibra": 3.2
+ },
+ {
+  "id": 2567,
+  "n": "Pasta de sésamo",
+  "hc": 0.9,
+  "fibra": 7.9
+ },
+ {
+  "id": 2175,
+  "n": "Pastas de te",
+  "hc": 58.3,
+  "fibra": null
+ },
+ {
+  "id": 2658,
+  "n": "Pastel",
+  "hc": 49.2,
+  "fibra": 1.2
+ },
+ {
+  "id": 1115,
+  "n": "Pastel con fruta confitada",
+  "hc": 57.0,
+  "fibra": 1.0
+ },
+ {
+  "id": 1116,
+  "n": "Pastel de chocolate",
+  "hc": 41.77,
+  "fibra": 1.838
+ },
+ {
+  "id": 1078,
+  "n": "Pastel de manzana",
+  "hc": 57.4,
+  "fibra": 2.1
+ },
+ {
+  "id": 2402,
+  "n": "Patata, asada",
+  "hc": 46.06,
+  "fibra": 7.9
+ },
+ {
+  "id": 2403,
+  "n": "Patata, cruda",
+  "hc": 15.2,
+  "fibra": 1.7
+ },
+ {
+  "id": 883,
+  "n": "Patata, frita con aceite s/e, sin sal",
+  "hc": 30.0,
+  "fibra": 3.0
+ },
+ {
+  "id": 2404,
+  "n": "Patata, hervida",
+  "hc": 15.62,
+  "fibra": 1.8
+ },
+ {
+  "id": 2405,
+  "n": "Patata, prefrita, congelada",
+  "hc": 32.79,
+  "fibra": 3.5
+ },
+ {
+  "id": 884,
+  "n": "Patata, salteada con aceite girasol",
+  "hc": 13.992,
+  "fibra": 1.472
+ },
+ {
+  "id": 870,
+  "n": "Patatas chips, \"lights\"",
+  "hc": 57.0991,
+  "fibra": 8.85
+ },
+ {
+  "id": 2594,
+  "n": "Patatas, fritas, chips",
+  "hc": 49.5,
+  "fibra": 4.0
+ },
+ {
+  "id": 2284,
+  "n": "Pate de higado de cerdo, 30% de grasa",
+  "hc": 5.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 968,
+  "n": "Paté de pimienta",
+  "hc": 11.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 969,
+  "n": "Pato, entero, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 976,
+  "n": "Pato, entero, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2285,
+  "n": "Pavo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2286,
+  "n": "Pavo, fiambre",
+  "hc": 0.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2287,
+  "n": "Pavo, fiambre, bajo en grasa",
+  "hc": 3.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 1059,
+  "n": "Pavo, muslo, con piel, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2288,
+  "n": "Pavo, pechuga, con piel, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 990,
+  "n": "Pavo, pechuga, sin piel, a la plancha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2406,
+  "n": "Pepinillos en vinagre",
+  "hc": 2.6,
+  "fibra": 1.2
+ },
+ {
+  "id": 2407,
+  "n": "Pepino",
+  "hc": 2.0,
+  "fibra": 0.8
+ },
+ {
+  "id": 2241,
+  "n": "Pera",
+  "hc": 10.6,
+  "fibra": 2.3
+ },
+ {
+  "id": 1013,
+  "n": "Pera, enlatada en almíbar",
+  "hc": 14.5,
+  "fibra": 1.7
+ },
+ {
+  "id": 831,
+  "n": "Perca, al horno",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 832,
+  "n": "Perca, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2352,
+  "n": "Percebe",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2289,
+  "n": "Perdiz, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2593,
+  "n": "Perejil, fresco",
+  "hc": 2.7,
+  "fibra": 5.0
+ },
+ {
+  "id": 1174,
+  "n": "Pescadilla, congelada, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 834,
+  "n": "Pescadilla, rebozada en harina, frita",
+  "hc": 3.0,
+  "fibra": 0.1
+ },
+ {
+  "id": 2354,
+  "n": "Pescado, genérico",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 928,
+  "n": "Petit líquido, sabor fresa",
+  "hc": 14.5,
+  "fibra": 0.1
+ },
+ {
+  "id": 924,
+  "n": "Petit suïsse, cereales y fruta",
+  "hc": 16.5,
+  "fibra": 0.07
+ },
+ {
+  "id": 926,
+  "n": "Petit suisse, chocolate",
+  "hc": 24.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 927,
+  "n": "Petit suisse, fresa",
+  "hc": 16.7,
+  "fibra": 0.1
+ },
+ {
+  "id": 1007,
+  "n": "Petit Suisse, natural azucarado",
+  "hc": 14.3667,
+  "fibra": 0.0
+ },
+ {
+  "id": 835,
+  "n": "Pez espada, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2356,
+  "n": "Pez espada, emperador, plancha",
+  "hc": 1.28,
+  "fibra": 0.02
+ },
+ {
+  "id": 977,
+  "n": "Pichón, sin piel, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2357,
+  "n": "Pijota, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2592,
+  "n": "Pimentón, en polvo",
+  "hc": 38.0,
+  "fibra": 20.0
+ },
+ {
+  "id": 2591,
+  "n": "Pimienta, blanca",
+  "hc": 42.4,
+  "fibra": 26.2
+ },
+ {
+  "id": 2590,
+  "n": "Pimienta, negra",
+  "hc": 38.3,
+  "fibra": 26.5
+ },
+ {
+  "id": 2408,
+  "n": "Pimiento morrón, en conserva",
+  "hc": 5.2,
+  "fibra": 1.5
+ },
+ {
+  "id": 2409,
+  "n": "Pimiento rojo, crudo",
+  "hc": 4.5,
+  "fibra": 1.8
+ },
+ {
+  "id": 2410,
+  "n": "Pimiento, frito",
+  "hc": 3.63,
+  "fibra": 1.4
+ },
+ {
+  "id": 2242,
+  "n": "Piña",
+  "hc": 11.5,
+  "fibra": 1.2
+ },
+ {
+  "id": 2243,
+  "n": "Piña en almíbar",
+  "hc": 15.4,
+  "fibra": 0.82
+ },
+ {
+  "id": 1167,
+  "n": "Piña, enlatada en su jugo",
+  "hc": 11.8447,
+  "fibra": 0.8
+ },
+ {
+  "id": 2244,
+  "n": "Piñon",
+  "hc": 4.0,
+  "fibra": 1.9
+ },
+ {
+  "id": 2203,
+  "n": "Piñón, crudo, con cáscara",
+  "hc": 3.9,
+  "fibra": 8.5
+ },
+ {
+  "id": 2204,
+  "n": "Pipa de calabaza",
+  "hc": 10.71,
+  "fibra": 6.0
+ },
+ {
+  "id": 2205,
+  "n": "Pipa de girasol",
+  "hc": 20.0,
+  "fibra": 2.7
+ },
+ {
+  "id": 2206,
+  "n": "Pipas de girasol, peladas, con sal",
+  "hc": 12.8,
+  "fibra": 11.5
+ },
+ {
+  "id": 2207,
+  "n": "Pistacho",
+  "hc": 15.7,
+  "fibra": 6.5
+ },
+ {
+  "id": 2714,
+  "n": "Pistacho deshidratado suave",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2589,
+  "n": "Pizza, precocinada",
+  "hc": 22.2,
+  "fibra": 1.7
+ },
+ {
+  "id": 2245,
+  "n": "Plátano",
+  "hc": 20.0,
+  "fibra": 3.4
+ },
+ {
+  "id": 836,
+  "n": "Platija, al vapor",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 837,
+  "n": "Platija, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2290,
+  "n": "Pollo empanado, frito",
+  "hc": 5.34,
+  "fibra": 0.26
+ },
+ {
+  "id": 2291,
+  "n": "Pollo, ala, con piel, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 980,
+  "n": "Pollo, entero, con piel, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2292,
+  "n": "Pollo, entero, con piel, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2293,
+  "n": "Pollo, fiambre",
+  "hc": 2.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 2294,
+  "n": "Pollo, fiambre, bajo en grasa",
+  "hc": 1.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 2295,
+  "n": "Pollo, frito",
+  "hc": 0.74,
+  "fibra": 0.02
+ },
+ {
+  "id": 992,
+  "n": "Pollo, muslo, con piel, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 993,
+  "n": "Pollo, muslo, con piel, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2296,
+  "n": "Pollo, parte sin especificar",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 994,
+  "n": "Pollo, pechuga, con piel, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2297,
+  "n": "Pollo, pechuga, plancha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2246,
+  "n": "Pomelo",
+  "hc": 5.4,
+  "fibra": 1.3
+ },
+ {
+  "id": 2495,
+  "n": "Preparado lácteo con omega 3",
+  "hc": 5.2,
+  "fibra": null
+ },
+ {
+  "id": 2588,
+  "n": "Pudding de pasas",
+  "hc": 47.2,
+  "fibra": 3.0
+ },
+ {
+  "id": 2411,
+  "n": "Puerro, crudo y congelado",
+  "hc": 3.7,
+  "fibra": 2.8
+ },
+ {
+  "id": 2412,
+  "n": "Puerro, en conserva",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2298,
+  "n": "Pulmón, de cerdo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2299,
+  "n": "Pulmón, de cordero, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2300,
+  "n": "Pulmón, de ternera, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2471,
+  "n": "Pulpo",
+  "hc": 1.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2374,
+  "n": "Pulpo, hervido",
+  "hc": 1.43,
+  "fibra": 0.0
+ },
+ {
+  "id": 886,
+  "n": "Puré de patata y queso, en copos",
+  "hc": 70.5,
+  "fibra": 6.6
+ },
+ {
+  "id": 888,
+  "n": "Puré de patata, con verduras, en copos",
+  "hc": 74.8,
+  "fibra": 2.2
+ },
+ {
+  "id": 2413,
+  "n": "Puré de patata, en copos",
+  "hc": 78.65,
+  "fibra": 6.05
+ },
+ {
+  "id": 2414,
+  "n": "Puré de patatas y champiñones, en copos",
+  "hc": 75.2,
+  "fibra": 1.7
+ },
+ {
+  "id": 887,
+  "n": "Puré, de patata, con leche",
+  "hc": 13.7,
+  "fibra": 1.7
+ },
+ {
+  "id": 691,
+  "n": "Queso afuega'l pitu",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 692,
+  "n": "Queso ahumado de aliva",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2498,
+  "n": "Queso azul",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2499,
+  "n": "Queso brie",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2500,
+  "n": "Queso cabra, curado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2501,
+  "n": "Queso cabrales",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 929,
+  "n": "Queso Camembert 20-30% MG/ES",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 930,
+  "n": "Queso camembert 60% mg/es",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 693,
+  "n": "Queso cantabria",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 694,
+  "n": "Queso casín",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 715,
+  "n": "Queso Castellano",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 700,
+  "n": "Queso cebreiro",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1005,
+  "n": "Queso Cheddar",
+  "hc": 0.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 2502,
+  "n": "Queso curado, genérico",
+  "hc": 0.51,
+  "fibra": 0.0
+ },
+ {
+  "id": 705,
+  "n": "Queso de aracena",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 716,
+  "n": "Queso de arzúa",
+  "hc": 2.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2503,
+  "n": "Queso de bola",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 696,
+  "n": "Queso de cádiz",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 931,
+  "n": "Queso de Castilla-La Mancha, oveja y cabra",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 932,
+  "n": "Queso de Castilla-La Mancha, oveja, vaca y cabra",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 933,
+  "n": "Queso de castilla-león, oveja y vaca",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 695,
+  "n": "Queso de murcia, al vino",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 706,
+  "n": "Queso de tenerife",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 707,
+  "n": "Queso de tiétar",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2504,
+  "n": "Queso edam",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2505,
+  "n": "Queso emmental",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2506,
+  "n": "Queso en porciones",
+  "hc": 2.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 703,
+  "n": "Queso flor de guía",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2507,
+  "n": "Queso fresco de burgos",
+  "hc": 2.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 934,
+  "n": "Queso fresco, cabra",
+  "hc": 1.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 939,
+  "n": "Queso fresco, desnatado, con frutas",
+  "hc": 15.3,
+  "fibra": 0.23
+ },
+ {
+  "id": 940,
+  "n": "Queso fundido, extragraso (>60% MG/ES)",
+  "hc": 2.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 704,
+  "n": "Queso gata-hurdes",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 698,
+  "n": "Queso gaztazarra",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 941,
+  "n": "Queso Gouda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 711,
+  "n": "Queso grazalema",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1011,
+  "n": "Queso Gruyer",
+  "hc": 0.36,
+  "fibra": 0.0
+ },
+ {
+  "id": 699,
+  "n": "Queso herreño",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 717,
+  "n": "Queso Ibores",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 718,
+  "n": "Queso Mahón",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 722,
+  "n": "Queso majorero",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2508,
+  "n": "Queso manchego",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 942,
+  "n": "Queso manchego, en aceite",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2510,
+  "n": "Queso mozzarella",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 944,
+  "n": "Queso munster",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2511,
+  "n": "Queso para untar",
+  "hc": 2.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 945,
+  "n": "Queso para untar, con finas hierbas",
+  "hc": 3.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 947,
+  "n": "Queso para untar, con salmón",
+  "hc": 3.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 948,
+  "n": "Queso para untar, natural, bajo en calorías",
+  "hc": 4.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 2512,
+  "n": "Queso parmesano",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 708,
+  "n": "Queso pasiego",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 701,
+  "n": "Queso pedroches",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 709,
+  "n": "Queso peñamellera",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 713,
+  "n": "Queso picón",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 712,
+  "n": "Queso porrúa",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 723,
+  "n": "Queso Raclette",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2513,
+  "n": "Queso rallado, genérico",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2514,
+  "n": "Queso roquefort",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 721,
+  "n": "Queso San Simón",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2515,
+  "n": "Queso semicurado, genérico",
+  "hc": 0.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 714,
+  "n": "Queso serrat",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 710,
+  "n": "Queso servilleta",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 697,
+  "n": "Queso Tetilla",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2516,
+  "n": "Queso tierno, genérico",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 720,
+  "n": "Queso torta del casar",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 702,
+  "n": "Queso tupí",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 719,
+  "n": "Queso Zamorano",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1083,
+  "n": "Quinoa, cruda",
+  "hc": 49.195,
+  "fibra": 7.9
+ },
+ {
+  "id": 2415,
+  "n": "Rábano",
+  "hc": 2.6,
+  "fibra": 1.2
+ },
+ {
+  "id": 2301,
+  "n": "Rabo de toro",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 838,
+  "n": "Rape, a la parrilla",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2623,
+  "n": "Rape, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2624,
+  "n": "Rape, plancha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2470,
+  "n": "Raya, cruda",
+  "hc": 0.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2450,
+  "n": "Refresco \"tipo gaseosa\"",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2451,
+  "n": "Refresco con gas, sabor cola, sin cafeina",
+  "hc": 10.75,
+  "fibra": 0.0
+ },
+ {
+  "id": 2452,
+  "n": "Refresco con gas, sabor cola, sin cafeina, bajo en calorías",
+  "hc": 0.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 2453,
+  "n": "Refresco de té",
+  "hc": 9.09,
+  "fibra": 0.0
+ },
+ {
+  "id": 2454,
+  "n": "Refresco de té, bajo en calorías",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2455,
+  "n": "Refresco tipo \"tónica\"",
+  "hc": 9.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 2456,
+  "n": "Refresco, con gas, sabor naranja",
+  "hc": 10.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2457,
+  "n": "Refresco, sabor cola",
+  "hc": 10.85,
+  "fibra": 0.0
+ },
+ {
+  "id": 2458,
+  "n": "Refresco, sabor cola, bajo en calorías",
+  "hc": 0.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 1098,
+  "n": "Refresco, sabor limón, con gas",
+  "hc": 11.3361,
+  "fibra": 0.0
+ },
+ {
+  "id": 1097,
+  "n": "Refresco, sabor naranja, sin gas",
+  "hc": 9.365,
+  "fibra": 0.0
+ },
+ {
+  "id": 2659,
+  "n": "Regaliz",
+  "hc": 71.5,
+  "fibra": 2.0
+ },
+ {
+  "id": 2416,
+  "n": "Remolacha, en conserva",
+  "hc": 5.6,
+  "fibra": 2.5
+ },
+ {
+  "id": 2417,
+  "n": "Repollo",
+  "hc": 3.7,
+  "fibra": 3.1
+ },
+ {
+  "id": 2517,
+  "n": "Requesón",
+  "hc": 3.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 1063,
+  "n": "Riñón, de cordero, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1069,
+  "n": "Riñón, de ternera, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2625,
+  "n": "Rodaballo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2587,
+  "n": "Rollito de primavera",
+  "hc": 27.29,
+  "fibra": 2.6
+ },
+ {
+  "id": 2586,
+  "n": "Romero",
+  "hc": 46.4,
+  "fibra": 24.1
+ },
+ {
+  "id": 1096,
+  "n": "Ron",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2176,
+  "n": "Rosquilla",
+  "hc": 49.3,
+  "fibra": 2.7
+ },
+ {
+  "id": 2418,
+  "n": "Rúcula",
+  "hc": 3.65,
+  "fibra": 1.6
+ },
+ {
+  "id": 866,
+  "n": "Sal de mar",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2585,
+  "n": "Sal yodada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2303,
+  "n": "Salami",
+  "hc": 1.3,
+  "fibra": 0.1
+ },
+ {
+  "id": 2308,
+  "n": "Salchicha de pollo fresca",
+  "hc": 0.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2305,
+  "n": "Salchicha, fresca",
+  "hc": 0.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2309,
+  "n": "Salchicha, tipo \"frankfurt\"",
+  "hc": 1.3,
+  "fibra": 0.1
+ },
+ {
+  "id": 988,
+  "n": "Salchicha, tipo país, a la plancha",
+  "hc": 0.86,
+  "fibra": 0.0
+ },
+ {
+  "id": 982,
+  "n": "Salchicha, tipo viena",
+  "hc": 2.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2310,
+  "n": "Salchichón",
+  "hc": 2.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 839,
+  "n": "Salema, cruda",
+  "hc": 7.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2626,
+  "n": "Salmón",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2627,
+  "n": "Salmón ahumado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2628,
+  "n": "Salmón, plancha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2629,
+  "n": "Salmonete",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2584,
+  "n": "Salsa agridulce",
+  "hc": 23.99,
+  "fibra": 0.8
+ },
+ {
+  "id": 2583,
+  "n": "Salsa al curry",
+  "hc": 9.1,
+  "fibra": 0.3
+ },
+ {
+  "id": 865,
+  "n": "Salsa al roquefort",
+  "hc": 0.1942,
+  "fibra": 0.0
+ },
+ {
+  "id": 2581,
+  "n": "Salsa barbacoa",
+  "hc": 37.81,
+  "fibra": 5.91
+ },
+ {
+  "id": 2580,
+  "n": "Salsa bechamel",
+  "hc": 10.8,
+  "fibra": 0.3
+ },
+ {
+  "id": 2579,
+  "n": "Salsa boloñesa",
+  "hc": 3.4,
+  "fibra": 1.1
+ },
+ {
+  "id": 858,
+  "n": "Salsa carbonara",
+  "hc": 2.01,
+  "fibra": 0.0
+ },
+ {
+  "id": 2577,
+  "n": "Salsa de queso",
+  "hc": 8.4,
+  "fibra": 0.5
+ },
+ {
+  "id": 2575,
+  "n": "Salsa de soja",
+  "hc": 6.7,
+  "fibra": 1.6
+ },
+ {
+  "id": 857,
+  "n": "Salsa napolitana",
+  "hc": 6.5,
+  "fibra": 1.4
+ },
+ {
+  "id": 856,
+  "n": "Salsa siciliana, picante",
+  "hc": 5.2,
+  "fibra": 1.8
+ },
+ {
+  "id": 855,
+  "n": "Salsa vinagreta, con aceite de oliva",
+  "hc": 0.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 2177,
+  "n": "Salvado de trigo",
+  "hc": 21.72,
+  "fibra": 42.8
+ },
+ {
+  "id": 2569,
+  "n": "San jacobo, congelado",
+  "hc": 25.16,
+  "fibra": 4.52
+ },
+ {
+  "id": 2247,
+  "n": "Sandía",
+  "hc": 4.5,
+  "fibra": 0.5
+ },
+ {
+  "id": 2459,
+  "n": "Sangría",
+  "hc": 3.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2630,
+  "n": "Sardina",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2631,
+  "n": "Sardina, asada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2632,
+  "n": "Sardina, enlatada, en aceite, escurrida",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2633,
+  "n": "Sardina, enlatada, en escabeche",
+  "hc": 0.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2634,
+  "n": "Sargo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2568,
+  "n": "Seitán",
+  "hc": 2.0,
+  "fibra": null
+ },
+ {
+  "id": 2178,
+  "n": "Semilla de lino",
+  "hc": 28.88,
+  "fibra": 27.3
+ },
+ {
+  "id": 1084,
+  "n": "Sémola de trigo, cruda",
+  "hc": 70.4,
+  "fibra": 4.0
+ },
+ {
+  "id": 1085,
+  "n": "Sémola de trigo, hervida",
+  "hc": 11.0,
+  "fibra": 0.6
+ },
+ {
+  "id": 2635,
+  "n": "Sepia",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1127,
+  "n": "Sésamo, semilla",
+  "hc": 10.0,
+  "fibra": 11.0
+ },
+ {
+  "id": 1075,
+  "n": "Sesos, de cerdo, crudos",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1080,
+  "n": "Sesos, de cordero, crudos",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1047,
+  "n": "Sesos, de ternera, crudos",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2419,
+  "n": "Seta",
+  "hc": 4.0,
+  "fibra": 2.5
+ },
+ {
+  "id": 2420,
+  "n": "Seta, plancha",
+  "hc": 0.39,
+  "fibra": 1.7
+ },
+ {
+  "id": 2460,
+  "n": "Sidra",
+  "hc": 6.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1086,
+  "n": "Sobao",
+  "hc": 46.7,
+  "fibra": 3.6
+ },
+ {
+  "id": 2311,
+  "n": "Sobrasada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1110,
+  "n": "Soda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1182,
+  "n": "Sofrito",
+  "hc": 4.71,
+  "fibra": 1.4
+ },
+ {
+  "id": 1124,
+  "n": "Soja, fresca",
+  "hc": 11.1,
+  "fibra": 4.2
+ },
+ {
+  "id": 2208,
+  "n": "Soja, frita",
+  "hc": 10.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 849,
+  "n": "Soja, germinada, en conserva",
+  "hc": 1.0,
+  "fibra": 2.3
+ },
+ {
+  "id": 1129,
+  "n": "Soja, seca, cruda",
+  "hc": 9.70344,
+  "fibra": 15.7
+ },
+ {
+  "id": 1122,
+  "n": "Soja, seca, remojada, hervida",
+  "hc": 3.76611,
+  "fibra": 6.1
+ },
+ {
+  "id": 2565,
+  "n": "Sopa de sobre maravilla",
+  "hc": 62.03,
+  "fibra": 2.2
+ },
+ {
+  "id": 2564,
+  "n": "Sopa de sobre, sin reconstituir",
+  "hc": 58.24,
+  "fibra": 2.2
+ },
+ {
+  "id": 2563,
+  "n": "Suplemento proteico",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2562,
+  "n": "Surimi",
+  "hc": 6.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 2561,
+  "n": "Tabasco",
+  "hc": 0.8,
+  "fibra": 0.6
+ },
+ {
+  "id": 891,
+  "n": "Tapioca, hervida",
+  "hc": 31.0,
+  "fibra": 0.2
+ },
+ {
+  "id": 1094,
+  "n": "Té, infusión, con leche",
+  "hc": 2.45,
+  "fibra": 0.0
+ },
+ {
+  "id": 843,
+  "n": "Tenca, cruda",
+  "hc": 3.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 2461,
+  "n": "Tequila",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1030,
+  "n": "Ternera, costilla, cruda",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 991,
+  "n": "Ternera, lomo, crudo, con grasa separable",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 989,
+  "n": "Ternera, parte s/e, asada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2315,
+  "n": "Ternera, parte sin especificar, cruda, con grasa separable",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 984,
+  "n": "Ternera, solomillo, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1029,
+  "n": "Ternera, solomillo, sin grasa, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2317,
+  "n": "Tocino",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1121,
+  "n": "Tofu",
+  "hc": 3.3,
+  "fibra": 0.3
+ },
+ {
+  "id": 2421,
+  "n": "Tomate",
+  "hc": 3.5,
+  "fibra": 1.1
+ },
+ {
+  "id": 2560,
+  "n": "Tomate frito",
+  "hc": 5.2,
+  "fibra": 1.6
+ },
+ {
+  "id": 2422,
+  "n": "Tomate, asado",
+  "hc": 3.43,
+  "fibra": 1.4
+ },
+ {
+  "id": 2423,
+  "n": "Tomate, maduro, pelado y triturado, enlatado",
+  "hc": 5.55,
+  "fibra": 1.204
+ },
+ {
+  "id": 892,
+  "n": "Tomate, maduro, puré",
+  "hc": 12.9,
+  "fibra": 2.8
+ },
+ {
+  "id": 2559,
+  "n": "Tomillo, seco",
+  "hc": 57.1,
+  "fibra": 18.6
+ },
+ {
+  "id": 2180,
+  "n": "Torta de aceite",
+  "hc": 21.0,
+  "fibra": 0.2
+ },
+ {
+  "id": 779,
+  "n": "Tortilla, a la francesa",
+  "hc": 0.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 1088,
+  "n": "Trigo, entero, crudo",
+  "hc": 61.0,
+  "fibra": 10.3
+ },
+ {
+  "id": 2636,
+  "n": "Trucha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 844,
+  "n": "Trucha, ahumada",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 894,
+  "n": "Trufa, cruda",
+  "hc": 13.0,
+  "fibra": 16.5
+ },
+ {
+  "id": 785,
+  "n": "Turrón, tipo Alicante",
+  "hc": 44.9,
+  "fibra": 5.9
+ },
+ {
+  "id": 2249,
+  "n": "Uva blanca",
+  "hc": 16.1,
+  "fibra": 0.9
+ },
+ {
+  "id": 2250,
+  "n": "Uva blanca, congelada",
+  "hc": 16.1,
+  "fibra": 0.8
+ },
+ {
+  "id": 1017,
+  "n": "Uva negra, cruda",
+  "hc": 15.5,
+  "fibra": 0.4
+ },
+ {
+  "id": 2251,
+  "n": "Uva pasa",
+  "hc": 69.3,
+  "fibra": 6.5
+ },
+ {
+  "id": 995,
+  "n": "Vaca/buey, parte s/e, asado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 997,
+  "n": "Vaca/buey, parte s/e, estofado",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 996,
+  "n": "Vaca/buey, solomillo, a la plancha",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 981,
+  "n": "Vaca/buey, solomillo, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2709,
+  "n": "Vacuno, hígado, crudo",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2707,
+  "n": "Vacuno, mollejas, crudas",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 2558,
+  "n": "Vainilla",
+  "hc": 12.7,
+  "fibra": 0.0
+ },
+ {
+  "id": 1095,
+  "n": "Vermut, s/e",
+  "hc": 13.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2637,
+  "n": "Vieira",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 846,
+  "n": "Vieja, cruda",
+  "hc": 4.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 2557,
+  "n": "Vinagre balsámico",
+  "hc": 17.03,
+  "fibra": 0.0
+ },
+ {
+  "id": 2556,
+  "n": "Vinagre de manzana",
+  "hc": 0.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2124,
+  "n": "Vinagre de vino",
+  "hc": 0.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2462,
+  "n": "Vino blanco",
+  "hc": 0.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 2463,
+  "n": "Vino dulce, tipo oporto",
+  "hc": 14.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2464,
+  "n": "Vino rosado",
+  "hc": 1.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2465,
+  "n": "Vino tinto",
+  "hc": 0.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 1092,
+  "n": "Vodka",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 847,
+  "n": "Volador, crudo",
+  "hc": 0.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2466,
+  "n": "Whisky",
+  "hc": 0.11,
+  "fibra": 0.0
+ },
+ {
+  "id": 2520,
+  "n": "Yogur griego",
+  "hc": 5.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 2521,
+  "n": "Yogur líquido, \"tipo actimel\"",
+  "hc": 4.4,
+  "fibra": 0.0
+ },
+ {
+  "id": 950,
+  "n": "Yogur líquido, aromatizado sabor s/e",
+  "hc": 12.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 1160,
+  "n": "Yogur líquido, con frutas s/e",
+  "hc": 14.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 952,
+  "n": "Yogur líquido, entero, con cereales",
+  "hc": 20.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 1133,
+  "n": "Yogur líquido, natural, azucarado",
+  "hc": 11.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 953,
+  "n": "Yogur, búlgaro",
+  "hc": 5.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2532,
+  "n": "Yogur, desnatado, aromatizado sabor s/e",
+  "hc": 7.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 955,
+  "n": "Yogur, desnatado, con cereales",
+  "hc": 8.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 2524,
+  "n": "Yogur, desnatado, con cereales, manzana y ciruela",
+  "hc": 13.1,
+  "fibra": 1.1
+ },
+ {
+  "id": 1135,
+  "n": "Yogur, desnatado, con cereza y frambuesa",
+  "hc": 5.65,
+  "fibra": 1.16667
+ },
+ {
+  "id": 2525,
+  "n": "Yogur, desnatado, con ciruela, albaricoque y fibra",
+  "hc": 9.9,
+  "fibra": 1.3
+ },
+ {
+  "id": 2526,
+  "n": "Yogur, desnatado, con fresa, grosella y fibra",
+  "hc": 9.9,
+  "fibra": 1.3
+ },
+ {
+  "id": 2527,
+  "n": "Yogur, desnatado, con frutas",
+  "hc": 13.1,
+  "fibra": 1.1
+ },
+ {
+  "id": 1137,
+  "n": "Yogur, desnatado, con frutas del bosque",
+  "hc": 5.65,
+  "fibra": 1.16667
+ },
+ {
+  "id": 1140,
+  "n": "Yogur, desnatado, con frutas tropicales",
+  "hc": 5.65,
+  "fibra": 1.16667
+ },
+ {
+  "id": 1141,
+  "n": "Yogur, desnatado, con manzana",
+  "hc": 5.65,
+  "fibra": 1.16667
+ },
+ {
+  "id": 1144,
+  "n": "Yogur, desnatado, con melocotón y maracuyá",
+  "hc": 5.65,
+  "fibra": 1.16667
+ },
+ {
+  "id": 2528,
+  "n": "Yogur, desnatado, con melocotón, frambuesa y fibra",
+  "hc": 9.9,
+  "fibra": 1.3
+ },
+ {
+  "id": 1149,
+  "n": "Yogur, desnatado, con piña y pomelo",
+  "hc": 5.65,
+  "fibra": 1.16667
+ },
+ {
+  "id": 2530,
+  "n": "Yogur, desnatado, sabor natural",
+  "hc": 6.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 2531,
+  "n": "Yogur, desnatado, sabor natural, azucarado",
+  "hc": 13.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 1158,
+  "n": "Yogur, desnatado, sabor vainilla",
+  "hc": 17.1,
+  "fibra": 0.0
+ },
+ {
+  "id": 1131,
+  "n": "Yogur, enriquecido, con frutas",
+  "hc": 21.0,
+  "fibra": 0.16
+ },
+ {
+  "id": 1143,
+  "n": "Yogur, enriquecido, natural",
+  "hc": 3.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 1145,
+  "n": "Yogur, enriquecido, natural, azucarado",
+  "hc": 13.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 1130,
+  "n": "Yogur, enriquecido, natural, con nata",
+  "hc": 4.9,
+  "fibra": 0.0
+ },
+ {
+  "id": 1150,
+  "n": "Yogur, enriquecido, sabor, s/e",
+  "hc": 37.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2533,
+  "n": "Yogur, entero, con cereales y fresas",
+  "hc": 11.8,
+  "fibra": 0.5
+ },
+ {
+  "id": 1159,
+  "n": "Yogur, entero, con fresas",
+  "hc": 21.4,
+  "fibra": 0.4
+ },
+ {
+  "id": 2534,
+  "n": "Yogur, entero, con frutas del bosque",
+  "hc": 11.9,
+  "fibra": 0.5
+ },
+ {
+  "id": 1155,
+  "n": "Yogur, líquido, desnatado, natural",
+  "hc": 12.3,
+  "fibra": 0.0
+ },
+ {
+  "id": 2535,
+  "n": "Yogur, líquido, entero, con fresas",
+  "hc": 12.2,
+  "fibra": 0.5
+ },
+ {
+  "id": 2536,
+  "n": "Yogur, líquido, entero, con frutas",
+  "hc": 11.9,
+  "fibra": 0.5
+ },
+ {
+  "id": 2537,
+  "n": "Yogur, líquido, entero, sabor fresa",
+  "hc": 15.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2538,
+  "n": "Yogur, líquido, entero, sabor fresa y plátano",
+  "hc": 15.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2539,
+  "n": "Yogur, líquido, entero, sabor frutas del bosque",
+  "hc": 15.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2540,
+  "n": "Yogur, líquido, entero, sabor piña y coco",
+  "hc": 15.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 2639,
+  "n": "Zamburiñas",
+  "hc": 1.5,
+  "fibra": 0.0
+ },
+ {
+  "id": 2424,
+  "n": "Zanahoria, cruda",
+  "hc": 7.0,
+  "fibra": 2.6
+ },
+ {
+  "id": 1091,
+  "n": "Zumo de grosella negra",
+  "hc": 7.6,
+  "fibra": 0.0
+ },
+ {
+  "id": 1090,
+  "n": "Zumo de grosella roja",
+  "hc": 13.2,
+  "fibra": 0.0
+ },
+ {
+  "id": 1089,
+  "n": "Zumo de lima, envasado",
+  "hc": 3.2,
+  "fibra": 0.1
+ },
+ {
+  "id": 937,
+  "n": "Zumo de limón, fresco",
+  "hc": 3.6,
+  "fibra": 0.1
+ },
+ {
+  "id": 1081,
+  "n": "Zumo de mango",
+  "hc": 9.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2467,
+  "n": "Zumo de manzana",
+  "hc": 11.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 2468,
+  "n": "Zumo de naranja",
+  "hc": 9.0,
+  "fibra": 0.1
+ },
+ {
+  "id": 2469,
+  "n": "Zumo de piña",
+  "hc": 10.7,
+  "fibra": 0.1
+ },
+ {
+  "id": 1068,
+  "n": "Zumo de piña y uva",
+  "hc": 13.0,
+  "fibra": 0.0
+ },
+ {
+  "id": 1079,
+  "n": "Zumo de pomelo, envasado",
+  "hc": 8.8,
+  "fibra": 0.0
+ },
+ {
+  "id": 2248,
+  "n": "Zumo de tomate, fresco",
+  "hc": 2.96,
+  "fibra": 0.6
+ },
+ {
+  "id": 2365,
+  "n": "Zumo de uva",
+  "hc": null,
+  "fibra": null
+ },
+ {
+  "id": 791,
+  "n": "Zumo de uva y melocotón",
+  "hc": 12.0,
+  "fibra": 0.15
+ },
+ {
+  "id": 2252,
+  "n": "Zumo de zanahoria, fresco",
+  "hc": 4.75,
+  "fibra": 0.62
+ }
+]
