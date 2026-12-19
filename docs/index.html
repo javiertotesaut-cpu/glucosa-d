@@ -303,7 +303,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .chips button{min-height:46px;max-width:100%;padding:6px 7px 6px 16px;border-radius:99px;font-size:15px;line-height:1.2;text-align:left;justify-content:space-between;background:var(--food-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--food) 22%,transparent);color:var(--ink);gap:10px}
 .chips button small{flex:none;font-size:13px;font-weight:900;color:#fff;background:var(--t-food);border-radius:99px;padding:6px 11px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 10px -3px color-mix(in srgb,var(--t-food) 60%,transparent)}
 /* registro rápido: elegir tipo con las fichas */
-.qtipos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.qtipos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:12px}
 .qtipos button{flex-direction:column;gap:5px;min-height:76px;padding:8px 0 6px;font-size:11.5px;font-weight:800;background:transparent;box-shadow:none;color:var(--mute);border-radius:16px;transition:background .25s,color .25s,transform .12s var(--ease)}
 .qtipos button .ico{transition:transform .35s var(--spring),filter .25s,opacity .25s;opacity:.5;filter:saturate(.6)}
 .qtipos button.on{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
@@ -406,21 +406,19 @@ input[type=checkbox]{accent-color:var(--pri)}
   <div class="card">
     <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><h3>Registro rápido</h3></div>
     <div class="qtipos" role="group" aria-label="Qué apuntar">
-      <button type="button" data-q="glucosa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>Glucosa</button>
       <button type="button" data-q="rapida"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>NovoRapid</button>
       <button type="button" data-q="basal"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Basal</button>
       <button type="button" data-q="comida"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Comida</button>
       <button type="button" data-q="hipo"><span class="ico bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Hipo</button>
     </div>
     <select id="qTipo" class="hidden" aria-hidden="true" tabindex="-1">
-        <option value="glucosa">Glucosa (mg/dL)</option>
         <option value="rapida">NovoRapid (u)</option>
         <option value="basal">Basal (u)</option>
         <option value="comida">Comida (g HC)</option>
         <option value="hipo">Hipo tratada (g HC)</option>
       </select>
     <div class="qrow">
-      <label><span id="qUnit">mg/dL</span><input id="qVal" type="number" inputmode="decimal" step="any"></label>
+      <label><span id="qUnit">Unidades</span><input id="qVal" type="number" inputmode="decimal" step="any"></label>
       <label>Hora<input id="qHora" type="time"></label>
     </div>
     <div class="row" style="margin-top:10px"><input id="qNota" placeholder="Nota (opcional)" style="flex:1"><button id="qAdd" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Añadir</button></div>
@@ -1172,14 +1170,14 @@ $('review').addEventListener('click',async e=>{const b=e.target.closest('button'
 
 /* ---------- registro rápido ---------- */
 $('qHora').value=hhmm(Date.now());
-const QU={glucosa:'mg/dL',rapida:'Unidades',basal:'Unidades',comida:'Hidratos (g)',hipo:'Hidratos (g)'};
+const QU={rapida:'Unidades',basal:'Unidades',comida:'Hidratos (g)',hipo:'Hidratos (g)'};
 function qSet(v){$('qTipo').value=v;$('qUnit').textContent=QU[v]||'Valor';document.querySelectorAll('.qtipos button').forEach(b=>{const on=b.dataset.q===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 document.querySelector('.qtipos').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b)qSet(b.dataset.q)});qSet($('qTipo').value);
 $('qAdd').addEventListener('click',async()=>{const v=num($('qVal').value);if(v==null){$('qVal').focus();return}
   const tp=$('qTipo').value;const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec($('qHora').value);if(m)d.setHours(+m[1],+m[2],0,0);
   if(+d>Date.now()+5*60e3)d.setDate(d.getDate()-1);
   const e={id:uid(),t:+d,tipo:tp,origen:'manual'};
-  if(tp==='glucosa')e.v=v;else if(tp==='rapida'||tp==='basal')e.u=v;else{e.hc=v;if(tp==='comida')e.desc=$('qNota').value.trim()||'Comida'}
+  if(tp==='rapida'||tp==='basal')e.u=v;else{e.hc=v;if(tp==='comida')e.desc=$('qNota').value.trim()||'Comida'}
   if($('qNota').value.trim()&&tp!=='comida')e.nota=$('qNota').value.trim();
   if(await addEvents([e])){$('qVal').value='';$('qNota').value='';$('qHora').value=hhmm(Date.now())}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
