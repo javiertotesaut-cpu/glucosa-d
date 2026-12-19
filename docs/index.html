@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script src="alimentos.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -129,6 +130,15 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .steps{margin:12px 0 0;padding:0;list-style:none}
 .steps li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .steps li span:last-child{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.items li{align-items:center}
+.items .itn{flex:1;min-width:0}
+.items .itn .tag{margin:4px 4px 0 0}
+.items .itg{display:flex;align-items:center;gap:6px}
+.items .itg input{width:78px;min-height:38px;padding:4px 8px;text-align:right}
+.tag.f-BEDCA{background:var(--act-soft);color:var(--ok)}
+.tag.f-etiqueta,.tag.f-tu{background:var(--food-soft);color:var(--food)}
+.tag.f-IA{background:var(--soft);color:var(--mute)}
+.tag.rev{background:var(--food-soft);color:var(--warn)}
 .alert{border-radius:14px;padding:11px 14px;margin:8px 0;font-weight:700;font-size:15px}
 .alert.bad{background:var(--bad-soft);color:var(--bad)}
 .alert.warn{background:var(--food-soft);color:var(--warn)}
@@ -197,11 +207,13 @@ input[type=checkbox]{accent-color:var(--pri)}
     <p class="hint" id="sayHint">Para hablar, pulsa el micrófono del teclado del iPhone o usa Siri ("Oye Siri, apunta en Glucosa"). Puedes juntar varias cosas en un mensaje.</p>
     <div class="acts">
       <label class="btn act photo" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
+      <label class="btn act photo" for="photo" id="labelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Etiqueta</label>
       <button id="mic" class="act mic hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hablar</span></button>
       <button id="go" class="act pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg><span>Interpretar</span></button>
     </div>
     <input id="photo" type="file" accept="image/*" class="hidden">
     <div class="row" style="margin-top:10px"><img id="thumb" alt="Foto de la comida"><button id="clearPhoto" class="hidden" type="button">Quitar foto</button></div>
+    <p class="hint hidden" id="labelHint">Foto de la tabla nutricional del paquete. Escribe cuánto te has comido: el paquete entero, la mitad, 3 galletas, 40 g…</p>
     <div id="aiOff" class="alert info hidden">El asistente no está disponible en esta vista. Puedes usar el registro rápido de abajo.</div>
     <div id="review"></div>
   </div>
@@ -335,6 +347,11 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div class="row" style="margin-top:12px"><button id="pSave" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Guardar perfil</button><span id="pMsg" class="hint"></span></div>
   </div>
   <div class="card">
+    <div class="ttl"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></span><h2>Sus raciones aprendidas</h2></div>
+    <p class="hint" style="margin-top:0">Cuando corrige los gramos de un alimento, la app lo recuerda y la próxima vez usa su cantidad. Con la foto de una etiqueta recuerda los hidratos de ese producto. Los hidratos de la comida casera salen de la tabla oficial española BEDCA (AESAN).</p>
+    <div id="racList"></div>
+  </div>
+  <div class="card">
     <div class="ttl"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><h2>Avisos</h2></div>
     <p class="hint" style="margin-top:0">Notificaciones en este móvil. En iPhone hace falta tener la app añadida a la pantalla de inicio. No sustituyen a las alarmas de la app del Libre.</p>
     <p class="hint" id="pushEst"></p>
@@ -403,6 +420,7 @@ let sensor=[];        // {t,v,tr}
 let prof={...DEF};
 let pending=[];
 let photoBlob=null;
+let fotoModo='plato'; // 'plato' o 'etiqueta'
 let libre=null;
 
 /* ---------- navegación ---------- */
@@ -541,10 +559,12 @@ function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=120;
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
 
 /* ---------- foto ---------- */
+document.querySelectorAll('label[for=photo]').forEach(l=>l.addEventListener('click',()=>{fotoModo=l.id==='labelBtn'?'etiqueta':'plato'}));
 $('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
   try{photoBlob=await shrink(f)}catch{try{photoBlob=await shrinkImg(f)}catch{photoBlob=null;$('review').innerHTML='<div class="alert bad">No he podido leer esa foto. Prueba a hacerla desde aquí con la cámara.</div>';return}}
-  $('thumb').src=URL.createObjectURL(photoBlob);$('thumb').style.display='block';$('clearPhoto').classList.remove('hidden')});
-$('clearPhoto').addEventListener('click',()=>{photoBlob=null;$('photo').value='';$('thumb').style.display='none';$('clearPhoto').classList.add('hidden')});
+  $('thumb').src=URL.createObjectURL(photoBlob);$('thumb').style.display='block';$('clearPhoto').classList.remove('hidden');
+  $('labelHint').classList.toggle('hidden',fotoModo!=='etiqueta');if(fotoModo==='etiqueta')$('say').focus()});
+$('clearPhoto').addEventListener('click',()=>{photoBlob=null;fotoModo='plato';$('photo').value='';$('thumb').style.display='none';$('clearPhoto').classList.add('hidden');$('labelHint').classList.add('hidden')});
 async function shrinkImg(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
   const m=1280,sc=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('foto')),'image/jpeg',.85))}finally{URL.revokeObjectURL(url)}}
@@ -552,19 +572,79 @@ async function shrink(file){const bmp=await createImageBitmap(file);const m=1280
   const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
 
+/* ---------- alimentos: BEDCA + sus raciones + etiquetas ---------- */
+// Claude dice qué es y cuántos gramos; los hidratos por 100 g salen de la etiqueta, de BEDCA o, si no hay, de su estimación.
+const BEDCA=Array.isArray(window.BEDCA)?window.BEDCA:[];
+const BEDCA_ID=new Map(BEDCA.map(a=>[a[0],a]));
+const FUENTE={BEDCA:'BEDCA',etiqueta:'etiqueta',IA:'estimado por IA'};
+const clave=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+function alimentosPrompt(){
+  const tu=Object.entries(prof.raciones||{}).map(([k,r])=>k+' = '+(r.g?fmt(r.g,0)+' g':'')+(r.hc100!=null?(r.g?', ':'')+'etiqueta '+fmt(r.hc100)+' g HC/100 g':'')).join('; ');
+  return 'Sus raciones y productos aprendidos (si coincide, usa exactamente esa "clave"; si ella no dice cantidad, pon "dicho":false): '+(tu||'ninguno')+
+    (BEDCA.length?'\nTabla BEDCA (id|alimento). Si el alimento está, pon su id en "bedca" (el más parecido en cómo se ha cocinado):\n'+BEDCA.map(a=>a[0]+'|'+a[1]).join('\n'):'')}
+const COMIDA_FMT='{"tipo":"comida","desc":texto breve,"items":[{"n":alimento y ración en palabras,"clave":nombre corto del alimento en minúsculas,"g":gramos o ml que ha comido,"bedca":id de la tabla|null,"hc100":tu estimación de g de HC por 100 g,"dicho":true si ella dijo la cantidad,"bebida":true si es bebida con azúcar,"etiqueta":true si hc100 sale de la etiqueta de la foto}],"conf":"alta|media|baja","sup":supuestos en una frase}';
+/** Pone a cada alimento sus gramos y sus hidratos de la mejor fuente que haya */
+function resolverItem(it){
+  const k=clave(it.clave||it.n),tu=(prof.raciones||{})[k];
+  let g=num(it.g),hc100=num(it.hc100),f='IA',bn=null,esTu=false;
+  const b=BEDCA_ID.get(num(it.bedca));
+  if(it.etiqueta===true&&hc100!=null)f='etiqueta';
+  else if(tu&&tu.hc100!=null){hc100=tu.hc100;f='etiqueta'}
+  else if(b){hc100=b[2];f='BEDCA';bn=b[1]}
+  if(tu&&tu.g&&it.dicho!==true){g=tu.g;esTu=true}
+  const o={n:String(it.n||''),clave:k,f};
+  if(g!=null&&hc100!=null){o.g=Math.round(g);o.hc100=hc100;o.hc=g*hc100/100}else{o.hc=num(it.hc)||0;o.f='IA'}
+  if(b)o.bedca=b[0];if(bn)o.bn=bn;if(esTu)o.tu=true;if(it.bebida===true)o.bebida=true;
+  // Donde más falla la IA: bebidas con azúcar y raciones grandes. Pedimos que lo mire, salvo que ya sea su ración o lo haya dicho ella.
+  if(!esTu&&it.dicho!==true&&((o.bebida&&o.hc>=10)||o.hc>=60))o.rev=true;
+  return o}
+function itemsHtml(e,i){
+  if(!e.items?.length)return '';
+  return '<ul class="steps items" style="margin:0 0 8px">'+e.items.map((it,j)=>{
+    const tags='<span class="tag f-'+(it.tu?'tu':it.f||'IA')+'"'+(it.bn?' title="'+esc(it.bn)+'"':'')+'>'+(it.tu?'tu ración · ':'')+esc(FUENTE[it.f]||FUENTE.IA)+'</span>'+
+      (it.rev?'<span class="tag rev">revisa la cantidad</span>':'');
+    const der=it.g!=null?'<span class="itg"><input type="number" inputmode="decimal" aria-label="Gramos de '+esc(it.n)+'" data-i="'+i+'" data-j="'+j+'" data-f="g" value="'+esc(it.g)+'">'+(it.bebida?'ml':'g')+
+      ' · <b data-hc="'+i+'-'+j+'">'+fmt(it.hc,0)+' g HC</b></span>':'<span>'+fmt(it.hc,0)+' g</span>';
+    return '<li><span class="itn">'+esc(it.n)+'<br>'+tags+'</span>'+der+'</li>'}).join('')+'</ul>'}
+/** Si ha corregido gramos, o la foto era de una etiqueta, lo guarda para la próxima vez */
+async function aprender(list){
+  const r={...(prof.raciones||{})},hechos=[];
+  for(const e of list){if(e.tipo!=='comida'||!e.items)continue;
+    for(const it of e.items){const corr=it.corr,etq=it.f==='etiqueta'&&it.hc100!=null;delete it.corr;delete it.rev;
+      if(!it.clave||!(corr||etq))continue;
+      const o={...(r[it.clave]||{}),n:it.n,t:Date.now()};
+      if(corr&&it.g>0){o.g=it.g;hechos.push(it.clave+': '+fmt(it.g,0)+' g')}
+      if(etq)o.hc100=it.hc100;
+      r[it.clave]=o}}
+  if(!hechos.length&&JSON.stringify(r)===JSON.stringify(prof.raciones||{}))return '';
+  const ks=Object.keys(r).sort((a,b)=>(r[b].t||0)-(r[a].t||0));ks.slice(300).forEach(k=>delete r[k]);
+  const p={...prof,raciones:r};
+  const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
+  if(error)return '';prof=p;renderRaciones();
+  return hechos.length?' Aprendido para la próxima vez: '+hechos.join(', ')+'.':''}
+let revHoy=false;
+function revCheck(){const r=pending.flatMap(e=>e.tipo==='comida'?(e.items||[]).filter(x=>x.rev):[]);
+  if(r.length&&!revHoy){revHoy=true;$('review').insertAdjacentHTML('afterbegin','<div class="alert warn">Revisa la cantidad de '+esc(r.map(x=>x.n).join(', '))+': en bebidas con azúcar y raciones grandes es donde más se equivoca la estimación. Si está bien, pulsa otra vez.</div>');$('review').scrollIntoView({behavior:'smooth',block:'start'});return false}
+  revHoy=false;return true}
+function renderRaciones(){const box=$('racList');if(!box)return;const r=prof.raciones||{};const ks=Object.keys(r).sort();
+  box.innerHTML=ks.length?'<ul class="steps" style="margin:0">'+ks.map(k=>'<li><span>'+esc(r[k].n||k)+'</span><span>'+
+    [r[k].g?fmt(r[k].g,0)+' g':'',r[k].hc100!=null?fmt(r[k].hc100)+' g HC/100 g':''].filter(Boolean).join(' · ')+
+    ' <button type="button" class="ghost" data-olvidar="'+esc(k)+'" style="min-height:32px;padding:2px 10px;margin-left:6px">Olvidar</button></span></li>').join('')+'</ul>'
+    :'<p class="hint" style="margin:0">Todavía nada. Cuando corrijas los gramos de un alimento o hagas foto de una etiqueta, aparecerá aquí.</p>'}
+
 /* ---------- interpretar ---------- */
 function ctx(){return 'Perfil: rango '+(prof.lo||70)+'-'+(prof.hi||180)+' mg/dL. Insulina rápida: NovoRapid. Basal: '+(prof.basal||'no indicada')+
-  '.\nRutina habitual: '+(prof.rutina||'no indicada')+'\nComidas de siempre (usar estos valores si coinciden): '+(prof.alim||'ninguna')}
+  '.\nRutina habitual: '+(prof.rutina||'no indicada')+'\nComidas de siempre (usar estos valores si coinciden): '+(prof.alim||'ninguna')+'\n'+alimentosPrompt()}
 function sensorNow(){const s=sensor[sensor.length-1];return s&&Date.now()-s.t<20*60e3?`Glucosa actual del sensor: ${s.v} mg/dL${s.tr?' ('+TRN[s.tr]+')':''} a las ${hhmm(s.t)}. No la registres como evento salvo que ella diga otro valor, y no le preguntes la glucosa.`:''}
 $('go').addEventListener('click',async()=>{
   const txt=$('say').value.trim();if(!txt&&!photoBlob)return;
   const now=new Date();
-  const prompt=`Eres el asistente de registro de una mujer con diabetes tipo 1 en España. Convierte su mensaje${photoBlob?' y la foto adjunta de su comida':''} en eventos para su diario.
+  const prompt=`Eres el asistente de registro de una mujer con diabetes tipo 1 en España. Convierte su mensaje${photoBlob?(fotoModo==='etiqueta'?' y la foto adjunta de la etiqueta nutricional de un envasado':' y la foto adjunta de su comida'):''} en eventos para su diario.
 Fecha y hora actual: ${dkey(now)} ${hhmm(now)} (hora de Madrid).
 ${ctx()}
 ${sensorNow()}
 
-Mensaje: """${txt||'(sin texto, solo la foto: estima la comida de la foto)'}"""
+Mensaje: """${txt||(photoBlob?(fotoModo==='etiqueta'?'(sin texto, solo la etiqueta)':'(sin texto, solo la foto: estima la comida de la foto)'):'')}"""
 
 Responde SOLO con JSON con esta forma:
 {"eventos":[ ... ],"pregunta":string|null,"resumen":string}
@@ -572,11 +652,12 @@ Cada evento tiene "tipo" y "hora" ("HH:MM", 24 h; si dice "hace media hora" calc
 - {"tipo":"glucosa","v":mg/dL,"tr":"sube_rapido|sube|estable|baja|baja_rapido"|null}
 - {"tipo":"rapida","u":unidades}  (NovoRapid o "rápida")
 - {"tipo":"basal","u":unidades}
-- {"tipo":"comida","desc":texto breve,"items":[{"n":alimento y ración estimada,"hc":gramos}],"hc":total gramos de carbohidratos,"conf":"alta|media|baja","sup":supuestos en una frase}
+- ${COMIDA_FMT}
 - {"tipo":"hipo","hc":gramos tomados para remontar}
 - {"tipo":"actividad","desc":texto,"min":minutos|null,"km":kilómetros|null,"int":"suave|moderada|intensa"|null,"prevista":true si la va a hacer (aún no la ha hecho)}
 - {"tipo":"nota","cat":"estrés|enfermedad|regla|sueño|alcohol|cambio de rutina|viaje|otro","texto":texto}
-Para comidas estima carbohidratos con raciones españolas habituales; con foto, usa el tamaño del plato y los cubiertos como referencia y fíjate bien en cada alimento. Explica los supuestos. Si falta un dato clave (cantidad, tipo de pan, si llevaba azúcar), pon una sola pregunta corta en "pregunta". "resumen" es una frase en español de lo que has entendido. No calcules dosis: eso lo hace la calculadora de la app.`;
+En comidas tu trabajo es reconocer cada alimento, cómo está cocinado y cuántos gramos (o ml) se ha comido; los hidratos los pone la app con la tabla. Separa los alimentos (pan aparte del plato). Usa raciones españolas habituales y, con foto, el tamaño del plato y los cubiertos como referencia. Si da la cantidad (g, ml, unidades, "media ración"), conviértela a gramos y pon "dicho":true. Explica los supuestos.${photoBlob&&fotoModo==='etiqueta'?`
+La foto es la etiqueta de un envasado: lee "hidratos de carbono" por 100 g (no "de los cuales azúcares") y ponlo en "hc100" con "etiqueta":true; en "n" y "clave" el producto (marca y nombre). En "g" lo que se ha comido según su mensaje: paquete entero = peso del envase; unidades = peso por unidad o ración de la etiqueta. Si no se leen los hidratos, dilo en "pregunta".`:''} Si falta un dato clave (cantidad, tipo de pan, si llevaba azúcar), pon una sola pregunta corta en "pregunta". "resumen" es una frase en español de lo que has entendido. No calcules dosis: eso lo hace la calculadora de la app.`;
   const lbl=$('go').querySelector('span');$('go').disabled=true;lbl.textContent='Pensando…';
   try{
     const t=await askClaude(prompt,photoBlob,2000);
@@ -595,7 +676,7 @@ function toEvent(e){const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec(e.hora|
   switch(e.tipo){
     case 'glucosa':o.v=num(e.v);o.tr=TR[e.tr]?e.tr:null;if(o.v==null)return null;break;
     case 'rapida':case 'basal':o.u=num(e.u);if(o.u==null)return null;break;
-    case 'comida':o.desc=String(e.desc||'');o.items=(e.items||[]).map(i=>({n:String(i.n||''),hc:num(i.hc)||0}));o.hc=num(e.hc)??o.items.reduce((s,i)=>s+i.hc,0);o.conf=String(e.conf||'');o.sup=String(e.sup||'');break;
+    case 'comida':o.desc=String(e.desc||'');o.items=(e.items||[]).map(resolverItem);o.hc=o.items.length?o.items.reduce((s,i)=>s+i.hc,0):num(e.hc)||0;o.conf=String(e.conf||'');o.sup=String(e.sup||'');if(o.items.some(i=>i.f==='etiqueta'))o.origen='etiqueta';break;
     case 'hipo':o.hc=num(e.hc)||15;break;
     case 'actividad':o.desc=String(e.desc||'');o.min=num(e.min);o.km=num(e.km);o.int=e.int?String(e.int):null;break;
     case 'nota':o.cat=String(e.cat||'otro');o.texto=String(e.texto||'');break;
@@ -610,7 +691,7 @@ function renderReview(resumen,pregunta){
     if(e.tipo==='glucosa')body='<div class="grid2"><label>mg/dL<input type="number" data-i="'+i+'" data-f="v" value="'+esc(e.v)+'"></label>'+time+'</div>';
     else if(e.tipo==='rapida'||e.tipo==='basal')body='<div class="grid2"><label>Unidades<input type="number" step="0.5" data-i="'+i+'" data-f="u" value="'+esc(e.u)+'"></label>'+time+'</div>';
     else if(e.tipo==='comida'||e.tipo==='hipo'){
-      body=(e.items?.length?'<ul class="steps" style="margin:0 0 8px">'+e.items.map(it=>'<li><span>'+esc(it.n)+'</span><span>'+fmt(it.hc,0)+' g</span></li>').join('')+'</ul>':'')+
+      body=itemsHtml(e,i)+
       '<div class="grid2"><label>Total carbohidratos (g)<input type="number" data-i="'+i+'" data-f="hc" value="'+esc(Math.round(e.hc))+'"></label>'+time+'</div>'+
       (e.sup?'<p class="hint">'+(e.conf?'<span class="tag">confianza '+esc(e.conf)+'</span>':'')+esc(e.sup)+'</p>':'')}
     else body='<div>'+esc(x.v)+'</div><div class="grid2" style="margin-top:6px">'+time+'</div>';
@@ -619,7 +700,7 @@ function renderReview(resumen,pregunta){
   const conDosis=food&&!pending.some(x=>x.tipo==='rapida');
   h+='<div id="rvDose"></div>';
   h+='<div class="row">'+(conDosis?'<button id="saveDose" class="ins" type="button">'+IC.rapida+'Guardar comida y dosis</button><button id="saveAll" type="button">Guardar sin dosis</button>':'<button id="saveAll" class="pri" type="button">Guardar todo</button>')+'<button id="cancelAll" type="button" class="ghost">Descartar</button></div>';
-  $('review').innerHTML=h;if(conDosis)updRvDose();
+  revHoy=false;$('review').innerHTML=h;if(conDosis)updRvDose();
 }
 /* Dosis directamente en Hoy: usa la misma cuenta que la calculadora (ratios de Perfil) */
 let dupHoy=false;
@@ -643,6 +724,10 @@ function dupCheck(){const dup=events.find(e=>e.tipo==='rapida'&&Math.abs(Date.no
   if(dup&&!dupHoy){dupHoy=true;$('review').insertAdjacentHTML('afterbegin','<div class="alert warn">Ya hay '+fmt(dup.u)+' u apuntadas a las '+hhmm(dup.t)+'. Si es otra dosis distinta, pulsa otra vez.</div>');return false}
   dupHoy=false;return true}
 $('review').addEventListener('input',e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;const ev=pending[+i];
+  if(e.target.dataset.j!=null){const it=ev.items[+e.target.dataset.j];const g=num(e.target.value);if(g==null||it.hc100==null)return;
+    it.g=g;it.hc=g*it.hc100/100;it.corr=true;it.rev=false;ev.hc=ev.items.reduce((s,x)=>s+x.hc,0);
+    const b=$('review').querySelector('[data-hc="'+i+'-'+e.target.dataset.j+'"]');if(b)b.textContent=fmt(it.hc,0)+' g HC';
+    const t=$('review').querySelector('input[data-i="'+i+'"][data-f="hc"]');if(t)t.value=Math.round(ev.hc);updRvDose();return}
   if(f==='hora'){const m=/^(\d{1,2}):(\d{2})/.exec(e.target.value);if(m){const d=new Date(ev.t);d.setHours(+m[1],+m[2]);ev.t=+d}}
   else ev[f]=num(e.target.value);
   if(f==='hc'||f==='v')updRvDose()});
@@ -651,16 +736,17 @@ $('review').addEventListener('click',async e=>{const b=e.target.closest('button'
   if(b.dataset.rm!=null){pending.splice(+b.dataset.rm,1);renderReview();return}
   if(b.id==='cancelAll'){pending=[];$('review').innerHTML='';return}
   if(b.dataset.vercuenta){location.hash='#dosis';return}
-  if(b.id==='saveDose'){const u=num($('rvU')?.value);if(u==null){$('rvU')?.focus();return}if(!dupCheck())return;
-    b.disabled=true;const g=pending.find(x=>x.tipo==='glucosa');
-    if(await addEvents([...pending,doseEv(u)])){resetSay();$('review').innerHTML='<div class="alert info">Guardado: comida y '+fmt(u)+' u de NovoRapid.</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},3000)}else b.disabled=false;return}
+  if(b.id==='saveDose'){const u=num($('rvU')?.value);if(u==null){$('rvU')?.focus();return}if(!revCheck()||!dupCheck())return;
+    b.disabled=true;const lista=[...pending];const ap=await aprender(lista);
+    if(await addEvents([...lista,doseEv(u)])){resetSay();$('review').innerHTML='<div class="alert info">'+esc('Guardado: comida y '+fmt(u)+' u de NovoRapid.'+ap)+'</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},ap?6000:3000)}else b.disabled=false;return}
   if(b.id==='favSaveDose'){const u=num($('favU')?.value);if(u==null){$('favU')?.focus();return}if(!dupCheck())return;
     b.disabled=true;if(await addEvents([doseEv(u)])){$('review').innerHTML='<div class="alert info">Apuntadas '+fmt(u)+' u de NovoRapid.</div>';setTimeout(()=>{$('review').innerHTML=''},3000)}else b.disabled=false;return}
-  if(b.id==='toDose'){const f=pending.filter(x=>x.tipo==='comida');$('dHc').value=Math.round(f.reduce((s,x)=>s+(x.hc||0),0));
+  if(b.id==='toDose'){if(!revCheck())return;await aprender(pending);const f=pending.filter(x=>x.tipo==='comida');$('dHc').value=Math.round(f.reduce((s,x)=>s+(x.hc||0),0));
     const g=pending.find(x=>x.tipo==='glucosa');if(g){$('dG').value=g.v;$('dTr').value=g.tr||''}
     b.disabled=true;if(await addEvents(pending.filter(x=>x.tipo!=='rapida'))){resetSay();$('review').innerHTML=''}
     location.hash='#dosis';return}
-  if(b.id==='saveAll'){b.disabled=true;if(await addEvents(pending)){resetSay();$('review').innerHTML='<div class="alert info">Guardado.</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},2500)}else b.disabled=false}
+  if(b.id==='saveAll'){if(!revCheck())return;b.disabled=true;const lista=[...pending];const ap=await aprender(lista);
+    if(await addEvents(lista)){resetSay();$('review').innerHTML='<div class="alert info">'+esc('Guardado.'+ap)+'</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},ap?6000:2500)}else b.disabled=false}
 });
 
 /* ---------- registro rápido ---------- */
@@ -811,11 +897,12 @@ function fillProfile(){const p=prof;
   $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pAlim').value=p.alim??'';
   $('pBasalU').value=p.basal_u??'';$('pBasalH').value=p.basal_hora??'';
   const a={...AV,...(p.avisos||{})};$('aBajo').checked=a.bajo;$('aPrev').checked=a.prevision;$('aAlto').checked=a.alto;$('aAltoU').value=a.altoUmbral;$('aAltoM').value=a.altoMin;
-  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal}
+  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;renderRaciones()}
 const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true};
 $('pSave').addEventListener('click',async()=>{
   const p={ratios:{},horas:{},trend:{}};FR.forEach(k=>{p.ratios[k]=num($('pR_'+k).value);p.horas[k]=$('pH_'+k).value||DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>p.trend[k]=num($('pT_'+k).value));
+  p.raciones=prof.raciones||{};
   Object.assign(p,{isf:num($('pIsf').value),obj:num($('pObj').value),dia:num($('pDia').value)??4,lo:num($('pLo').value)??70,hi:num($('pHi').value)??180,paso:num($('pPaso').value)??1,
     ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),alim:$('pAlim').value.trim(),
     basal_u:num($('pBasalU').value),basal_hora:$('pBasalH').value||null,
@@ -825,6 +912,10 @@ $('pSave').addEventListener('click',async()=>{
   const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
   if(error)$('pMsg').textContent='No se pudo guardar.';else{prof={...DEF,...p};$('pMsg').textContent='Guardado.';calc();renderNow()}
   $('pSave').disabled=false;setTimeout(()=>$('pMsg').textContent='',3000)});
+
+$('racList').addEventListener('click',async e=>{const b=e.target.closest('button[data-olvidar]');if(!b)return;
+  const r={...(prof.raciones||{})};delete r[b.dataset.olvidar];const p={...prof,raciones:r};b.disabled=true;
+  const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});if(!error){prof=p;renderRaciones()}else b.disabled=false});
 
 /* ---------- acceso ---------- */
 async function loadInv(){const {data}=await sb.rpc('lista_invitados');$('invList').textContent=data?.length?'Con acceso: '+data.join(', '):'…'}

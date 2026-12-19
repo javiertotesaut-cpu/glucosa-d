@@ -9,6 +9,7 @@ import {
   actividadCerca, correccion, evAFila, fmt, franja, iob, LTR, madrid, madridAUtc, num, rowAEv, sha256, TRN, uid,
   type Ev, type Perfil,
 } from "../_shared/comun.ts";
+import { alimentosPrompt, COMIDA_FMT, COMIDA_REGLAS, resolverItem } from "../_shared/comida.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -18,7 +19,7 @@ const MODEL = Deno.env.get("CLAUDE_MODEL") ?? "claude-sonnet-5-5";
 const admin = createClient(URL_, SERVICE, { auth: { persistSession: false } });
 const texto = (s: string, status = 200) => new Response(s, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 
-function aEvento(e: Record<string, unknown>, ahora: number): Ev | null {
+function aEvento(e: Record<string, unknown>, ahora: number, prof: Perfil): Ev | null {
   const hoy = madrid(ahora);
   const m = /^(\d{1,2}):(\d{2})/.exec(String(e.hora ?? ""));
   let t = m ? madridAUtc(hoy.y, hoy.mo, hoy.d, +m[1], +m[2]) : ahora;
@@ -31,9 +32,9 @@ function aEvento(e: Record<string, unknown>, ahora: number): Ev | null {
     case "glucosa": o.v = num(e.v); o.tr = TRN[String(e.tr)] ? e.tr : null; if (o.v == null) return null; break;
     case "rapida": case "basal": o.u = num(e.u); if (o.u == null) return null; break;
     case "comida": {
-      const items = Array.isArray(e.items) ? e.items.map((i: Record<string, unknown>) => ({ n: String(i.n ?? ""), hc: num(i.hc) ?? 0 })) : [];
+      const items = Array.isArray(e.items) ? e.items.map((i: Record<string, unknown>) => resolverItem(i, prof)) : [];
       o.desc = String(e.desc ?? ""); o.items = items;
-      o.hc = num(e.hc) ?? items.reduce((s, i) => s + i.hc, 0);
+      o.hc = items.length ? items.reduce((s, i) => s + (i.hc as number), 0) : num(e.hc) ?? 0;
       o.conf = String(e.conf ?? ""); o.sup = String(e.sup ?? "");
       break;
     }
@@ -127,6 +128,7 @@ Fecha y hora actual: ${now.fecha} ${now.hhmm} (hora de Madrid).
 Perfil: rango ${prof.lo}-${prof.hi} mg/dL. Insulina rápida: NovoRapid. Basal: ${prof.basal || "no indicada"}.
 Rutina habitual: ${prof.rutina || "no indicada"}
 Comidas de siempre (usar estos valores si coinciden): ${prof.alim || "ninguna"}
+${alimentosPrompt(prof)}
 ${s ? `Glucosa actual del sensor: ${s.v} mg/dL${s.tr ? " (" + TRN[s.tr] + ")" : ""} a las ${madrid(s.t).hhmm}. No la registres como evento salvo que ella diga otro valor, y no le preguntes la glucosa.` : ""}
 
 Mensaje: """${msg}"""
@@ -137,11 +139,11 @@ Cada evento tiene "tipo" y "hora" ("HH:MM", 24 h; si dice "hace media hora" calc
 - {"tipo":"glucosa","v":mg/dL,"tr":"sube_rapido|sube|estable|baja|baja_rapido"|null}
 - {"tipo":"rapida","u":unidades}  (NovoRapid o "rápida")
 - {"tipo":"basal","u":unidades}
-- {"tipo":"comida","desc":texto breve,"items":[{"n":alimento y ración estimada,"hc":gramos}],"hc":total gramos de carbohidratos,"conf":"alta|media|baja","sup":supuestos en una frase}
+- ${COMIDA_FMT}
 - {"tipo":"hipo","hc":gramos tomados para remontar}
 - {"tipo":"actividad","desc":texto,"min":minutos|null,"km":kilómetros|null,"int":"suave|moderada|intensa"|null,"prevista":true si la va a hacer (aún no la ha hecho)}
 - {"tipo":"nota","cat":"estrés|enfermedad|regla|sueño|alcohol|cambio de rutina|viaje|otro","texto":texto}
-Para comidas estima carbohidratos con raciones españolas habituales. Si falta un dato clave, pon una sola pregunta corta en "pregunta" y registra igualmente tu mejor estimación. "resumen" es una frase muy corta en español, para leer en voz alta, de lo que has entendido (sin cifras de hidratos). No calcules dosis.`;
+${COMIDA_REGLAS} Si falta un dato clave, pon una sola pregunta corta en "pregunta" y registra igualmente tu mejor estimación. "resumen" es una frase muy corta en español, para leer en voz alta, de lo que has entendido (sin cifras de hidratos). No calcules dosis.`;
 
   // deno-lint-ignore no-explicit-any
   let r: { eventos?: any[]; pregunta?: string | null; resumen?: string };
@@ -159,7 +161,7 @@ Para comidas estima carbohidratos con raciones españolas habituales. Si falta u
     return texto("No he podido interpretarlo ahora. Prueba otra vez o apúntalo en la app.");
   }
 
-  let nuevos = (r.eventos ?? []).map((e) => aEvento(e, ahora)).filter(Boolean) as Ev[];
+  let nuevos = (r.eventos ?? []).map((e) => aEvento(e, ahora, prof)).filter(Boolean) as Ev[];
   if (!nuevos.length) return texto(r.pregunta || "No he encontrado nada que apuntar. Prueba a decirlo de otra forma.");
 
   // Dosis repetida: la misma dosis apuntada hace menos de 20 min (por ejemplo desde la calculadora)
@@ -177,6 +179,9 @@ Para comidas estima carbohidratos con raciones españolas habituales. Si falta u
   const comidas = nuevos.filter((e) => e.tipo === "comida");
   const hc = comidas.reduce((a, e) => a + (num(e.hc) ?? 0), 0);
   if (comidas.length) partes.push(`Unos ${fmt(hc, 0)} gramos de hidratos.`);
+  // Donde más falla la estimación: bebidas con azúcar y raciones grandes
+  const revisar = comidas.flatMap((e) => ((e.items ?? []) as Record<string, unknown>[]).filter((i) => i.rev).map((i) => String(i.n)));
+  if (revisar.length) partes.push(`Revisa en la app la cantidad de ${revisar.join(" y ")}: ahí es donde más me puedo equivocar.`);
 
   const gMsg = [...nuevos].reverse().find((e) => e.tipo === "glucosa");
   const g = gMsg ? { v: num(gMsg.v)!, tr: (gMsg.tr as string) ?? null } : s ? { v: s.v, tr: s.tr } : null;

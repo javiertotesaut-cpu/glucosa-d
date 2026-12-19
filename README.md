@@ -10,6 +10,7 @@ calculadora de NovoRapid con ratios propios, historial y lectura automática del
 
 LibreLinkUp no tiene API oficial; se usa la misma vía que nightscout-librelink-up y puede dejar de funcionar si Abbott la cambia.
 - `supabase/functions/atajo`: entrada desde Atajos de Apple. Recibe `{clave, texto}` (lo dictado: lo interpreta Claude, lo guarda y devuelve una frase para Siri), `{clave, entreno:{...}}` (entreno del Apple Watch) o `{clave, salud:{km, pasos}}` (resumen del día). Se despliega **sin verificación de JWT** (la autoriza la clave personal que se crea en Perfil → "Apuntar con Siri"; migración `004_atajo.sql`).
+- Hidratos de las comidas: Claude reconoce el alimento y los gramos; los hidratos por 100 g salen de la tabla BEDCA (`docs/alimentos.js` y `supabase/functions/_shared/alimentos.ts`, generadas con `python3 herramientas/bedca.py`; fuente: BEDCA, AESAN, uso personal no comercial), de la etiqueta de un envasado (foto) o, si no hay, de la estimación de Claude. Si ella corrige los gramos, se guarda como su ración en `perfil.datos.raciones` y se usa la próxima vez. Bebidas con azúcar y raciones grandes piden confirmación.
 - `supabase/functions/_shared`: cuenta de la calculadora y hora de Madrid compartidas, y los avisos (`avisos.ts`), que `libre-sync` comprueba tras cada lectura.
 - Avisos (web push): migración `005_avisos.sql`, secretos `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` en las funciones y la clave pública en `docs/config.js` (`vapid`). Se generan con `npx web-push generate-vapid-keys`. `docs/sw.js` muestra las notificaciones.
 
