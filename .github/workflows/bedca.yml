@@ -1,10 +1,8 @@
 # Descarga la tabla de alimentos de BEDCA y la guarda en la rama (docs/alimentos.js y supabase/functions/_shared/alimentos.ts).
-# Se lanza a mano desde la pestaña Actions o al cambiar el script.
+# Se lanza solo a mano desde la pestaña Actions (la web de BEDCA rechaza conexiones a menudo y cada fallo manda un correo).
 name: Tabla BEDCA
 on:
   workflow_dispatch:
-  push:
-    paths: ["herramientas/bedca.py", ".github/workflows/bedca.yml"]
 permissions:
   contents: write
 jobs:
