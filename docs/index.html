@@ -511,10 +511,13 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
   <div class="card">
     <div class="ttl"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><h2>Avisos</h2></div>
-    <p class="hint" style="margin-top:0">Notificaciones en este móvil. En iPhone hace falta tener la app añadida a la pantalla de inicio. No sustituyen a las alarmas de la app del Libre.</p>
+    <p class="hint" style="margin-top:0">Notificaciones en este móvil. En iPhone hace falta tener la app añadida a la pantalla de inicio. No sustituyen a las alarmas de la app del Libre: con el iPhone en silencio la notificación no suena.</p>
     <p class="hint" id="pushEst"></p>
     <div class="row" style="margin-top:8px"><button id="pushOn" class="blue" type="button">Activar avisos en este móvil</button><button id="pushOff" type="button" class="hidden">Quitar de este móvil</button></div>
     <label class="sw"><input id="pushBajas" type="checkbox"> En este móvil, solo bajadas</label>
+    <label class="sw"><input id="sonido" type="checkbox"> Sonar alarma con la app abierta</label>
+    <p class="hint" style="margin-top:0">Si está baja o alta y la app está en pantalla, suena aunque el iPhone esté en silencio. Con la app cerrada solo llega la notificación.</p>
+    <div class="row"><button id="sonidoPrueba" type="button">Probar sonido</button></div>
     <h3 style="margin-top:16px">Qué avisar</h3>
     <label class="sw"><input id="aBajo" type="checkbox"> Glucosa baja</label>
     <label class="sw"><input id="aPrev" type="checkbox"> Va a bajar pronto (unos 20 min antes)</label>
@@ -616,7 +619,7 @@ async function loadProfile(){const {data,error}=await sb.from('perfil').select('
 async function loadLibre(){const {data}=await sb.rpc('libre_resumen');libre=(data&&data[0])||null}
 let loading=false;
 async function refresh(){if(!sb||loading)return;loading=true;
-  try{await Promise.all([loadEvents(),loadSensor(),loadProfile(),loadLibre()]);syncLabel();if(!(editing&&document.activeElement?.closest('.edit')))renderAll()}
+  try{await Promise.all([loadEvents(),loadSensor(),loadProfile(),loadLibre()]);syncLabel();if(!(editing&&document.activeElement?.closest('.edit')))renderAll();alarmaSonora()}
   catch(err){$('sync').textContent='Sin conexión'}finally{loading=false}}
 function syncLabel(){const s=sensor[sensor.length-1];let t;
   if(libre?.ultimo_error&&(!libre.ultimo_ok||new Date(libre.actualizado)>new Date(libre.ultimo_ok)))t='Libre: error';
@@ -1318,6 +1321,27 @@ $('pushOn').addEventListener('click',async()=>{const b=$('pushOn');b.disabled=tr
     const {error}=await sb.rpc('guardar_push',{p_sub:s.toJSON(),p_solo_bajas:$('pushBajas').checked});if(error)throw error;await pushEstado()}
   catch(err){$('pushEst').textContent='No se pudo activar: '+(err.message||err)}finally{b.disabled=false}});
 $('pushOff').addEventListener('click',async()=>{const s=await pushSub();if(s){await sb.rpc('borrar_push',{p_endpoint:s.endpoint});await s.unsubscribe().catch(()=>{})}pushEstado()});
+/* Alarma con sonido cuando la app está abierta (iPhone no deja sonar a una web cerrada) */
+const SK='glucosa_sonido';let actx=null;
+const sonidoOn=()=>localStorage.getItem(SK)!=='0';
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C()}
+  if(actx.state!=='running')actx.resume().catch(()=>{});return actx}
+addEventListener('pointerdown',()=>{if(sonidoOn())audio()},{passive:true});
+function pitido(tipo){const c=audio();if(!c)return;const t0=c.currentTime+.05;
+  const notas=tipo==='bajo'?[880,660,880,660,880,660]:[520,660];const d=tipo==='bajo'?.22:.3;
+  for(let r=0;r<(tipo==='bajo'?3:2);r++)notas.forEach((f,i)=>{const t=t0+r*(notas.length*d+.6)+i*d;
+    const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.02);g.gain.setValueAtTime(.6,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d-.01);
+    o.connect(g).connect(c.destination);o.start(t);o.stop(t+d)})}
+function alarmaSonora(){if(!sonidoOn()||document.hidden)return;const u=sensor[sensor.length-1];if(!u||Date.now()-u.t>15*60e3)return;
+  const a={...AV,...(prof.avisos||{})},lo=num(prof.lo)??70;
+  const tipo=a.bajo&&u.v<lo?'bajo':a.alto&&u.v>=(num(a.altoUmbral)??200)?'alto':null;if(!tipo)return;
+  const k=SK+'_'+tipo,ult=+localStorage.getItem(k)||0;if(Date.now()-ult<(tipo==='bajo'?15:60)*60e3)return;
+  localStorage.setItem(k,String(Date.now()));pitido(tipo)}
+$('sonido').checked=sonidoOn();
+$('sonido').addEventListener('change',()=>{localStorage.setItem(SK,$('sonido').checked?'1':'0');if($('sonido').checked)audio()});
+$('sonidoPrueba').addEventListener('click',()=>pitido('bajo'));
 $('pushBajas').addEventListener('change',async()=>{const s=await pushSub();if(s){await sb.rpc('guardar_push',{p_sub:s.toJSON(),p_solo_bajas:$('pushBajas').checked});pushEstado()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 ['aBajo','aPrev','aAlto','aAltoU','aAltoM','aComida','aSensor','aBasal'].forEach(i=>$(i).addEventListener('change',()=>$('pSave').click()));
