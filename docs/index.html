@@ -358,7 +358,7 @@ input[type=checkbox]{accent-color:var(--pri)}
   <div id="cola" class="alert warn hidden"></div>
   <div id="basalBox" class="card hidden"><div class="row" style="justify-content:space-between"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div style="flex:1"><h3 style="margin:0">Basal de hoy</h3><p class="hint" id="basalTxt" style="margin:2px 0 0"></p></div><button id="basalOk" class="ins" type="button" style="background:var(--bas)">Apuntar</button></div></div>
   <div class="card">
-    <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></span><h2>Cuéntame qué ha pasado</h2></div>
+    <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></span><h2 id="cuentaTtl">Cuéntame qué ha pasado</h2></div>
     <textarea id="say" placeholder="Ej.: Me he pinchado 5 de NovoRapid y he comido lentejas con un trozo de pan. Estoy en 145 con flecha hacia arriba."></textarea>
     <p class="hint" id="sayHint">Para hablar, pulsa el micrófono del teclado del iPhone o usa Siri ("Oye Siri, apunta en Sintonía"). Puedes juntar varias cosas en un mensaje.</p>
     <div class="acts">
@@ -497,7 +497,9 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
   <div class="card">
     <div class="ttl"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h2>Su día a día</h2></div>
-    <p class="hint" style="margin-top:0">Esto lo lee el asistente para entenderla mejor al estimar comidas y buscar patrones.</p>
+    <p class="hint" style="margin:0 0 12px">Esto lo lee el asistente para entenderla mejor al estimar comidas y buscar patrones.</p>
+    <label style="margin-bottom:10px">Su nombre<input id="pNombre" autocomplete="given-name" autocapitalize="words" placeholder="Como quiera que la salude"></label>
+    <label style="margin-bottom:10px">Alimentos que no toma<textarea id="pNoToma" style="min-height:80px" placeholder="Alergias, intolerancias o lo que no le gusta. Ej.: sin lactosa, no le gusta el pescado."></textarea></label>
     <label>Insulina basal (nombre, dosis y hora)<input id="pBasal" placeholder="Ej.: Tresiba 14 u a las 22:00"></label>
     <div class="grid2" style="margin-top:10px">
       <label>Unidades de basal<input id="pBasalU" type="number" inputmode="decimal" step="0.5"></label>
@@ -619,7 +621,7 @@ async function loadSensor(){const days=Math.max(2,+($('hDays')?.value||14));cons
     if(error)throw error;out=out.concat(data);if(data.length<1000)break}
   sensor=out.map(r=>({t:new Date(r.t).getTime(),v:r.v,tr:LTR[r.tr]||null}))}
 async function loadProfile(){const {data,error}=await sb.from('perfil').select('datos').eq('id',1).maybeSingle();if(error)throw error;
-  prof={...DEF,...(data?.datos||{})};const act=document.activeElement;if(!(act&&act.closest('section[data-v=perfil]')))fillProfile()}
+  prof={...DEF,...(data?.datos||{})};const act=document.activeElement;if(!(act&&act.closest('section[data-v=perfil]')))fillProfile();saludo()}
 async function loadLibre(){const {data}=await sb.rpc('libre_resumen');libre=(data&&data[0])||null}
 let loading=false;
 async function refresh(){if(!sb||loading)return;loading=true;
@@ -931,7 +933,9 @@ function renderRaciones(){const box=$('racList');if(!box)return;const r=prof.rac
 
 /* ---------- interpretar ---------- */
 function ctx(){return 'Perfil: rango '+(prof.lo||70)+'-'+(prof.hi||180)+' mg/dL. Insulina rápida: NovoRapid. Basal: '+(prof.basal||'no indicada')+
-  '.\nRutina habitual: '+(prof.rutina||'no indicada')+'\nComidas de siempre (usar estos valores si coinciden): '+(prof.alim||'ninguna')+'\n'+alimentosPrompt()}
+  '.\n'+(prof.nombre?'Se llama '+prof.nombre+'.\n':'')+'Rutina habitual: '+(prof.rutina||'no indicada')+'\n'+noTomaPrompt()+'\nComidas de siempre (usar estos valores si coinciden): '+(prof.alim||'ninguna')+'\n'+alimentosPrompt()}
+function noTomaPrompt(){return prof.notoma?'Alimentos que no toma (alergias, intolerancias o gustos): '+prof.notoma+'. Si un plato o una foto es dudoso, no supongas que lleva alguno de estos. Si ella dice que lo ha tomado, apúntalo tal cual.':''}
+function saludo(){const t=$('cuentaTtl');if(t)t.textContent=prof.nombre?'Hola, '+prof.nombre+'. ¿Qué ha pasado?':'Cuéntame qué ha pasado'}
 function sensorNow(){const s=sensor[sensor.length-1];return s&&Date.now()-s.t<20*60e3?`Glucosa actual del sensor: ${s.v} mg/dL${s.tr?' ('+TRN[s.tr]+')':''} a las ${hhmm(s.t)}. No la registres como evento salvo que ella diga otro valor, y no le preguntes la glucosa.`:''}
 $('go').addEventListener('click',async()=>{
   const txt=$('say').value.trim();if(!txt&&!photoBlob)return;
@@ -1220,23 +1224,23 @@ function fillProfile(){const p=prof;
   FR.forEach(k=>{$('pR_'+k).value=p.ratios?.[k]??'';$('pH_'+k).value=p.horas?.[k]??DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>$('pT_'+k).value=p.trend?.[k]??'');
   $('pIsf').value=p.isf??'';$('pObj').value=p.obj??'';$('pDia').value=p.dia??4;$('pLo').value=p.lo??70;$('pHi').value=p.hi??180;$('pPaso').value=String(p.paso??1);
-  $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pAlim').value=p.alim??'';
+  $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pNombre').value=p.nombre??'';$('pNoToma').value=p.notoma??'';$('pAlim').value=p.alim??'';
   $('pBasalU').value=p.basal_u??'';$('pBasalH').value=p.basal_hora??'';
   const a={...AV,...(p.avisos||{})};$('aBajo').checked=a.bajo;$('aPrev').checked=a.prevision;$('aAlto').checked=a.alto;$('aAltoU').value=a.altoUmbral;$('aAltoM').value=a.altoMin;
-  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;renderRaciones()}
+  $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;renderRaciones();saludo()}
 const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true};
 $('pSave').addEventListener('click',async()=>{
   const p={ratios:{},horas:{},trend:{}};FR.forEach(k=>{p.ratios[k]=num($('pR_'+k).value);p.horas[k]=$('pH_'+k).value||DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>p.trend[k]=num($('pT_'+k).value));
   p.raciones=prof.raciones||{};
   Object.assign(p,{isf:num($('pIsf').value),obj:num($('pObj').value),dia:num($('pDia').value)??4,lo:num($('pLo').value)??70,hi:num($('pHi').value)??180,paso:num($('pPaso').value)??1,
-    ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),alim:$('pAlim').value.trim(),
+    ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),nombre:$('pNombre').value.trim(),notoma:$('pNoToma').value.trim(),alim:$('pAlim').value.trim(),
     basal_u:num($('pBasalU').value),basal_hora:$('pBasalH').value||null,
     avisos:{activo:true,bajo:$('aBajo').checked,prevision:$('aPrev').checked,alto:$('aAlto').checked,altoUmbral:num($('aAltoU').value)??200,altoMin:num($('aAltoM').value)??60,
       sinComida:$('aComida').checked,sinSensor:$('aSensor').checked,basal:$('aBasal').checked}});
   $('pSave').disabled=true;
   const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
-  if(error)$('pMsg').textContent='No se pudo guardar.';else{prof={...DEF,...p};$('pMsg').textContent='Guardado.';calc();renderNow()}
+  if(error)$('pMsg').textContent='No se pudo guardar.';else{prof={...DEF,...p};$('pMsg').textContent='Guardado.';calc();renderNow();saludo()}
   $('pSave').disabled=false;setTimeout(()=>$('pMsg').textContent='',3000)});
 
 $('racList').addEventListener('click',async e=>{const b=e.target.closest('button[data-olvidar]');if(!b)return;
