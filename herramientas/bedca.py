@@ -85,7 +85,9 @@ def main():
         time.sleep(0.2)
 
     (RAIZ / "herramientas/bedca-completa.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1))
-    con_hc = [[a["id"], a["n"], round(a["hc"], 1)] for a in salida if a["hc"] is not None and a["hc"] >= 1]
+    # Valores de BEDCA claramente erróneos (cocinados con los hidratos del crudo, etc.): se quitan.
+    errores = {2661, 2199, 2200, 2490}  # arroz hervido 85, judías blancas cocidas 55, lenteja hervida 55, leche de almendra 60
+    con_hc = [[a["id"], a["n"], round(a["hc"], 1)] for a in salida if a["hc"] is not None and a["hc"] >= 1 and a["id"] not in errores]
     con_hc.sort(key=lambda a: a[1].lower())
     fecha = time.strftime("%Y-%m-%d")
     cab = (f"// Tabla de alimentos con hidratos de carbono por 100 g de porción comestible.\n"
