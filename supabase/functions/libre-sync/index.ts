@@ -2,6 +2,7 @@
 // La llama pg_cron cada 5 minutos con la cabecera x-cron-secret (guardada en public.cron_secreto), o un miembro desde la app.
 // API no oficial de LibreLinkUp (la misma que usa nightscout-librelink-up).
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { comprobarAvisos } from "../_shared/avisos.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -43,7 +44,7 @@ function parseFactory(ts: string): Date | null {
   return new Date(Date.UTC(+m[3], +m[1] - 1, +m[2], h, +m[5], +m[6]));
 }
 
-type Estado = { host?: string; token?: string; expira?: string; cuenta_hash?: string; paciente?: string };
+type Estado = { host?: string; token?: string; expira?: string; cuenta_hash?: string; paciente?: string; fallos?: number; ultimo_intento?: string };
 
 async function login(host = "api-eu.libreview.io"): Promise<Estado> {
   for (let i = 0; i < 3; i++) {
@@ -78,12 +79,30 @@ async function llu(e: Estado, path: string) {
   return b.data;
 }
 
-async function sync() {
+// Tras 3 fallos seguidos de inicio de sesión, el cron espera 1 hora entre intentos para no bloquear la cuenta.
+// Un "Actualizar" manual desde la app sí lo intenta siempre.
+async function loginConFreno(e: Estado, manual: boolean): Promise<Estado> {
+  const fallos = e.fallos ?? 0;
+  const ult = e.ultimo_intento ? new Date(e.ultimo_intento).getTime() : 0;
+  if (!manual && fallos >= 3 && Date.now() - ult < 3600e3) {
+    throw new Error(`Libre en pausa tras ${fallos} fallos de inicio de sesión. Revisa el email y la contraseña de LibreLinkUp; se reintenta cada hora.`);
+  }
+  try {
+    const n = await login(e.host ?? undefined);
+    await admin.from("libre_estado").upsert({ id: 1, fallos: 0, ultimo_intento: new Date().toISOString() });
+    return { ...n, fallos: 0 };
+  } catch (err) {
+    await admin.from("libre_estado").upsert({ id: 1, fallos: fallos + 1, ultimo_intento: new Date().toISOString() });
+    throw err;
+  }
+}
+
+async function sync(manual: boolean) {
   if (!EMAIL || !PASSWORD) throw new Error("Faltan LIBRE_EMAIL y LIBRE_PASSWORD en los secretos de la función");
   const { data: row } = await admin.from("libre_estado").select("*").eq("id", 1).maybeSingle();
   let e: Estado = row ?? {};
   const valid = e.token && e.expira && new Date(e.expira).getTime() > Date.now() + 3600e3;
-  if (!valid) e = { ...(await login(e.host ?? undefined)), paciente: e.paciente };
+  if (!valid) e = { ...(await loginConFreno(e, manual)), paciente: e.paciente };
 
   let graph;
   for (let intento = 0; intento < 2; intento++) {
@@ -96,7 +115,7 @@ async function sync() {
       graph = await llu(e, `/llu/connections/${e.paciente}/graph`);
       break;
     } catch (err) {
-      if ((err as { auth?: boolean }).auth && intento === 0) { e = { ...(await login(e.host)), paciente: undefined }; continue; }
+      if ((err as { auth?: boolean }).auth && intento === 0) { e = { ...(await loginConFreno(e, manual)), paciente: undefined }; continue; }
       throw err;
     }
   }
@@ -116,7 +135,8 @@ async function sync() {
   if (sinFlecha.length) { const { error } = await admin.from("lecturas").upsert(sinFlecha.map(({ t, v }) => ({ t, v })), { onConflict: "t", ignoreDuplicates: true }); if (error) throw error; }
   if (conFlecha.length) { const { error } = await admin.from("lecturas").upsert(conFlecha, { onConflict: "t" }); if (error) throw error; }
 
-  await admin.from("libre_estado").upsert({ id: 1, ...e, ultimo_ok: new Date().toISOString(), ultimo_error: null, actualizado: new Date().toISOString() });
+  const { fallos: _f, ultimo_intento: _u, ...guardar } = e;
+  await admin.from("libre_estado").upsert({ id: 1, ...guardar, ultimo_ok: new Date().toISOString(), ultimo_error: null, actualizado: new Date().toISOString() });
   return { lecturas: lista.length, ultima: cur ? { v: cur.ValueInMgPerDl, tr: cur.TrendArrow } : null };
 }
 
@@ -132,11 +152,15 @@ Deno.serve(async (req) => {
     const { data } = await u.rpc("es_miembro");
     if (data !== true) return json({ error: "no autorizado" }, 401);
   }
+  let res: Response;
   try {
-    return json(await sync());
+    res = json(await sync(!okCron));
   } catch (err) {
     const msg = String((err as Error)?.message ?? err).slice(0, 300);
     await admin.from("libre_estado").upsert({ id: 1, ultimo_error: msg, actualizado: new Date().toISOString() });
-    return json({ error: msg }, 502);
+    res = json({ error: msg }, 502);
   }
+  // Avisos: se comprueban siempre (también si el Libre falla, para avisar de "sin datos del sensor")
+  if (okCron) { try { await comprobarAvisos(admin); } catch (err) { console.error("avisos", err); } }
+  return res;
 });
