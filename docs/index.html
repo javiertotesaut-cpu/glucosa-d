@@ -8,95 +8,159 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Glucosa D">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#0d7f71">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#14213d,#e8edf7);--mute:light-dark(#5b6782,#9aa6bf);--soft:light-dark(#f0f3f9,#182033);--line:light-dark(#dfe5ef,#263049);--blue:light-dark(#2453d6,#7fa2ff);--hero:light-dark(#14213d,#0a0f1a);--acc:#ff5a4e;--ok:light-dark(#127a4a,#4fd197);--warn:light-dark(#b45309,#fbbf24);--bad:light-dark(#c81e1e,#ff7b7b)}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141c1f);--page:light-dark(#f3f7f6,#0c1214);--ink:light-dark(#17302d,#e6efed);--mute:light-dark(#5f7774,#98aeab);
+--soft:light-dark(#eef4f3,#1c2629);--line:light-dark(#dde8e6,#26343a);
+--pri:light-dark(#0e8f7e,#3cc8b4);--pri-ink:light-dark(#fff,#062420);--pri-soft:light-dark(#e1f4f1,#16312d);
+--hero1:light-dark(#0d7f71,#0b5a51);--hero2:light-dark(#16a08c,#0f7a6b);
+--ins:light-dark(#6a54d6,#a596ff);--ins-soft:light-dark(#efecfd,#25213d);
+--bas:light-dark(#2f74d0,#7cb0ff);--bas-soft:light-dark(#e6effb,#1a2638);
+--food:light-dark(#d97706,#fbbf4d);--food-soft:light-dark(#fdf1de,#33280f);
+--act:light-dark(#1f9d55,#5fd593);--act-soft:light-dark(#e3f6eb,#163021);
+--ok:light-dark(#1f9d55,#5fd593);--warn:light-dark(#c26a04,#fbbf4d);--bad:light-dark(#d43d51,#ff8593);--bad-soft:light-dark(#fde8eb,#3a1b20);
+--blue:var(--pri);--acc:var(--pri);
+--r:20px;--shadow:0 1px 2px rgb(16 48 44/.05),0 6px 20px rgb(16 48 44/.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,h3{line-height:1.1;margin:0}
-h2{font-size:22px;margin:4px 0 12px}
-h3{font-size:17px;margin:0 0 8px}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 "Nunito",system-ui,-apple-system,sans-serif;font-weight:500;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;margin:2px 0 12px}
+h3{font-size:18px;margin:0 0 8px}
 main{max-width:760px;margin:0 auto;padding:16px}
-.hero{background:var(--hero);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 46px;border-radius:0 0 28px 28px}
-.pill{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#ffffff22;margin-top:6px}
-.big.lo{color:#ff8a80}.big.ok{color:#5be3a6}.big.hi{color:#ffc857}
-.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:12px}
-.act{flex-direction:column;min-height:84px;border-radius:18px;background:var(--soft);border:0;font-size:15px}
-.act svg{width:28px;height:28px}
-.act.pri{background:var(--acc);color:#fff}
-.act.rec{background:var(--bad);color:#fff}
-.ev .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+svg{stroke-linecap:round;stroke-linejoin:round}
+/* cabecera */
+.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 44px;border-radius:0 0 30px 30px}
 .hero .in{max-width:760px;margin:0 auto}
-.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;opacity:.85}
-.now{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px;align-items:end}
-.big{font-size:56px;font-weight:800;line-height:1}
-.big small{font-size:18px;font-weight:600;opacity:.7;margin-left:4px}
-.lbl{font-size:13px;opacity:.75}
-.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
+.brand .logo{display:flex;align-items:center;gap:8px}
+.brand .logo i{width:28px;height:28px;border-radius:9px;background:#ffffff26;display:grid;place-items:center}
+.brand .logo svg{width:18px;height:18px}
+#sync{background:#ffffff1f!important;border-radius:99px!important;padding:4px 12px!important;font-size:13px;font-weight:700}
+.now{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px;align-items:end}
+.big{font-size:60px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{font-size:18px;font-weight:700;opacity:.8;margin-left:4px;letter-spacing:0}
+.big.lo,.big.ok,.big.hi{color:#fff}
+.lbl{font-size:14px;opacity:.85;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;padding:4px 12px;border-radius:99px;background:#fff;color:var(--hero1);margin-top:8px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.lo{color:#c42a40}.pill.hi{color:#b45f00}.pill.ok{color:#178a4a}
+.stat{background:#ffffff1f;border-radius:16px;padding:10px 12px}
+.stat b{display:block;font-size:24px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
 #chart{width:100%;height:120px;display:block;margin-top:14px}
-.card{background:var(--bg);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgb(20 33 61/.06),0 8px 24px rgb(20 33 61/.06)}
-main{margin-top:-28px;position:relative}
-textarea,input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:10px 12px;width:100%}
-textarea{min-height:110px;resize:vertical}
-textarea:focus,input:focus,select:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
-button,.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-button.blue{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0e1320)}
-button:disabled{opacity:.5;cursor:default}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+/* en Dosis, Historial y Perfil la cabecera se queda pequeña */
+body:not(.v-hoy) .hero{padding-bottom:40px}
+body:not(.v-hoy) .now .stat,body:not(.v-hoy) #chart,body:not(.v-hoy) #nowAgo,body:not(.v-hoy) .now .g>.lbl:first-child{display:none}
+body:not(.v-hoy) .now{grid-template-columns:1fr;margin-top:10px}
+body:not(.v-hoy) .now .g{display:flex;align-items:center;gap:12px}
+body:not(.v-hoy) .big{font-size:36px}
+body:not(.v-hoy) .pill{margin-top:0}
+/* tarjetas */
+.card{background:var(--bg);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+main{margin-top:-26px;position:relative}
+.ttl{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ttl h2,.ttl h3{margin:0}
+.ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri)}
+.ico svg{width:20px;height:20px}
+.ico.ins{background:var(--ins-soft);color:var(--ins)}.ico.food{background:var(--food-soft);color:var(--food)}.ico.bas{background:var(--bas-soft);color:var(--bas)}.ico.mov{background:var(--act-soft);color:var(--act)}.ico.bad{background:var(--bad-soft);color:var(--bad)}
+/* formularios */
+textarea,input,select{font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:11px 13px;width:100%}
+input::placeholder,textarea::placeholder{color:var(--mute);font-weight:500;opacity:.8}
+textarea{min-height:110px;resize:vertical;line-height:1.45}
+textarea:focus,input:focus,select:focus{outline:0;border-color:var(--pri);background:var(--bg)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+label{display:block;font-size:15px;color:var(--mute);font-weight:700}
+label input,label select,label textarea{margin-top:5px}
+.hint{font-size:15px;color:var(--mute);margin:6px 0 0;font-weight:500}
+/* botones: verde = guardar/avanzar, morado = insulina, rojo solo para borrar */
+button,.btn{font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:10px 18px;border-radius:14px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,filter .15s}
+button:active,.btn:active{transform:scale(.97)}
+button svg,.btn svg{width:20px;height:20px;flex:none}
+button.pri,button.blue{background:var(--pri);color:var(--pri-ink);box-shadow:0 4px 12px color-mix(in srgb,var(--pri) 30%,transparent)}
+button.ins{background:var(--ins);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--ins) 30%,transparent)}
+button.ghost{background:transparent;color:var(--pri);padding-inline:10px}
+button.danger{background:var(--bad-soft);color:var(--bad)}
+button:disabled{opacity:.5;cursor:default;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.now .g{grid-column:1/-1}}
-label{display:block;font-size:14px;color:var(--mute);font-weight:600}
-label input,label select,label textarea{margin-top:4px}
-.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.tabs a{color:var(--mute);text-decoration:none;text-align:center;padding:10px 4px 12px;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+/* botones grandes de Hoy */
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.act{flex-direction:column;min-height:88px;border-radius:18px;font-size:15px;gap:6px;line-height:1.15;text-align:center}
+.act svg{width:28px;height:28px}
+.act.photo{background:var(--food-soft);color:var(--food)}
+.act.mic{background:var(--pri-soft);color:var(--pri)}
+.act.mic.on{background:var(--bad);color:#fff}
+.act.pri{background:var(--pri);color:var(--pri-ink)}
+/* barra de pestañas */
+.tabs{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 8px 30px rgb(16 48 44/.16);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:5}
+.tabs a{color:var(--mute);text-decoration:none;text-align:center;padding:7px 2px 6px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px}
 .tabs a svg{width:24px;height:24px}
-.tabs a.on{color:var(--acc)}
+.tabs a.on{color:var(--pri);background:var(--pri-soft)}
 section[data-v]{display:none}section[data-v].on{display:block}
-.ev{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+/* lista de registros */
+.ev{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
 .ev:first-child{border-top:0}
-.ev .t{font-weight:800;font-variant-numeric:tabular-nums}
-.ev .k{font-size:13px;color:var(--mute);font-weight:600}
-.ev button{min-height:36px;padding:4px 10px;font-size:14px}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line);margin-right:4px}
-.edit{background:var(--soft);border:0;border-radius:12px;padding:12px;margin:10px 0}
+.ev .ico{width:40px;height:40px}
+.ev .t{font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.ev .k{font-size:14px;color:var(--mute);font-weight:700}
+.ev .v{font-weight:800;font-size:17px}
+.ev .btns{display:flex;gap:2px}
+.ev .btns button{min-height:40px;width:40px;padding:0;background:transparent;color:var(--mute);border-radius:12px}
+.ev .btns button[data-del]:hover{color:var(--bad)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--soft);margin-right:4px}
+.edit{background:var(--soft);border:0;border-radius:16px;padding:14px;margin:10px 0}
+.edit input,.edit select{background:var(--bg)}
 .edit .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.dose{font-size:64px;font-weight:800;line-height:1;color:var(--acc)}
+/* dosis */
+#dRes{background:linear-gradient(160deg,var(--ins-soft),var(--bg) 70%)}
+.dose{font-size:72px;font-weight:900;line-height:1;color:var(--ins);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .steps{margin:12px 0 0;padding:0;list-style:none}
-.steps li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
-.steps li span:last-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.alert{border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:600}
-.alert.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.alert.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.alert.info{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
-.kpis div{background:var(--soft);border-radius:12px;padding:10px 12px}
-.kpis b{display:block;font-size:26px;font-weight:800}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
-.bar i{display:block;height:100%}
-#thumb{max-width:120px;max-height:120px;border-radius:10px;display:none}
-.out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;margin-top:10px}
-.foot{font-size:13px;color:var(--mute);text-align:center;margin:24px 0 8px}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.steps li span:last-child{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alert{border-radius:14px;padding:11px 14px;margin:8px 0;font-weight:700;font-size:15px}
+.alert.bad{background:var(--bad-soft);color:var(--bad)}
+.alert.warn{background:var(--food-soft);color:var(--warn)}
+.alert.info{background:var(--pri-soft);color:light-dark(#0b6b5f,var(--pri))}
+/* historial */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.kpis div:first-child{background:var(--act-soft)}
+.kpis b{display:block;font-size:28px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;gap:2px}
+.bar i{display:block;height:100%;border-radius:99px}
+.day-h::first-letter{text-transform:uppercase}
+#thumb{max-width:120px;max-height:120px;border-radius:14px;display:none}
+.out{white-space:pre-wrap;background:var(--soft);border-radius:16px;padding:14px;margin-top:12px;line-height:1.55}
+.foot{font-size:14px;color:var(--mute);text-align:center;margin:24px 0 8px}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}button,.btn{transition:none}}
 .hidden{display:none!important}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips button{min-height:40px;padding:6px 12px;border-radius:99px;font-size:14px;background:var(--soft);border-color:var(--line)}
-.chips button small{color:var(--mute);font-weight:600;margin-left:4px}
-.act.mic.on{background:var(--bad);color:#fff}
-.sw{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:600;margin-top:8px}
-.sw input{width:22px;height:22px;margin:0;flex:none}
+.chips button{min-height:42px;padding:6px 14px;border-radius:99px;font-size:15px;background:var(--food-soft);color:var(--ink)}
+.chips button small{color:var(--food);font-weight:800;margin-left:2px}
+/* interruptores tipo iPhone */
+.sw{display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--ink);font-weight:700;font-size:16px;padding:10px 0;border-top:1px solid var(--line)}
+.sw input{order:2;appearance:none;-webkit-appearance:none;width:50px;height:30px;margin:0;flex:none;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;padding:0;border:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .2s}
+.sw input:checked{background:var(--pri)}
+.sw input:checked::after{transform:translateX(20px)}
+input[type=checkbox]{accent-color:var(--pri)}
+/* pantalla de entrada */
+#login{background:linear-gradient(160deg,var(--hero1),var(--hero2))!important}
+#login input{background:#ffffffee;color:#17302d}
+#login button:not(.pri){background:#ffffff26;color:#fff}
+#login button.pri{background:#fff;color:var(--hero1)}
 </style>
 </head>
 <body>
@@ -111,7 +175,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
   </form>
 </div>
 <header class="hero"><div class="in">
-  <div class="brand"><span>Glucosa D</span><button id="sync" type="button" class="lbl" style="background:none;border:0;color:#fff;min-height:32px;padding:0;font-weight:600">Conectando…</button></div>
+  <div class="brand"><span class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></i>Glucosa D</span><button id="sync" type="button" class="lbl" style="background:none;border:0;color:#fff;min-height:32px;padding:0;font-weight:600">Conectando…</button></div>
   <div class="now">
     <div class="g"><div class="lbl">Última glucosa</div><div class="big"><span id="nowG">--</span><small>mg/dL</small> <span id="nowT"></span></div><div class="lbl" id="nowAgo">Sin lecturas hoy</div><span class="pill hidden" id="nowSt"></span></div>
     <div class="stat"><span class="lbl">Insulina activa</span><b id="nowIob">0 u</b></div>
@@ -124,15 +188,15 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <!-- HOY -->
 <section data-v="hoy">
   <div id="cola" class="alert warn hidden"></div>
-  <div id="basalBox" class="card hidden"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Basal de hoy</h3><p class="hint" id="basalTxt" style="margin:2px 0 0"></p></div><button id="basalOk" class="pri" type="button">Apuntar</button></div></div>
+  <div id="basalBox" class="card hidden"><div class="row" style="justify-content:space-between"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div style="flex:1"><h3 style="margin:0">Basal de hoy</h3><p class="hint" id="basalTxt" style="margin:2px 0 0"></p></div><button id="basalOk" class="ins" type="button" style="background:var(--bas)">Apuntar</button></div></div>
   <div class="card">
-    <h2>Cuéntame qué ha pasado</h2>
+    <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></span><h2>Cuéntame qué ha pasado</h2></div>
     <textarea id="say" placeholder="Ej.: Me he pinchado 5 de NovoRapid y he comido lentejas con un trozo de pan. Estoy en 145 con flecha hacia arriba."></textarea>
     <p class="hint" id="sayHint">Para hablar, pulsa el micrófono del teclado del iPhone o usa Siri ("Oye Siri, apunta en Glucosa"). Puedes juntar varias cosas en un mensaje.</p>
     <div class="acts">
-      <label class="btn act" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
+      <label class="btn act photo" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
       <button id="mic" class="act mic hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hablar</span></button>
-      <button id="go" class="act pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>Interpretar</span></button>
+      <button id="go" class="act pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg><span>Interpretar</span></button>
     </div>
     <input id="photo" type="file" accept="image/*" class="hidden">
     <div class="row" style="margin-top:10px"><img id="thumb" alt="Foto de la comida"><button id="clearPhoto" class="hidden" type="button">Quitar foto</button></div>
@@ -141,13 +205,13 @@ section[data-v]{display:none}section[data-v].on{display:block}
   </div>
 
   <div class="card" id="favBox">
-    <h3>Lo de siempre</h3>
+    <div class="ttl"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><h3>Lo de siempre</h3></div>
     <p class="hint" style="margin-top:0">Un toque y queda apuntado a esta hora. Sale de lo que más come.</p>
     <div class="chips" id="favs"></div>
   </div>
 
   <div class="card">
-    <h3>Registro rápido</h3>
+    <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><h3>Registro rápido</h3></div>
     <div class="grid3">
       <label>Tipo<select id="qTipo">
         <option value="glucosa">Glucosa (mg/dL)</option>
@@ -159,11 +223,11 @@ section[data-v]{display:none}section[data-v].on{display:block}
       <label>Valor<input id="qVal" type="number" inputmode="decimal" step="any"></label>
       <label>Hora<input id="qHora" type="time"></label>
     </div>
-    <div class="row" style="margin-top:10px"><input id="qNota" placeholder="Nota (opcional)" style="flex:1"><button id="qAdd" class="blue" type="button">Añadir</button></div>
+    <div class="row" style="margin-top:10px"><input id="qNota" placeholder="Nota (opcional)" style="flex:1"><button id="qAdd" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Añadir</button></div>
   </div>
 
   <div class="card">
-    <h3>Hoy</h3>
+    <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>Hoy</h3></div>
     <div id="today"></div>
   </div>
 </section>
@@ -171,7 +235,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <!-- DOSIS -->
 <section data-v="dosis">
   <div class="card">
-    <h2>Calculadora de NovoRapid</h2>
+    <div class="ttl"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></svg></span><h2>Calculadora de NovoRapid</h2></div>
     <div id="noProfile" class="alert warn hidden">Rellena sus ratios y su factor de sensibilidad en Perfil y la calculadora hará la cuenta.</div>
     <div class="grid2">
       <label>Carbohidratos (g)<input id="dHc" type="number" inputmode="decimal" step="any"></label>
@@ -183,16 +247,16 @@ section[data-v]{display:none}section[data-v].on{display:block}
         <option value="desayuno">Desayuno</option><option value="comida">Comida</option><option value="merienda">Merienda</option><option value="cena">Cena</option><option value="correccion">Solo corrección</option>
       </select></label>
     </div>
-    <label style="margin-top:10px;display:flex;gap:8px;align-items:center;color:var(--ink)"><input id="dEj" type="checkbox" style="width:22px;height:22px;margin:0"> Va a hacer ejercicio en las próximas 2 horas</label>
+    <label class="sw" style="margin-top:12px"><input id="dEj" type="checkbox"> Va a hacer ejercicio en las próximas 2 horas</label>
   </div>
   <div class="card" id="dRes">
-    <div class="lbl" style="opacity:1;color:var(--mute)">Dosis orientativa</div>
+    <div class="lbl" style="opacity:1;color:var(--ins);font-weight:800">Dosis orientativa</div>
     <div class="dose"><span id="dOut">--</span> <span style="font-size:22px">u</span></div>
     <div id="dAlerts"></div>
     <ul class="steps" id="dSteps"></ul>
     <div class="row" style="margin-top:12px">
       <input id="dReal" type="number" inputmode="decimal" step="0.5" placeholder="Unidades que se pone" style="width:200px">
-      <button id="dSave" class="pri" type="button">Registrar dosis</button>
+      <button id="dSave" class="ins" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>Registrar dosis</button>
     </div>
       </div>
 </section>
@@ -200,16 +264,16 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <!-- HISTORIAL -->
 <section data-v="historial">
   <div class="card">
-    <div class="row" style="justify-content:space-between"><h2>Últimos días</h2>
+    <div class="row" style="justify-content:space-between"><div class="ttl" style="margin:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h2>Últimos días</h2></div>
       <select id="hDays" style="width:auto"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option></select></div>
     <div class="kpis" id="kpis"></div>
     <div class="lbl" style="opacity:1;color:var(--mute);margin-bottom:6px">Lecturas por rango</div>
     <div class="bar" id="tirBar"></div>
     <p class="hint" id="tirTxt"></p>
     <div class="row" style="margin-top:12px">
-      <button id="aBtn" class="pri" type="button">Buscar patrones</button>
-      <button id="cBtn" type="button">Copiar resumen</button>
-      <button id="bkBtn" type="button">Descargar copia de seguridad</button>
+      <button id="aBtn" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg>Buscar patrones</button>
+      <button id="cBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar resumen</span></button>
+      <button id="bkBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Descargar copia de seguridad</span></button>
     </div>
     <div id="aOut" class="out hidden"></div>
   </div>
@@ -219,7 +283,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <!-- PERFIL -->
 <section data-v="perfil">
   <div class="card">
-    <h2>Sus ratios</h2>
+    <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><h2>Sus ratios</h2></div>
     <p class="hint" style="margin-top:0">Sus números de siempre. Con ellos la calculadora hace la cuenta sola.</p>
     <h3 style="margin-top:12px">Ratio insulina/carbohidratos (g de HC por 1 u)</h3>
     <div class="grid2">
@@ -256,7 +320,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </div>
   </div>
   <div class="card">
-    <h2>Su día a día</h2>
+    <div class="ttl"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h2>Su día a día</h2></div>
     <p class="hint" style="margin-top:0">Esto lo lee el asistente para entenderla mejor al estimar comidas y buscar patrones.</p>
     <label>Insulina basal (nombre, dosis y hora)<input id="pBasal" placeholder="Ej.: Tresiba 14 u a las 22:00"></label>
     <div class="grid2" style="margin-top:10px">
@@ -266,10 +330,10 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <p class="hint">Con esto, en Hoy aparece "Apuntar basal" con un toque y te avisa si se te olvida.</p>
     <label style="margin-top:10px">Rutina habitual<textarea id="pRutina" placeholder="Horario de trabajo, días de deporte, a qué hora suele comer, cómo duerme…"></textarea></label>
     <label style="margin-top:10px">Comidas de siempre y sus carbohidratos<textarea id="pAlim" placeholder="Ej.: Mi tostada de siempre con tomate = 30 g. Café con leche = 6 g."></textarea></label>
-    <div class="row" style="margin-top:12px"><button id="pSave" class="pri" type="button">Guardar perfil</button><span id="pMsg" class="hint"></span></div>
+    <div class="row" style="margin-top:12px"><button id="pSave" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Guardar perfil</button><span id="pMsg" class="hint"></span></div>
   </div>
   <div class="card">
-    <h2>Avisos</h2>
+    <div class="ttl"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><h2>Avisos</h2></div>
     <p class="hint" style="margin-top:0">Notificaciones en este móvil. En iPhone hace falta tener la app añadida a la pantalla de inicio. No sustituyen a las alarmas de la app del Libre.</p>
     <p class="hint" id="pushEst"></p>
     <div class="row" style="margin-top:8px"><button id="pushOn" class="blue" type="button">Activar avisos en este móvil</button><button id="pushOff" type="button" class="hidden">Quitar de este móvil</button></div>
@@ -288,13 +352,13 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <p class="hint" id="avMsg">Los cambios se guardan solos.</p>
   </div>
   <div class="card">
-    <h2>Quién puede entrar</h2>
+    <div class="ttl"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h2>Quién puede entrar</h2></div>
     <p class="hint" style="margin-top:0" id="invList">…</p>
     <div class="row" style="margin-top:10px"><input id="invEmail" type="email" placeholder="email@ejemplo.com" style="flex:1"><button id="invGo" class="blue" type="button">Dar acceso</button></div>
     <p class="hint" id="invMsg"></p>
   </div>
   <div class="card">
-    <h2>Apuntar con Siri</h2>
+    <div class="ttl"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h2>Apuntar con Siri</h2></div>
     <p class="hint" style="margin-top:0">Para decir "Oye Siri, apunta en Glucosa" sin abrir la app. Crea tu clave y pégala en el atajo. Solo se enseña una vez; si creas otra, la anterior deja de funcionar.</p>
     <p class="hint" id="atEst"></p>
     <div class="row" style="margin-top:10px"><button id="atNew" class="blue" type="button">Crear clave del atajo</button><button id="atDel" type="button" class="hidden">Desactivar</button></div>
@@ -302,13 +366,13 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <div class="row hidden" id="atCopyRow" style="margin-top:8px"><button id="atCopyUrl" type="button">Copiar dirección</button><button id="atCopyKey" type="button">Copiar clave</button></div>
   </div>
 </section>
-<p class="foot">Datos guardados en vuestra base de datos privada. <button id="logout" type="button" style="min-height:32px;padding:2px 10px;font-size:13px">Cerrar sesión</button></p>
+<p class="foot">Datos guardados en vuestra base de datos privada. <button id="logout" type="button" class="ghost" style="min-height:36px;font-size:14px">Cerrar sesión</button></p>
 </main>
 
 <nav class="tabs">
-  <a href="#hoy" data-t="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Hoy</a>
-  <a href="#dosis" data-t="dosis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4M17 7l3-3M5 15l9-9 4 4-9 9H5z"/><path d="m3 21 2-2"/></svg>Dosis</a>
-  <a href="#historial" data-t="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Historial</a>
+  <a href="#hoy" data-t="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</a>
+  <a href="#dosis" data-t="dosis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>Dosis</a>
+  <a href="#historial" data-t="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Historial</a>
   <a href="#perfil" data-t="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
 </nav>
 
@@ -342,7 +406,7 @@ let libre=null;
 /* ---------- navegación ---------- */
 const views=['hoy','dosis','historial','perfil'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
-  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+  document.body.className='v-'+v;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===v));
   if(v==='dosis'){autoFranja();calc()} if(v==='historial')renderHist();}
 addEventListener('hashchange',route);
@@ -434,17 +498,18 @@ function evText(e){
     default:return {k:'Nota'+(e.cat?' · '+e.cat:''),v:e.texto||''};
   }
 }
+const IC={"glucosa": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/></svg>", "rapida": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m18 2 4 4\"/><path d=\"m17 7 3-3\"/><path d=\"M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5\"/><path d=\"m9 11 4 4\"/><path d=\"m5 19-3 3\"/><path d=\"m14 4 6 6\"/></svg>", "basal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "comida": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/></svg>", "hipo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/></svg>", "actividad": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>", "nota": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/></svg>", "pen": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/></svg>", "trash": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6\"/></svg>"};
 function evRow(e,del=true){const x=evText(e);
-  const col={glucosa:'var(--ok)',rapida:'var(--acc)',basal:'var(--blue)',comida:'var(--warn)',hipo:'var(--bad)'}[e.tipo]||'var(--mute)';
-  return '<div class="ev"><div class="t">'+hhmm(e.t)+'</div><div><div class="k"><i class="dot" style="background:'+col+'"></i>'+esc(x.k)+'</div><div>'+esc(x.v)+(e.nota?' <span class="hint">· '+esc(e.nota)+'</span>':'')+'</div></div>'+
-  (del?'<div class="row" style="gap:4px;justify-content:flex-end"><button type="button" data-ed="'+esc(e.id)+'">Editar</button><button type="button" data-del="'+esc(e.id)+'" aria-label="Borrar">Borrar</button></div>':'')+'</div>'+
+  const cls={glucosa:'',rapida:'ins',basal:'bas',comida:'food',hipo:'bad',actividad:'mov'}[e.tipo]??'';
+  return '<div class="ev"><span class="ico '+cls+'">'+(IC[e.tipo]||IC.nota)+'</span><div><div class="k"><span class="t">'+hhmm(e.t)+'</span> · '+esc(x.k)+'</div><div class="v">'+esc(x.v)+(e.nota?' <span class="hint">· '+esc(e.nota)+'</span>':'')+'</div></div>'+
+  (del?'<div class="btns"><button type="button" data-ed="'+esc(e.id)+'" aria-label="Editar">'+IC.pen+'</button><button type="button" data-del="'+esc(e.id)+'" aria-label="Borrar">'+IC.trash+'</button></div>':'')+'</div>'+
   (editing===e.id?editForm(e):'')}
 
 /* ---------- cabecera + hoy ---------- */
 function renderNow(){
   const g=lastGlu();
   if(g){const lo=num(prof.lo)||70,hi=num(prof.hi)||180,c=g.v<lo?'lo':g.v>hi?'hi':'ok';$('nowG').parentElement.className='big '+c;
-    $('nowSt').classList.remove('hidden');$('nowSt').textContent={lo:'Baja',ok:'En rango',hi:'Alta'}[c];$('nowG').textContent=fmt(g.v,0);$('nowT').textContent=g.tr?TR[g.tr]:'';
+    $('nowSt').classList.remove('hidden');$('nowSt').className='pill '+c;$('nowSt').textContent={lo:'Baja',ok:'En rango',hi:'Alta'}[c];$('nowG').textContent=fmt(g.v,0);$('nowT').textContent=g.tr?TR[g.tr]:'';
     const m=Math.round((Date.now()-g.t)/60000);$('nowAgo').textContent=(m<60?'hace '+m+' min':'a las '+hhmm(g.t))+(g.man?' · apuntada':' · sensor');}
   $('nowIob').textContent=fmt(iob())+' u';
   const t0=new Date();t0.setHours(0,0,0,0);
@@ -459,16 +524,16 @@ function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=120;
   const pts=glucoseSince(t0);const sen=pts.filter(p=>!p.man),man=pts.filter(p=>p.man);
   const lo=num(prof.lo)||70,hi=num(prof.hi)||180;const ymax=Math.max(300,...pts.map(p=>p.v+20));
   const X=t=>(t-t0)/(t1-t0)*w,Y=v=>h-14-(v/ymax)*(h-20);
-  let s='<rect x="0" y="'+Y(hi)+'" width="'+w+'" height="'+(Y(lo)-Y(hi))+'" fill="#4fd197" opacity=".18"/>';
+  let s='<rect x="0" y="'+Y(hi)+'" width="'+w+'" height="'+(Y(lo)-Y(hi))+'" fill="#fff" opacity=".16"/>';
   s+='<text x="4" y="'+(Y(hi)-4)+'" fill="#fff" opacity=".6" font-size="11">'+hi+'</text><text x="4" y="'+(Y(lo)+12)+'" fill="#fff" opacity=".6" font-size="11">'+lo+'</text>';
   for(let k=1;k<=4;k++){const tt=new Date(t0);tt.setMinutes(0,0,0);tt.setHours(tt.getHours()+k*6);if(+tt<t1)s+='<text x="'+X(+tt)+'" y="'+(h-1)+'" fill="#fff" opacity=".5" font-size="11" text-anchor="middle">'+pad(tt.getHours())+':00</text>'}
   s+='<line x1="'+X(Date.now())+'" x2="'+X(Date.now())+'" y1="0" y2="'+(h-14)+'" stroke="#fff" opacity=".25"/>';
   if(sen.length>1){let d='',prev=null;for(const p of sen){d+=(prev&&p.t-prev<40*60e3?'L':'M')+X(p.t).toFixed(1)+','+Y(p.v).toFixed(1);prev=p.t}
     s+='<path fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" d="'+d+'"/>'}
-  const last=sen[sen.length-1];if(last){const c=last.v<lo?'#ff7b7b':last.v>hi?'#fbbf24':'#4fd197';s+='<circle cx="'+X(last.t)+'" cy="'+Y(last.v)+'" r="5" fill="'+c+'"/>'}
-  for(const p of man){const c=p.v<lo?'#ff7b7b':p.v>hi?'#fbbf24':'#4fd197';s+='<circle cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="4.5" fill="none" stroke="'+c+'" stroke-width="2"/>'}
-  for(const e of eventsSince(t0).filter(e=>e.tipo==='rapida'))s+='<rect x="'+(X(e.t)-2)+'" y="'+(h-24)+'" width="4" height="10" fill="#ff5a4e"/>';
-  for(const e of eventsSince(t0).filter(e=>e.tipo==='comida'))s+='<circle cx="'+X(e.t)+'" cy="'+(h-19)+'" r="4" fill="#fbbf24"/>';
+  const last=sen[sen.length-1];if(last){const c=last.v<lo?'#ff9aa6':last.v>hi?'#ffd166':'#fff';s+='<circle cx="'+X(last.t)+'" cy="'+Y(last.v)+'" r="5" fill="'+c+'"/>'}
+  for(const p of man){const c=p.v<lo?'#ff9aa6':p.v>hi?'#ffd166':'#fff';s+='<circle cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="4.5" fill="none" stroke="'+c+'" stroke-width="2"/>'}
+  for(const e of eventsSince(t0).filter(e=>e.tipo==='rapida'))s+='<rect x="'+(X(e.t)-2)+'" y="'+(h-24)+'" width="4" height="10" fill="#e4ddff"/>';
+  for(const e of eventsSince(t0).filter(e=>e.tipo==='comida'))s+='<circle cx="'+X(e.t)+'" cy="'+(h-19)+'" r="4" fill="#ffd166"/>';
   if(!pts.length)s+='<text x="'+w/2+'" y="'+h/2+'" fill="#fff" opacity=".55" text-anchor="middle" font-size="13">Aquí verás la curva de las últimas 24 horas</text>';
   svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=s}
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
@@ -666,12 +731,12 @@ function renderHist(){const s=stats(+$('hDays').value);const pct=x=>s.gl.length?
   $('kpis').innerHTML=[['Tiempo en rango',pct(s.inr),s.useSensor?'según el sensor':s.gl.length+' lecturas apuntadas'],['Glucosa media',s.avg==null?'--':fmt(s.avg,0),'mg/dL'],
     ['GMI (HbA1c estimada)',s.gmi==null?'--':fmt(s.gmi,1)+' %',s.cv==null?'':'variabilidad '+fmt(s.cv,0)+' %'],['HC al día',fmt(s.hc,0)+' g','días con datos: '+s.nd],['NovoRapid al día',fmt(s.rap)+' u',''],['Bajadas',s.hipos,s.useSensor?'episodios bajo '+s.lo:'lecturas bajas + hipos']]
     .map(([a,b,c])=>'<div><span class="lbl" style="opacity:1;color:var(--mute)">'+esc(a)+'</span><b>'+esc(b)+'</b><span class="hint">'+esc(c)+'</span></div>').join('');
-  const t=s.gl.length||1;$('tirBar').innerHTML='<i style="width:'+s.below/t*100+'%;background:var(--bad)"></i><i style="width:'+s.inr/t*100+'%;background:var(--ok)"></i><i style="width:'+s.above/t*100+'%;background:var(--warn)"></i>';
+  const t=s.gl.length||1;$('tirBar').innerHTML='<i style="width:'+s.below/t*100+'%;background:var(--bad)"></i><i style="width:'+s.inr/t*100+'%;background:var(--ok)"></i><i style="width:'+s.above/t*100+'%;background:var(--food)"></i>';
   $('tirTxt').textContent=s.gl.length?`Bajo ${s.lo}: ${pct(s.below)} · En rango: ${pct(s.inr)} · Sobre ${s.hi}: ${pct(s.above)}`:'Aún no hay lecturas en este periodo.';
   const n=+$('hDays').value;const byDay={};for(const e of events){const k=dkey(new Date(e.t));(byDay[k]=byDay[k]||[]).push(e)}
   const keys=Object.keys(byDay).sort().reverse().slice(0,n);
   $('days').innerHTML=keys.map(k=>{const ev=byDay[k].slice().reverse();const d=new Date(k+'T12:00:00');
-    return '<div class="card"><h3>'+esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+'</h3>'+ev.map(e=>evRow(e)).join('')+'</div>'}).join('')||'<p class="hint">Sin registros todavía.</p>'}
+    return '<div class="card"><h3 class="day-h">'+esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+'</h3>'+ev.map(e=>evRow(e)).join('')+'</div>'}).join('')||'<p class="hint">Sin registros todavía.</p>'}
 $('hDays').addEventListener('change',async()=>{renderHist();await loadSensor().catch(()=>{});renderHist()});
 function hourly(n){const since=Date.now()-n*864e5;const b=Array.from({length:24},()=>[]);for(const s of sensor)if(s.t>=since)b[new Date(s.t).getHours()].push(s.v);
   return b.map((a,h)=>a.length?`${pad(h)}h: media ${Math.round(a.reduce((x,y)=>x+y,0)/a.length)}, mín ${Math.min(...a)}, máx ${Math.max(...a)}`:null).filter(Boolean).join('\n')}
@@ -682,8 +747,8 @@ function plain(n){const s=stats(n);let out=`Resumen de ${n} días (hasta ${new D
   `Glucosa media: ${s.avg==null?'--':Math.round(s.avg)} mg/dL. GMI: ${s.gmi==null?'--':s.gmi.toFixed(1)} %. CV: ${s.cv==null?'--':Math.round(s.cv)} %.\n`+
   `Carbohidratos medios/día: ${Math.round(s.hc)} g. NovoRapid medio/día: ${fmt(s.rap)} u. Basal: ${prof.basal||'no indicada'}.\n\nRegistro:\n`;
   for(const e of s.ev){const x=evText(e);out+=`${dkey(new Date(e.t))} ${hhmm(e.t)} ${x.k}: ${x.v}${e.nota?' ('+e.nota+')':''}\n`}return out}
-$('cBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain(+$('hDays').value));$('cBtn').textContent='Copiado'}catch{$('aOut').classList.remove('hidden');$('aOut').textContent=plain(+$('hDays').value)}
-  setTimeout(()=>$('cBtn').textContent='Copiar resumen',2000)});
+$('cBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain(+$('hDays').value));$('cBtn').lastChild.textContent='Copiado'}catch{$('aOut').classList.remove('hidden');$('aOut').textContent=plain(+$('hDays').value)}
+  setTimeout(()=>$('cBtn').lastChild.textContent='Copiar resumen',2000)});
 $('aBtn').addEventListener('click',async()=>{const o=$('aOut');o.classList.remove('hidden');
   const n=+$('hDays').value;if(stats(n).ev.length<5&&sensor.length<200){o.textContent='Hacen falta más datos para buscar patrones. Sigue apuntando unos días.';return}
   o.textContent='Analizando…';$('aBtn').disabled=true;
@@ -787,13 +852,13 @@ $('review').addEventListener('click',e=>{if(e.target.id==='favDose'){$('review')
       try{rec.start()}catch{rec=null;$('mic').classList.remove('on');lbl.textContent='Hablar'}});}}
 
 /* ---------- copia de seguridad ---------- */
-$('bkBtn').addEventListener('click',async()=>{const b=$('bkBtn');b.disabled=true;b.textContent='Preparando…';
+$('bkBtn').addEventListener('click',async()=>{const b=$('bkBtn');b.disabled=true;b.lastChild.textContent='Preparando…';
   try{const all=async(tabla,cols)=>{let out=[];for(let p=0;p<200;p++){const {data,error}=await sb.from(tabla).select(cols).order('t').range(p*1000,p*1000+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break}return out};
     const [ev,lec]=await Promise.all([all('eventos','id,t,tipo,datos'),all('lecturas','t,v,tr')]);
     const blob=new Blob([JSON.stringify({app:'Glucosa D',fecha:new Date().toISOString(),perfil:prof,eventos:ev,lecturas:lec})],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='glucosa-d-copia-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),5000);b.textContent='Descargada'}
-  catch{b.textContent='No se pudo'}finally{b.disabled=false;setTimeout(()=>b.textContent='Descargar copia de seguridad',2500)}});
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);b.lastChild.textContent='Descargada'}
+  catch{b.lastChild.textContent='No se pudo'}finally{b.disabled=false;setTimeout(()=>b.lastChild.textContent='Descargar copia de seguridad',2500)}});
 
 /* ---------- notificaciones ---------- */
 const b64ToU8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const r=atob(s+'='.repeat((4-s.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
