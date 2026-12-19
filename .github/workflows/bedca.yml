@@ -1,0 +1,24 @@
+# Descarga la tabla de alimentos de BEDCA y la guarda en la rama (docs/alimentos.js y supabase/functions/_shared/alimentos.ts).
+# Se lanza a mano desde la pestaña Actions o al cambiar el script.
+name: Tabla BEDCA
+on:
+  workflow_dispatch:
+  push:
+    paths: ["herramientas/bedca.py", ".github/workflows/bedca.yml"]
+permissions:
+  contents: write
+jobs:
+  tabla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 herramientas/bedca.py
+      - name: Guardar la tabla
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/alimentos.js supabase/functions/_shared/alimentos.ts herramientas/bedca-completa.json
+          git diff --cached --quiet || (git commit -m "Tabla BEDCA descargada" && git push)

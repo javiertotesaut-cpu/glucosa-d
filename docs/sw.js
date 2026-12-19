@@ -1,4 +1,4 @@
-// Glucosa D: avisos (web push) y funcionamiento básico sin cobertura.
+// Sintonía: avisos (web push) y funcionamiento básico sin cobertura.
 // Estrategia "primero la red": siempre se usa la versión nueva si hay conexión; la copia guardada solo si no la hay.
 const CACHE = 'glucosa-d-v1';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
@@ -21,7 +21,7 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Glucosa D', {
+  e.waitUntil(self.registration.showNotification(d.title || 'Sintonía', {
     body: d.body || '', tag: d.tag || 'glucosa', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './#hoy' },
   }));
 });
