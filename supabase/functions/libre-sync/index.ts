@@ -4,6 +4,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { comprobarAvisos } from "../_shared/avisos.ts";
 import { resumenSemanal } from "../_shared/resumen.ts";
+import { revisarPatrones } from "../_shared/patrones_bd.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -158,6 +159,10 @@ Deno.serve(async (req) => {
   if (!okCron && cuerpo?.resumen === true) {
     try { return json(await resumenSemanal(admin, { forzar: true })); } catch (err) { return json({ error: String((err as Error)?.message ?? err) }, 500); }
   }
+  // Y buscar patrones en el momento (sin aviso: ella ya los está mirando)
+  if (!okCron && cuerpo?.patrones === true) {
+    try { return json(await revisarPatrones(admin, { forzar: true })); } catch (err) { return json({ error: String((err as Error)?.message ?? err) }, 500); }
+  }
   let res: Response;
   try {
     res = json(await sync(!okCron));
@@ -171,7 +176,9 @@ Deno.serve(async (req) => {
   // Domingo por la tarde: resumen de la semana (solo una vez por semana)
   // (en segundo plano: pedir el texto a Claude tarda más que la espera del cron)
   if (okCron) {
-    const tarea = resumenSemanal(admin).catch((err) => console.error("resumen", err));
+    // Patrones cada 3 horas (y el aviso si hay uno nuevo), antes del resumen para que el domingo salgan al día
+    const tarea = revisarPatrones(admin).catch((err) => console.error("patrones", err))
+      .then(() => resumenSemanal(admin)).catch((err) => console.error("resumen", err));
     // deno-lint-ignore no-explicit-any
     const rt = (globalThis as any).EdgeRuntime;
     if (rt?.waitUntil) rt.waitUntil(tarea); else await tarea;
