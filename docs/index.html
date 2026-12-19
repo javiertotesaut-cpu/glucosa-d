@@ -710,8 +710,8 @@ $('dSave').addEventListener('click',async()=>{const u=num($('dReal').value);if(u
   const g=num($('dG').value);const lg=lastGlu();
   if(g!=null&&!(lg&&lg.v===g&&Date.now()-lg.t<20*60e3))ev.push({id:uid(),t:Date.now(),tipo:'glucosa',v:g,tr:$('dTr').value||null,origen:'calculadora'});
   $('dSave').disabled=true;
-  if(await addEvents(ev)){$('dSave').textContent='Registrada';['dHc','dG','dReal'].forEach(i=>{$(i).value='';delete $(i).dataset.touched});$('dTr').value='';$('dEj').checked=false;delete $('dEj').dataset.touched;delete $('dFr').dataset.touched;
-    setTimeout(()=>{$('dSave').textContent='Registrar dosis';$('dSave').disabled=false;location.hash='#hoy'},1200)}else $('dSave').disabled=false});
+  if(await addEvents(ev)){$('dSave').lastChild.textContent='Registrada';['dHc','dG','dReal'].forEach(i=>{$(i).value='';delete $(i).dataset.touched});$('dTr').value='';$('dEj').checked=false;delete $('dEj').dataset.touched;delete $('dFr').dataset.touched;
+    setTimeout(()=>{$('dSave').lastChild.textContent='Registrar dosis';$('dSave').disabled=false;location.hash='#hoy'},1200)}else $('dSave').disabled=false});
 
 /* ---------- historial ---------- */
 function stats(n){const since=new Date();since.setHours(0,0,0,0);since.setDate(since.getDate()-n+1);
