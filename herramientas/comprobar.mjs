@@ -1,0 +1,25 @@
+// Comprobaciones antes de publicar Sintonía (las lanza GitHub en cada cambio: .github/workflows/comprobar.yml).
+// Uso: node herramientas/comprobar.mjs
+import { readFileSync } from "node:fs";
+
+const html = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
+const fallos = [];
+
+// 1. Registro rápido sin Glucosa: la glucosa llega sola del sensor (lo pidieron Javier y Valentina el 19 dic).
+const bloque = (ini, fin) => { const i = html.indexOf(ini); return i < 0 ? "" : html.slice(i, html.indexOf(fin, i) + fin.length); };
+const botones = bloque('<div class="qtipos"', "</div>");
+const selector = bloque('<select id="qTipo"', "</select>");
+const qu = (html.match(/const QU=\{[^}]*\}/) || [""])[0];
+if (!botones) fallos.push("No encuentro los botones del Registro rápido.");
+if (/data-q="glucosa"/.test(botones) || />\s*Glucosa\s*</i.test(botones)) fallos.push("Ha vuelto el botón de Glucosa al Registro rápido.");
+if (/value="glucosa"/.test(selector)) fallos.push("Ha vuelto la opción de Glucosa al selector del Registro rápido.");
+if (/glucosa\s*:/.test(qu)) fallos.push("Ha vuelto Glucosa a las unidades del Registro rápido.");
+if (!/data-q="rapida"/.test(botones.slice(0, botones.indexOf("</button>") + 9))) fallos.push("NovoRapid tiene que ser la primera opción del Registro rápido.");
+
+// 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
+for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
+  try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }
+}
+
+if (fallos.length) { console.error("✗ " + fallos.join("\n✗ ")); process.exit(1); }
+console.log("✓ Todo en orden: Registro rápido sin Glucosa, NovoRapid primero y el código de la página se lee bien.");

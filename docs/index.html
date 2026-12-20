@@ -427,6 +427,7 @@ input[type=checkbox]{accent-color:var(--pri)}
 
   <div class="card">
     <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><h3>Registro rápido</h3></div>
+    <!-- Registro rápido: SIN Glucosa (la glucosa llega sola del sensor; lo pidieron Javier y Valentina el 19 dic). herramientas/comprobar.mjs lo vigila. -->
     <div class="qtipos" role="group" aria-label="Qué apuntar">
       <button type="button" data-q="rapida"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>NovoRapid</button>
       <button type="button" data-q="basal"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Basal</button>
@@ -620,7 +621,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div class="row hidden" id="atCopyRow" style="margin-top:8px"><button id="atCopyUrl" type="button">Copiar dirección</button><button id="atCopyKey" type="button">Copiar clave</button></div>
   </div>
 </section>
-<p class="foot">Datos guardados en vuestra base de datos privada. <button id="logout" type="button" class="ghost" style="min-height:36px;font-size:14px">Cerrar sesión</button></p>
+<p class="foot">Datos guardados en vuestra base de datos privada. <span id="ver" class="hint" style="display:block;margin:4px 0"></span><button id="logout" type="button" class="ghost" style="min-height:36px;font-size:14px">Cerrar sesión</button></p>
 </main>
 
 <div id="scan" class="hidden" role="dialog" aria-modal="true" aria-label="Escanear código de barras">
@@ -1809,6 +1810,7 @@ $('sonido').checked=sonidoOn();
 $('sonido').addEventListener('change',()=>{localStorage.setItem(SK,$('sonido').checked?'1':'0');if($('sonido').checked)audio()});
 $('sonidoPrueba').addEventListener('click',()=>pitido('bajo'));
 $('pushBajas').addEventListener('change',async()=>{const s=await pushSub();if(s){await sb.rpc('guardar_push',{p_sub:s.toJSON(),p_solo_bajas:$('pushBajas').checked});pushEstado()}});
+{const d=new Date(document.lastModified);if(!isNaN(d))$('ver').textContent='Versión del '+d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 ['aBajo','aPrev','aAlto','aAltoU','aAltoM','aComida','aSensor','aBasal','aResumen','aPatrones'].forEach(i=>$(i).addEventListener('change',()=>$('pSave').click()));
 

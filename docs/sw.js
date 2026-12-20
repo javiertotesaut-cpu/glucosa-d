@@ -12,7 +12,9 @@ self.addEventListener('fetch', (e) => {
   const propio = url.origin === location.origin;
   const libreria = url.hostname === 'cdn.jsdelivr.net' || url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com');
   if (!propio && !libreria) return; // los datos de Supabase nunca se guardan aquí
-  e.respondWith(fetch(req).then((res) => {
+  // La página siempre se pide al servidor sin copia intermedia, para que el móvil no se quede con una versión vieja.
+  const pedir = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req);
+  e.respondWith(pedir.then((res) => {
     if (res && (res.ok || res.type === 'opaque')) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); }
     return res;
   }).catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./') : undefined))));
