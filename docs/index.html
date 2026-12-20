@@ -1270,11 +1270,13 @@ function prever(o={}){
   const vS=o.v!==undefined?o.v:(o.soloSensor||gt===sensor[sensor.length-1]?.t)?velSensor(gt):null,vObs=vS??(tr?VEL[tr]:null);
   const extra=vObs==null?0:Math.max(-4,Math.min(4,vObs-ef(real,gt+5*60e3)/5)); // lo que el sensor marca y la cuenta no explica
   const mom=t=>{const m=Math.max(0,Math.min(30,(t-gt)/60e3));return extra*(m-m*m/60)};
-  const val=t=>Math.max(39,Math.min(400,g0+ef(todo,t)+mom(t)));
+  const raw=t=>g0+ef(todo,t)+mom(t),val=t=>Math.max(39,Math.min(400,raw(t)));
   const pts=[];for(let m=0;m<=PV_MIN;m+=PV_PASO){const t=at+m*60e3;pts.push({t,v:val(t)})}
   const tEnd=Math.max(at,...todo.map(c=>c.t+c.d));
   const lo=num(prof.lo)||70,baja=pts.find(p=>p.v<lo);
-  return {pts,g0,gt,at,h:[60,120,180].map(m=>pts[m/PV_PASO].v),fin:{t:tEnd,v:val(tEnd)},bajaEn:baja?baja.t:null,sinRatio}}
+  return {pts,g0,gt,at,h:[60,120,180].map(m=>pts[m/PV_PASO].v),fin:{t:tEnd,v:val(tEnd)},bajaEn:baja?baja.t:null,sinRatio,finReal:raw(tEnd),minReal:Math.min(raw(tEnd),...pts.map(p=>raw(p.t)))}}
+/** Hidratos para no bajar del rango (quedar unos 15 por encima del mínimo previsto), con el ratio de ahora */
+function hidratosParaNoBajar(p){const isf=num(prof.isf),r=num(prof.ratios?.[franjaAt(new Date())]),lo=num(prof.lo)||70;if(!isf||!r)return null;return Math.max(10,Math.ceil((lo+15-p.minReal)/(isf/r)/5)*5)}
 /** Cuánto se ha desviado esta previsión en sus últimos 14 días (error medio a 1, 2 y 3 h) */
 let margenC=null;
 function margen(){const key=sensor.length+'|'+events.length+'|'+prof.isf+'|'+prof.dia+'|'+prof.abs+'|'+JSON.stringify(prof.ratios||{});
@@ -1289,9 +1291,9 @@ const r5=v=>Math.round(v/5)*5;
 /** filas: [[texto, previsión], ...] */
 function prevTabla(filas,nota=true){const f=filas.filter(x=>x[1]);if(!f.length)return '';const at=f[0][1].at,lo=num(prof.lo)||70,hi=num(prof.hi)||180;
   let h='<div class="pv"><span></span>'+[1,2,3].map(n=>'<span class="h">'+n+' h<small>'+hhmm(at+n*36e5)+'</small></span>').join('');
-  for(const [t,p] of f)h+='<span class="r">'+esc(t)+'</span>'+p.h.map(v=>'<b class="pv-'+gState(v,lo,hi)+'">'+r5(v)+'</b>').join('');
+  for(const [t,p] of f)h+='<span class="r">'+esc(t)+'</span>'+p.h.map(v=>'<b class="pv-'+gState(v,lo,hi)+'">'+(v<=39?'&lt;40':v>=400?'&gt;400':r5(v))+'</b>').join('');
   h+='</div>';const u=f[f.length-1][1],A=[];
-  if(u.bajaEn)A.push(['bad',(f.length>1?f[f.length-1][0]+': l':'L')+'a previsión baja de '+lo+' hacia las '+hhmm(u.bajaEn)+'.']);
+  if(u.bajaEn){const hg=hidratosParaNoBajar(u);A.push(['bad',(f.length>1?f[f.length-1][0]+': l':'L')+'a previsión baja de '+lo+' hacia las '+hhmm(u.bajaEn)+'.'+(hg&&f.length===1?' Para evitarlo, unos '+hg+' g de hidratos.':'')])}
   if(f.length>1&&u.fin.t>at+36e5)A.push(['info',f[f.length-1][0]+', cuando termine de actuar todo (hacia las '+hhmm(u.fin.t)+') estaría en unos '+r5(u.fin.v)+' mg/dL.']);
   h+=A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
   if(nota){const n=[],m=margen();
@@ -1306,24 +1308,28 @@ const gFresca=()=>{const g=lastGlu();return g&&Date.now()-g.t<20*60e3?g:null};
 const evDosis=u=>u>0?[{t:Date.now(),tipo:'rapida',u}]:[];
 
 /* ---------- Hoy: corrección y previsión ---------- */
-let prevU=null;
+let prevU=null,prevSug=null;
 function renderPrev(){const box=$('prevBox');const g=gFresca(),isf=num(prof.isf),hi=num(prof.hi)||180;
   if(!g){box.classList.add('hidden');return}box.classList.remove('hidden');
   if(!isf||!num(prof.obj)){$('prevCorr').innerHTML='';$('prevOut').innerHTML='<p class="hint" style="margin:0">Pon su factor de sensibilidad y su objetivo en Perfil y aquí verás la corrección y cómo irá en las próximas 3 horas.</p>';return}
   if(document.activeElement?.id==='prevU')return prevTab();
-  const alta=g.v>hi;$('prevTtl').textContent=alta?'Está alta: corrección y previsión':'Próximas 3 horas';
-  if(alta){const r=calcular({g:g.v,tr:g.tr,fr:'correccion',at:Date.now()});const iobv=iob();
-    const sub='Glucosa '+fmt(g.v,0)+(g.tr?' '+TR[g.tr]:'')+' a las '+hhmm(g.t)+' · contando la insulina activa ('+fmt(iobv)+' u) y la comida que aún sube';
+  // Se ofrece corregir si ya está alta o si la previsión va a pasar del rango y lo apuntado no basta (igual que el aviso "Va a subir")
+  const r=calcular({g:g.v,tr:g.tr,fr:'correccion',at:Date.now()}),pv0=prever();
+  const rapida60=events.some(e=>e.tipo==='rapida'&&e.t<=Date.now()&&Date.now()-e.t<60*60e3);
+  const subira=pv0&&!pv0.bajaEn&&!rapida60&&Math.max(...pv0.pts.map(p=>p.v))>hi+20&&r.total>=1;
+  const alta=g.v>hi||subira;$('prevTtl').textContent=g.v>hi?'Está alta: corrección y previsión':subira?'Va a subir: corrección y previsión':'Próximas 3 horas';
+  if(alta){const iobv=iob();
+    const sub='Glucosa '+fmt(g.v,0)+(g.tr?' '+TR[g.tr]:'')+' a las '+hhmm(g.t)+' · '+(iobv>0.05?'contando la insulina activa ('+fmt(iobv)+' u) y la comida que aún sube':'contando la comida que aún sube');
     let h='<div class="dosebox" style="margin-top:4px"><div class="dlbl">Corrección sugerida de NovoRapid</div>';
     if(r.total!=null){h+='<div class="dose" style="font-size:60px">'+fmt(r.total)+' <span style="font-size:20px">u</span></div><p class="hint" style="margin:2px 0 0">'+esc(sub)+'</p>';
 }
     h+=r.A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
-    if(r.total!=null){if(prevU==null)prevU=r.total;
+    if(r.total!=null){if(prevU==null||prevSug!==r.total)prevU=r.total;prevSug=r.total;
       h+='<details class="pvc"><summary>Ver la cuenta</summary><ul class="steps">'+r.S.map(([a,b])=>'<li><span>'+esc(a)+'</span><span>'+esc(b)+'</span></li>').join('')+'</ul></details>'+
       '<div class="row" style="margin-top:10px"><label style="flex:1;max-width:220px">Unidades que se pone<input id="prevU" type="number" inputmode="decimal" step="0.5" value="'+esc(prevU)+'"></label>'+
       '<button id="prevSave" type="button" class="ghost" style="align-self:flex-end">'+IC.rapida+'Apuntar dosis</button></div>'}
     h+='<div id="prevTab"></div></div>';$('prevCorr').innerHTML=h;$('prevOut').innerHTML=''}
-  else{prevU=null;$('prevCorr').innerHTML=''}
+  else{prevU=null;prevSug=null;$('prevCorr').innerHTML=''}
   prevTab()}
 function prevTab(){const sin=prever(),u=num($('prevU')?.value);const t=$('prevTab')||$('prevOut');
   if(!sin){t.innerHTML='';return}
@@ -1384,8 +1390,8 @@ function calcular({hc=0,g=null,tr='',fr,ej=false,ejTouched=false,at=Date.now()})
     // Solo corrección: se corrige hasta donde acabará según la previsión (ya cuenta la insulina activa y la comida que aún sube)
     const lg=lastGlu(),mismo=lg&&lg.v===g&&at-lg.t<20*60e3;
     const pv=fr==='correccion'&&g!=null?prever(mismo?{at}:{at,g0:g,tr:tr||null,gt:at,v:null}):null;
-    if(pv){S.push(['Previsión sin corregir: hacia las '+hhmm(pv.fin.t)+', cuando acabe de actuar todo',r5(pv.fin.v)+' mg/dL']);
-      corr=(pv.fin.v-obj)/isf;S.push(['Corrección: ('+r5(pv.fin.v)+' − '+obj+') ÷ '+isf,(corr>=0?'+':'')+fmt(corr,2)+' u']);corrNet=corr;
+    if(pv){S.push(['Previsión sin corregir: hacia las '+hhmm(pv.fin.t)+', cuando acabe de actuar todo',r5(pv.finReal)+' mg/dL']);
+      corr=(pv.finReal-obj)/isf;S.push(['Corrección: ('+r5(pv.finReal)+' − '+obj+') ÷ '+isf,(corr>=0?'+':'')+fmt(corr,2)+' u']);corrNet=corr;
       if(pv.bajaEn){corrNet=Math.min(corrNet,0);A.push(['bad','Sin ponerse nada, la previsión ya baja de '+lo+' hacia las '+hhmm(pv.bajaEn)+'. No se corrige.'])}
       else if(corr<=0)A.push(['info','La previsión ya acaba en unos '+r5(pv.fin.v)+' mg/dL contando la insulina activa: no hace falta corregir.'])}
     else if(g!=null){const ta=num(prof.trend?.[tr]);if(ta){gEf=g+ta;S.push(['Ajuste por flecha '+TR[tr],(ta>0?'+':'')+ta+' mg/dL'])}
