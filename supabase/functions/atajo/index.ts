@@ -9,6 +9,7 @@ import {
   actividadCerca, correccion, evAFila, fmt, franja, iob, LTR, madrid, madridAUtc, num, rowAEv, sha256, TRN, uid,
   type Ev, type Perfil,
 } from "../_shared/comun.ts";
+import { correccionPrevista, prever, r5 } from "../_shared/prevision.ts";
 import { alimentosPrompt, COMIDA_FMT, COMIDA_REGLAS, resolverItem } from "../_shared/comida.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
@@ -116,7 +117,7 @@ Deno.serve(async (req) => {
   const [{ data: pf }, { data: evs }, { data: lec }] = await Promise.all([
     admin.from("perfil").select("datos").eq("id", 1).maybeSingle(),
     admin.from("eventos").select("id,t,tipo,datos").gte("t", new Date(ahora - 864e5).toISOString()).lte("t", new Date(ahora + 864e5).toISOString()).order("t"),
-    admin.from("lecturas").select("t,v,tr").gte("t", new Date(ahora - 20 * 60e3).toISOString()).order("t", { ascending: false }).limit(1),
+    admin.from("lecturas").select("t,v,tr").gte("t", new Date(ahora - 20 * 60e3).toISOString()).order("t", { ascending: false }),
   ]);
   const prof: Perfil = { lo: 70, hi: 180, dia: 4, paso: 1, ...(pf?.datos ?? {}) };
   const previos: Ev[] = (evs ?? []).map(rowAEv);
@@ -212,6 +213,15 @@ ${COMIDA_REGLAS} Si falta un dato clave, pon una sola pregunta corta en "pregunt
     }
   } else if (dosisDicha) {
     partes.push(`Dosis de ${fmt(num(dosisDicha.u) ?? 0)} unidades apuntada.`);
+  } else if (g && g.v > (num(prof.hi) ?? 180)) {
+    // Alta y sin comida: corrección hasta donde acabará la previsión (la misma que en la app)
+    const L = (lec ?? []).map((r) => ({ t: new Date(r.t).getTime(), v: r.v as number, tr: LTR[r.tr as number] ?? null })).reverse();
+    if (gMsg) L.push({ t: ahora, v: g.v, tr: g.tr });
+    const pv = prever(todos, L, prof, ahora), c = pv ? correccionPrevista(pv, prof) : null;
+    if (!pv || !c) partes.push("Para decirte la corrección, rellena tu factor y tu objetivo en Perfil.");
+    else if (pv.bajaEn) partes.push(`Con la insulina activa, la previsión ya baja de ${lo} hacia las ${madrid(pv.bajaEn).hhmm}. No corrijas.`);
+    else if (c.u > 0) partes.push(`Contando la insulina activa y lo que has comido, acabarías en unos ${r5(Math.min(400, pv.finReal))}. Corrección: ${fmt(c.u)} unidades. Las ves en la app.`);
+    else partes.push(`Con la insulina activa ya acabarías en unos ${r5(pv.fin.v)}: no hace falta corregir.`);
   }
 
   const prevNueva = nuevos.find((e) => e.tipo === "actividad" && e.prevista);

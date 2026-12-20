@@ -3,7 +3,8 @@
 // (vapid_public, vapid_private, vapid_subject). Sin ellas no se envía nada.
 import webpush from "npm:web-push@3.6.7";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { correccion, fmt, hoyA, iob, LTR, madrid, num, rowAEv, TR, type Ev, type Perfil } from "./comun.ts";
+import { actividadCerca, fmt, hoyA, iob, LTR, madrid, num, rowAEv, TR, type Ev, type Perfil } from "./comun.ts";
+import { correccionPrevista, hidratosParaNoBajar, prever, r5 } from "./prevision.ts";
 
 let listo = false;
 async function claves(admin: SupabaseClient) {
@@ -39,7 +40,7 @@ export async function enviarPush(admin: SupabaseClient, a: { titulo: string; tex
 type Aviso = { tipo: string; titulo: string; texto: string; bajada?: boolean; espera: number; url?: string };
 
 // Ajustes por defecto (se pueden cambiar en Perfil → Avisos)
-const DEF = { activo: true, bajo: true, prevision: true, alto: true, altoUmbral: 200, altoMin: 60, sinComida: true, sinSensor: true, basal: true };
+const DEF = { activo: true, bajo: true, prevision: true, alto: true, altoUmbral: 200, altoMin: 60, sinComida: true, subida: true, sinSensor: true, basal: true };
 
 export async function comprobarAvisos(admin: SupabaseClient) {
   if (!(await claves(admin))) return { enviados: 0, motivo: "sin claves VAPID" };
@@ -66,6 +67,9 @@ export async function comprobarAvisos(admin: SupabaseClient) {
   const libre_ok = libre?.ultimo_ok ? new Date(libre.ultimo_ok).getTime() : 0;
   const avisos: Aviso[] = [];
   const flecha = (tr: string | null) => (tr ? " " + TR[tr] : "");
+  // Previsión de las próximas 3 h con lo apuntado (la misma que se ve en la app)
+  const pv = fresca ? prever(ev, L, prof, ahora) : null;
+  const ac = actividadCerca(ev, ahora), ejercicio = !!(ac.prevista || ac.hecha);
 
   // Pendiente (mg/dL por minuto) con las lecturas de los últimos 15 min
   let pendiente = 0;
@@ -83,6 +87,14 @@ export async function comprobarAvisos(admin: SupabaseClient) {
   } else if (fresca && cfg.prevision && pendiente < -0.5 && ult.v + pendiente * 20 < lo) {
     const min = Math.max(5, Math.round((ult.v - lo) / -pendiente));
     avisos.push({ tipo: "prevision", titulo: `Bajando: ${ult.v}${flecha(ult.tr)}`, texto: `Al ritmo actual bajarás de ${lo} en unos ${min} minutos.`, bajada: true, espera: 30 });
+  } else if (fresca && cfg.prevision && pv?.bajaEn && pv.bajaEn - ahora <= (ejercicio ? 90 : 60) * 60e3) {
+    // La previsión (insulina activa, comidas, ritmo del sensor) baja del rango antes de que lo diga la flecha
+    const g = hidratosParaNoBajar(pv, prof, ahora);
+    const act = iob(ev, prof, ahora);
+    const causa = [act > 0.3 ? `las ${fmt(act)} u de insulina activa` : "", ejercicio ? "el ejercicio" : ""].filter(Boolean).join(" y ");
+    avisos.push({ tipo: "prevision", titulo: `Va a bajar: ${ult.v}${flecha(ult.tr)}`,
+      texto: `${causa ? `Con ${causa}, l` : "L"}a previsión baja de ${lo} hacia las ${madrid(pv.bajaEn).hhmm}.${g ? ` Para evitarlo, unos ${g} g de hidratos.` : ""}`,
+      bajada: true, espera: 45 });
   }
 
   if (fresca && cfg.alto && ult.v >= cfg.altoUmbral && pendiente >= -0.3) {
@@ -90,16 +102,45 @@ export async function comprobarAvisos(admin: SupabaseClient) {
     const todaAlta = ventana.length >= 3 && ventana[0].t <= ahora - (cfg.altoMin - 10) * 60e3 && ventana.every((p) => p.v >= cfg.altoUmbral);
     const rapidaReciente = ev.some((e) => e.tipo === "rapida" && ahora - e.t < 60 * 60e3);
     if (todaAlta && !rapidaReciente) {
-      const act = iob(ev, prof, ahora);
-      const c = correccion(ult.v, ult.tr, prof, act);
-      const txt = c && c.redondeada > 0
-        ? `Con tu factor, la corrección serían ${fmt(c.redondeada)} u${act > 0.05 ? `, ya descontando ${fmt(act)} u activas` : ""}.`
-        : c ? `Con ${fmt(act)} u activas, la cuenta no pide corrección todavía.` : "Rellena tu factor y objetivo en Perfil para ver la corrección.";
-      avisos.push({ tipo: "alto", titulo: `Alta: ${ult.v}${flecha(ult.tr)}`, texto: `Llevas más de ${cfg.altoMin} min por encima de ${cfg.altoUmbral}. ${txt}`, espera: 90, url: "./#dosis" });
+      // La corrección se calcula en la app con la previsión (cuenta la comida que aún sube), así el número es siempre el mismo
+      avisos.push({ tipo: "alto", titulo: `Alta: ${ult.v}${flecha(ult.tr)}`, texto: `Llevas más de ${cfg.altoMin} min por encima de ${cfg.altoUmbral}. Toca para ver la corrección y cómo irás.`, espera: 90, url: "./#hoy" });
     }
   }
 
-  if (fresca && cfg.sinComida) {
+  // Va a subir y lo apuntado no basta para volver al objetivo: se avisa con la corrección (la misma que da la app)
+  let avisoSubida = false;
+  const hiP = num(prof.hi) ?? 180;
+  const rapida60 = ev.some((e) => e.tipo === "rapida" && e.t <= ahora && ahora - e.t < 60 * 60e3);
+  if (fresca && cfg.subida && pv && !rapida60 && !pv.bajaEn && pv.max.v > hiP + 20) {
+    const c = correccionPrevista(pv, prof);
+    if (c && c.u >= 1) {
+      avisoSubida = true;
+      const comida = [...ev].reverse().find((e) => e.tipo === "comida" && e.t >= ahora - 2.5 * 3600e3 && e.t <= ahora);
+      const sinInsulina = comida && !ev.some((e) => e.tipo === "rapida" && e.t >= comida.t - 30 * 60e3);
+      const porque = sinInsulina ? `Comiste a las ${madrid(comida!.t).hhmm} y no veo insulina apuntada. ` : "";
+      avisos.push({ tipo: "subida", titulo: `Va a subir: ${ult.v}${flecha(ult.tr)}`,
+        texto: `${porque}La previsión llega a unos ${r5(pv.max.v)} hacia las ${madrid(pv.max.t).hhmm}. Con tus números, corrección de unas ${fmt(c.u)} u. Toca para verla.`,
+        espera: 90, url: "./#hoy" });
+    }
+  }
+  // Subiendo rápido sin insulina que lo frene (por si falta algún dato de Perfil para la previsión)
+  if (fresca && cfg.subida && !avisoSubida) {
+    const hi = num(prof.hi) ?? 180;
+    const sube = pendiente >= 1 || ((ult.tr === "sube" || ult.tr === "sube_rapido") && pendiente >= 0.5);
+    const act = iob(ev, prof, ahora);
+    const rapidaReciente = ev.some((e) => e.tipo === "rapida" && ahora - e.t < 90 * 60e3);
+    if (sube && ult.v > lo + 20 && ult.v + pendiente * 30 > hi && act < 0.5 && !rapidaReciente) {
+      avisoSubida = true;
+      const comida = [...ev].reverse().find((e) => (e.tipo === "comida" || e.tipo === "hipo") && e.t >= ahora - 2.5 * 3600e3 && e.t <= ahora);
+      const cuando = ult.v >= hi ? `Ya estás por encima de ${hi}.` : `A este ritmo pasarás de ${hi} hacia las ${madrid(ahora + ((hi - ult.v) / pendiente) * 60e3).hhmm}.`;
+      const porque = comida
+        ? `Comiste a las ${madrid(comida.t).hhmm} y no veo insulina apuntada.`
+        : "No hay insulina activa. ¿Has comido algo? Apúntalo y te saco la dosis.";
+      avisos.push({ tipo: "subida", titulo: `Subiendo: ${ult.v}${flecha(ult.tr)}`, texto: `Subes unos ${Math.round(pendiente * 15)} mg/dL cada 15 min. ${cuando} ${porque}`, espera: 60, url: "./#hoy" });
+    }
+  }
+
+  if (fresca && cfg.sinComida && !avisoSubida) {
     const hace1h = L.filter((p) => p.t >= ahora - 60 * 60e3);
     const min = hace1h.reduce((m, p) => (p.v < m.v ? p : m), hace1h[0] ?? ult);
     const comio = ev.some((e) => (e.tipo === "comida" || e.tipo === "hipo") && e.t >= ahora - 2.5 * 3600e3);
@@ -122,6 +163,9 @@ export async function comprobarAvisos(admin: SupabaseClient) {
       avisos.push({ tipo: "basal", titulo: "Basal de hoy", texto: `No veo apuntada la basal${u ? ` (${fmt(u)} u)` : ""}. Toca para confirmarla.`, espera: 0, url: "./#hoy" });
     }
   }
+
+  // "Va a subir" ya lleva la corrección: no repetir con "Alta"
+  if (avisos.some((a) => a.tipo === "subida")) avisos.splice(0, avisos.length, ...avisos.filter((a) => a.tipo !== "alto"));
 
   let enviados = 0;
   for (const a of avisos) {
