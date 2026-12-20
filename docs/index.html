@@ -229,6 +229,15 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .dosebox .alert[class],#dRes .alert{background:rgb(24 12 96/.3);color:#fff;box-shadow:inset 0 0 0 1px #ffffff1a}
 .dosebox .alert.bad::before,#dRes .alert.bad::before{color:#ff9aa9}.dosebox .alert.warn::before,#dRes .alert.warn::before{color:#ffd166}.dosebox .alert.info::before,#dRes .alert.info::before{color:#b9f3e6}
 .steps{margin:12px 0 0;padding:0;list-style:none}
+.pv{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:6px 8px;align-items:center;margin-top:10px}
+.pv .h{font-size:12.5px;font-weight:800;text-align:center;opacity:.75;line-height:1.15}.pv .h small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.pv .r{font-weight:800;font-size:14px;line-height:1.2}
+.pv b{text-align:center;font-size:20px;font-weight:900;border-radius:12px;padding:7px 0;font-variant-numeric:tabular-nums}
+.pv b.pv-ok{background:var(--act-soft);color:var(--ok)}.pv b.pv-hi{background:var(--food-soft);color:var(--warn)}.pv b.pv-lo{background:var(--bad-soft);color:var(--bad)}
+.dosebox .pv b,#dRes .pv b{background:#ffffff1f;color:#fff}.dosebox .pv b.pv-hi,#dRes .pv b.pv-hi{color:#ffd166}.dosebox .pv b.pv-lo,#dRes .pv b.pv-lo{color:#ff9aa9;background:#ff9aa92e}
+.pvn{margin:8px 0 0;font-size:13px}#dRes .pvn{color:#ffffffc7}
+.pvc{margin-top:8px}.pvc summary{cursor:pointer;font-weight:800;font-size:14px;opacity:.9}.dosebox .steps li{border-top-color:#ffffff33}
+.dosebox button.ghost svg{width:18px;height:18px}
 .steps li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed var(--line);font-size:16px}
 .steps li:first-child{border-top:0}
 .steps li span:last-child{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -387,6 +396,11 @@ input[type=checkbox]{accent-color:var(--pri)}
 <section data-v="hoy">
   <div id="cola" class="alert warn hidden"></div>
   <div id="basalBox" class="card hidden"><div class="row" style="justify-content:space-between"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div style="flex:1"><h3 style="margin:0">Basal de hoy</h3><p class="hint" id="basalTxt" style="margin:2px 0 0"></p></div><button id="basalOk" class="ins" type="button" style="background:var(--bas)">Apuntar</button></div></div>
+  <div class="card hidden" id="prevBox">
+    <div class="ttl"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><path d="M19 8v0" stroke-dasharray="2 3"/></svg></span><h3 id="prevTtl">Próximas 3 horas</h3></div>
+    <div id="prevCorr"></div>
+    <div id="prevOut"></div>
+  </div>
   <div class="card">
     <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></span><h2 id="cuentaTtl">Cuéntame qué ha pasado</h2></div>
     <textarea id="say" placeholder="Ej.: Me he pinchado 5 de NovoRapid y he comido lentejas con un trozo de pan. Estoy en 145 con flecha hacia arriba."></textarea>
@@ -460,6 +474,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div class="dose"><span id="dOut">--</span> <span style="font-size:22px">u</span></div>
     <div id="dAlerts"></div>
     <ul class="steps" id="dSteps"></ul>
+    <div id="dPrev"></div>
     <div class="row" style="margin-top:12px">
       <input id="dReal" type="number" inputmode="decimal" step="0.5" placeholder="Unidades que se pone" aria-label="Unidades que se pone" style="flex:1 1 130px">
       <button id="dSave" class="ins" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>Registrar dosis</button>
@@ -526,6 +541,8 @@ input[type=checkbox]{accent-color:var(--pri)}
       <label>Pluma de<select id="pPaso"><option value="1">1 en 1 u</option><option value="0.5">0,5 en 0,5 u</option></select></label>
     </div>
     <p class="hint">Con NovoRapid lo habitual son unas 4 h.</p>
+    <label style="margin-top:10px">Lo que tarda en absorberse una comida (h)<input id="pAbs" type="number" inputmode="decimal" step="0.5"></label>
+    <p class="hint">Solo para la previsión de las próximas horas. Si no lo cambias, 3 h.</p>
     <h3 style="margin-top:14px">Ajuste por flecha (mg/dL a sumar o restar)</h3>
     <p class="hint" style="margin-top:0">Opcional. Si lo dejas vacío, la flecha se muestra pero no cambia la cuenta.</p>
     <div class="grid2">
@@ -575,6 +592,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <h3 style="margin-top:16px">Qué avisar</h3>
     <label class="sw"><input id="aBajo" type="checkbox"> Glucosa baja</label>
     <label class="sw"><input id="aPrev" type="checkbox"> Va a bajar pronto (unos 20 min antes)</label>
+    <label class="sw"><input id="aSubida" type="checkbox"> Sube rápido y no hay insulina activa (antes de salir del rango)</label>
     <label class="sw"><input id="aAlto" type="checkbox"> Alta mantenida, con la corrección sugerida</label>
     <div class="grid2" style="margin-top:6px">
       <label>Alta a partir de (mg/dL)<input id="aAltoU" type="number" inputmode="numeric"></label>
@@ -792,7 +810,7 @@ function gValAt(t){const S=gG.sen;if(!S.length)return null;let best=null,bd=Infi
   for(const p of gG.pts){const d=Math.abs(p.t-t);if(d<bd){bd=d;best=p}}
   return bd<=Math.max(20*60e3,(gG.t1-gG.t0)/60)?best:null}
 function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=216;
-  const now=Date.now(),span=gH*36e5,t1=now+Math.max(10*60e3,span*.05),t0=t1-span;
+  const now=Date.now(),span=gH*36e5,pv=num(prof.isf)?prever():null,t1=now+(pv?Math.min(3*36e5,span*.4):Math.max(10*60e3,span*.05)),t0=t1-span;
   const all=glucoseSince(t0-40*60e3),pts=all.filter(p=>p.t>=t0);const sen=pts.filter(p=>!p.man),man=pts.filter(p=>p.man);
   const lo=num(prof.lo)||70,hi=num(prof.hi)||180;
   const vmin=40,vmax=Math.max(250,...pts.map(p=>p.v+25));
@@ -836,6 +854,12 @@ function drawChart(){const svg=$('chart');const w=svg.clientWidth||600,h=216;
        '<path class="'+fa+'" d="'+d+'L'+xb+','+n1(yLo)+'L'+xa+','+n1(yLo)+'Z" fill="url(#gAl)" clip-path="url(#gCl)"/>'+
        '<path class="'+dr+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="8" opacity=".5" filter="url(#gGlow)"/>'+
        '<path class="'+dr+'" pathLength="1" d="'+d+'" fill="none" stroke="url(#gS)" stroke-width="2.6"/>'}
+  // previsión: línea punteada hacia delante desde la última lectura
+  if(pv){const P=[[X(pv.gt),Y(pv.g0)],...pv.pts.filter(p=>p.t>pv.gt+60e3&&p.t<=t1).map(p=>[X(p.t),Y(p.v)])];
+    if(P.length>1){const e=P[P.length-1],ev=pv.pts.filter(p=>p.t<=t1).pop().v;
+      s+='<path class="'+(an?'fade':'')+'" d="M'+P.map(q=>n1(q[0])+','+n1(q[1])).join('L')+'" fill="none" stroke="'+GC[gState(ev,lo,hi)]+'" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 6" opacity=".95"/>'+
+        '<circle cx="'+n1(e[0])+'" cy="'+n1(e[1])+'" r="3.4" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>'+
+        '<text x="'+n1(Math.min(w-4,e[0]))+'" y="'+n1(e[1]<top+24?e[1]+18:e[1]-9)+'" fill="#fff" opacity=".85" font-size="10.5" font-weight="800" text-anchor="end">≈'+r5(ev)+' · previsión</text>'}}
   if(an)s+='<rect class="scan" x="-90" y="'+top+'" width="90" height="'+(bot-top)+'" fill="url(#gSc)" style="--w:'+Math.round(xn+90)+'px"/>';
   // lo apuntado: fichas de color en una fila bajo la curva, unidas a ella (si se tocan, se agrupan)
   const evs=eventsSince(t0).filter(e=>e.tipo!=='glucosa'&&e.t<=t1).sort((a,b)=>a.t-b.t);const groups=[];
@@ -1133,33 +1157,42 @@ function renderReview(resumen,pregunta){
     else body='<div>'+esc(x.v)+'</div><div class="grid2" style="margin-top:6px">'+time+'</div>';
     return '<div class="edit"><div class="head"><strong>'+esc(e.tipo==='comida'?'Comida: '+e.desc:x.k)+'</strong><button type="button" data-rm="'+i+'">Quitar</button></div>'+body+'</div>'}).join('');
   const food=pending.find(e=>e.tipo==='comida');
-  const conDosis=food&&!pending.some(x=>x.tipo==='rapida');
+  const gRv=pending.find(x=>x.tipo==='glucosa')||gFresca();
+  const soloCorr=!food&&!pending.some(x=>x.tipo==='rapida'||x.tipo==='hipo')&&gRv&&gRv.v>(num(prof.hi)||180); // "estoy en 260, ¿cuánto corrijo?"
+  const conDosis=(food&&!pending.some(x=>x.tipo==='rapida'))||soloCorr;
   h+='<div id="rvDose"></div>';
-  h+='<div class="row">'+(conDosis?'<button id="saveDose" class="ins" type="button">'+IC.rapida+'Guardar comida y dosis</button><button id="saveAll" type="button">Guardar sin dosis</button>':'<button id="saveAll" class="pri" type="button">Guardar todo</button>')+'<button id="cancelAll" type="button" class="ghost">Descartar</button></div>';
+  h+='<div class="row">'+(conDosis?'<button id="saveDose" class="ins" type="button">'+IC.rapida+(food?'Guardar comida y dosis':'Guardar y apuntar dosis')+'</button><button id="saveAll" type="button">Guardar sin dosis</button>':'<button id="saveAll" class="pri" type="button">Guardar todo</button>')+'<button id="cancelAll" type="button" class="ghost">Descartar</button></div>';
   revHoy=false;$('review').innerHTML=h;if(conDosis)updRvDose();
 }
 /* Dosis directamente en Hoy: usa la misma cuenta que la calculadora (ratios de Perfil) */
 let dupHoy=false;
 function quickDose(hc,gp){$('dHc').value=Math.round(hc);delete $('dReal').dataset.touched;delete $('dG').dataset.touched;delete $('dFr').dataset.touched;
-  $('dG').value='';$('dTr').value='';if(!$('dEj').dataset.touched)$('dEj').checked=false;autoFranja();if(gp){$('dG').value=gp.v;$('dTr').value=gp.tr||''}calc();
+  $('dG').value='';$('dTr').value='';if(!$('dEj').dataset.touched)$('dEj').checked=false;autoFranja();if(!(hc>0))$('dFr').value='correccion';if(gp){$('dG').value=gp.v;$('dTr').value=gp.tr||''}calc();
   return {total:lastCalc?.total??null,alerts:$('dAlerts').innerHTML,fr:$('dFr').value,g:num($('dG').value)}}
 function doseBox(d,id){
-  const head='<div class="dlbl">Dosis orientativa de NovoRapid</div>';
-  const sub=d.total==null?'':'<p class="hint" style="margin:2px 0 0">'+esc(d.fr)+(d.g!=null?' · glucosa '+fmt(d.g,0):' · sin glucosa actual')+'</p>';
+  const head='<div class="dlbl">'+(d.fr==='correccion'?'Corrección sugerida de NovoRapid':'Dosis orientativa de NovoRapid')+'</div>';
+  const sub=d.total==null?'':'<p class="hint" style="margin:2px 0 0">'+esc(d.fr==='correccion'?'solo corrección':d.fr)+(d.g!=null?' · glucosa '+fmt(d.g,0):' · sin glucosa actual')+'</p>';
   if(d.total==null&&!d.alerts.includes('alert bad'))d.alerts+='<div class="alert warn">Para calcular la dosis, rellena sus ratios y su factor de sensibilidad en Perfil.</div>';
   return '<div class="dosebox">'+head+(d.total==null?'':'<div class="dose" style="font-size:60px">'+fmt(d.total)+' <span style="font-size:20px">u</span></div>')+sub+d.alerts+
     '<div class="row" style="margin-top:10px"><label style="flex:1;max-width:220px">Unidades que se pone<input id="'+id+'" type="number" inputmode="decimal" step="0.5" value="'+(d.total??'')+'"></label>'+
-    '<button type="button" class="ghost" data-vercuenta="1" style="align-self:flex-end">Ver la cuenta</button></div></div>'}
+    '<button type="button" class="ghost" data-vercuenta="1" style="align-self:flex-end">Ver la cuenta</button></div><div id="rvPrev"></div></div>'}
+/** Previsión de lo que se va a guardar: lo apuntado (comida, glucosa) con y sin la dosis */
+function rvPrev(){const el=$('rvPrev');if(!el)return;const gp=pending.find(x=>x.tipo==='glucosa'),u=num($('rvU')?.value);
+  const base={extra:pending.filter(x=>x.tipo==='comida'||x.tipo==='hipo'||x.tipo==='rapida')};
+  if(gp)Object.assign(base,{g0:gp.v,tr:gp.tr,gt:gp.t,v:null});
+  const sin=prever(base);if(!sin){el.innerHTML='';return}
+  const comida=base.extra.some(x=>x.tipo==='comida');
+  el.innerHTML='<div class="dlbl" style="margin-top:14px">Cómo irá</div>'+prevTabla([[comida?'Comiendo y sin insulina':'Sin ponerte nada',sin],u>0&&['Con '+fmt(u)+' u',prever({...base,extra:[...base.extra,...evDosis(u)]})]].filter(Boolean))}
 function updRvDose(){const box=$('rvDose');if(!box)return;
   const hc=pending.filter(x=>x.tipo==='comida').reduce((s,x)=>s+(x.hc||0),0);
   // lo que acaba de contar (ejercicio hecho o previsto) también cuenta, aunque aún no esté guardado
   const prev=events;events=[...events,...pending.filter(x=>x.tipo==='actividad')].sort((a,b)=>a.t-b.t);
-  try{box.innerHTML=doseBox(quickDose(hc,pending.find(x=>x.tipo==='glucosa')),'rvU')}finally{events=prev}}
+  try{box.innerHTML=doseBox(quickDose(hc,pending.find(x=>x.tipo==='glucosa')),'rvU');rvPrev()}finally{events=prev}}
 function doseEv(u,id){const ev={id:uid(),t:Date.now(),tipo:'rapida',u,origen:'calculadora'};if(lastCalc?.total!=null)ev.nota='Calculadora sugería '+fmt(lastCalc.total)+' u';return ev}
 function dupCheck(){const dup=events.find(e=>e.tipo==='rapida'&&Math.abs(Date.now()-e.t)<20*60e3);
   if(dup&&!dupHoy){dupHoy=true;$('review').insertAdjacentHTML('afterbegin','<div class="alert warn">Ya hay '+fmt(dup.u)+' u apuntadas a las '+hhmm(dup.t)+'. Si es otra dosis distinta, pulsa otra vez.</div>');return false}
   dupHoy=false;return true}
-$('review').addEventListener('input',e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;const ev=pending[+i];
+$('review').addEventListener('input',e=>{if(e.target.id==='rvU'){rvPrev();return}const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;const ev=pending[+i];
   if(e.target.dataset.j!=null){const it=ev.items[+e.target.dataset.j];const g=num(e.target.value);if(g==null||it.hc100==null)return;
     it.g=g;it.hc=g*it.hc100/100;it.corr=true;it.rev=false;ev.hc=ev.items.reduce((s,x)=>s+x.hc,0);
     const b=$('review').querySelector('[data-hc="'+i+'-'+e.target.dataset.j+'"]');if(b)b.textContent=fmt(it.hc,0)+' g HC';
@@ -1203,6 +1236,115 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.dataset.edcancel){editing=null;renderAll()}
   else if(b.dataset.edsave){b.disabled=true;await saveEdit(b.dataset.edsave,b.closest('.edit'));b.disabled=false}});
 
+/* ---------- previsión de las próximas horas ----------
+   Con sus números de Perfil y nada más: la insulina que aún actúa baja la glucosa (su sensibilidad),
+   los hidratos que aún se absorben la suben (sensibilidad ÷ ratio de esa comida) y, en la primera
+   media hora, se sigue el ritmo que marca el sensor. */
+const PV_MIN=180,PV_PASO=5;
+const VEL={sube_rapido:2.5,sube:1.5,estable:0,baja:-1.5,baja_rapido:-2.5}; // mg/dL por minuto (flechas del Libre)
+function senIdx(t){let a=0,b=sensor.length;while(a<b){const m=(a+b)>>1;if(sensor[m].t<=t)a=m+1;else b=m}return a-1} // último índice con t<=t
+function senCerca(t,tol=10*60e3){const i=senIdx(t);let best=null,bd=tol;for(const j of [i,i+1]){const p=sensor[j];if(p&&Math.abs(p.t-t)<=bd){bd=Math.abs(p.t-t);best=p}}return best}
+function velSensor(at){ // mg/dL por minuto en los últimos 20 min (recta que mejor encaja)
+  const i=senIdx(at);if(i<0)return null;const S=[];for(let j=i;j>=0&&sensor[j].t>=at-20*60e3;j--)S.push(sensor[j]);
+  if(S.length>=3&&S[0].t-S[S.length-1].t>=10*60e3){const n=S.length,mx=S.reduce((a,p)=>a+p.t,0)/n,my=S.reduce((a,p)=>a+p.v,0)/n;
+    let sxy=0,sxx=0;for(const p of S){sxy+=(p.t-mx)*(p.v-my);sxx+=(p.t-mx)**2}if(sxx>0)return sxy/sxx*60e3}
+  return S[0]&&S[0].tr?VEL[S[0].tr]:null}
+/** Parte de la dosis que ya ha actuado (0 a 1) según el tiempo pasado / duración: curva de la insulina rápida
+    con el pico hacia los 75 min (la que usan Loop y OpenAPS para NovoRapid), terminando en la duración de Perfil. */
+function curvaInsulina(dia){const td=dia/60e3,tp=Math.min(75,td*.3),tau=tp*(1-tp/td)/(1-2*tp/td),a=2*tau/td,S=1/(1-a+(1+a)*Math.exp(-td/tau));
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;const t=x*td;return S*(1-a)*((t*t/(tau*td*(1-a))-t/tau-1)*Math.exp(-t/tau)+1)}}
+/** Parte de los hidratos ya absorbida: más deprisa al principio de la comida y más despacio al final */
+const curvaHidratos=x=>x<=0?0:x<.5?2*x*x:x<1?1-2*(1-x)**2:1;
+/** o: {at, g0, tr, gt, extra:[eventos supuestos], soloSensor} → {pts:[{t,v}], h:[1h,2h,3h], fin, bajaEn, sinRatio} */
+function prever(o={}){
+  const at=o.at??Date.now(),isf=num(prof.isf);if(!isf)return null;
+  let g0=o.g0,tr=o.tr,gt=o.gt??at;
+  if(g0==null){const g=o.soloSensor?sensor[senIdx(at)]:lastGlu();if(!g||at-g.t>20*60e3)return null;g0=g.v;tr=g.tr;gt=g.t}
+  const dia=(num(prof.dia)||4)*36e5,absC=(num(prof.abs)||3)*36e5,absH=36e5,FI=curvaInsulina(dia);
+  let sinRatio=false;
+  const comp=e=>{if(e.tipo==='rapida'&&e.u)return {t:e.t,k:-e.u*isf,d:dia,F:FI};
+    if((e.tipo==='comida'||e.tipo==='hipo')&&e.hc){const r=num(prof.ratios?.[e.fr||franjaAt(new Date(e.t))]);if(!r){sinRatio=true;return null}
+      return {t:e.t,k:e.hc*isf/r,d:e.tipo==='hipo'?absH:absC,F:curvaHidratos}}return null};
+  const real=events.filter(e=>e.t<=at&&e.t>at-Math.max(dia,absC)).map(comp).filter(Boolean),todo=[...real,...(o.extra||[]).map(comp).filter(Boolean)];
+  const ef=(C,t)=>C.reduce((s,c)=>s+c.k*(c.F((t-c.t)/c.d)-c.F((gt-c.t)/c.d)),0); // cambio desde la lectura hasta t
+  const vS=o.v!==undefined?o.v:(o.soloSensor||gt===sensor[sensor.length-1]?.t)?velSensor(gt):null,vObs=vS??(tr?VEL[tr]:null);
+  const extra=vObs==null?0:Math.max(-4,Math.min(4,vObs-ef(real,gt+5*60e3)/5)); // lo que el sensor marca y la cuenta no explica
+  const mom=t=>{const m=Math.max(0,Math.min(30,(t-gt)/60e3));return extra*(m-m*m/60)};
+  const val=t=>Math.max(39,Math.min(400,g0+ef(todo,t)+mom(t)));
+  const pts=[];for(let m=0;m<=PV_MIN;m+=PV_PASO){const t=at+m*60e3;pts.push({t,v:val(t)})}
+  const tEnd=Math.max(at,...todo.map(c=>c.t+c.d));
+  const lo=num(prof.lo)||70,baja=pts.find(p=>p.v<lo);
+  return {pts,g0,gt,at,h:[60,120,180].map(m=>pts[m/PV_PASO].v),fin:{t:tEnd,v:val(tEnd)},bajaEn:baja?baja.t:null,sinRatio}}
+/** Cuánto se ha desviado esta previsión en sus últimos 14 días (error medio a 1, 2 y 3 h) */
+let margenC=null;
+function margen(){const key=sensor.length+'|'+events.length+'|'+prof.isf+'|'+prof.dia+'|'+prof.abs+'|'+JSON.stringify(prof.ratios||{});
+  if(margenC&&margenC.key===key)return margenC.r;
+  const err=[[],[],[]],ahora=Date.now(),desde=ahora-14*864e5;let sig=0;
+  for(const p of sensor){if(p.t<desde||p.t<sig||p.t>ahora-3*36e5)continue;sig=p.t+30*60e3;
+    const pr=prever({at:p.t,soloSensor:true});if(!pr)continue;
+    [60,120,180].forEach((m,i)=>{const r=senCerca(p.t+m*60e3);if(r)err[i].push(Math.abs(r.v-pr.pts[m/PV_PASO].v))})}
+  const r=err[1].length>=30?err.map(a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length/5)*5:null):null;
+  margenC={key,r};return r}
+const r5=v=>Math.round(v/5)*5;
+/** filas: [[texto, previsión], ...] */
+function prevTabla(filas,nota=true){const f=filas.filter(x=>x[1]);if(!f.length)return '';const at=f[0][1].at,lo=num(prof.lo)||70,hi=num(prof.hi)||180;
+  let h='<div class="pv"><span></span>'+[1,2,3].map(n=>'<span class="h">'+n+' h<small>'+hhmm(at+n*36e5)+'</small></span>').join('');
+  for(const [t,p] of f)h+='<span class="r">'+esc(t)+'</span>'+p.h.map(v=>'<b class="pv-'+gState(v,lo,hi)+'">'+r5(v)+'</b>').join('');
+  h+='</div>';const u=f[f.length-1][1],A=[];
+  if(u.bajaEn)A.push(['bad',(f.length>1?f[f.length-1][0]+': l':'L')+'a previsión baja de '+lo+' hacia las '+hhmm(u.bajaEn)+'.']);
+  if(f.length>1&&u.fin.t>at+36e5)A.push(['info',f[f.length-1][0]+', cuando termine de actuar todo (hacia las '+hhmm(u.fin.t)+') estaría en unos '+r5(u.fin.v)+' mg/dL.']);
+  h+=A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
+  if(nota){const n=[],m=margen();
+    n.push('Estimación con sus números de Perfil.');
+    if(m)n.push('En sus últimos días se ha desviado de media unos '+m[0]+', '+m[1]+' y '+m[2]+' mg/dL a 1, 2 y 3 h.');
+    else n.push('Cuando haya unos días de lecturas, aquí verás cuánto suele acertar.');
+    if(u.sinRatio)n.push('Falta el ratio de alguna comida en Perfil: esos hidratos no se cuentan.');
+    const ac=actCerca();if(ac.prevista||ac.hecha)n.push('No tiene en cuenta el ejercicio.');
+    h+='<p class="hint pvn">'+esc(n.join(' '))+'</p>'}
+  return h}
+const gFresca=()=>{const g=lastGlu();return g&&Date.now()-g.t<20*60e3?g:null};
+const evDosis=u=>u>0?[{t:Date.now(),tipo:'rapida',u}]:[];
+
+/* ---------- Hoy: corrección y previsión ---------- */
+let prevU=null;
+function renderPrev(){const box=$('prevBox');const g=gFresca(),isf=num(prof.isf),hi=num(prof.hi)||180;
+  if(!g){box.classList.add('hidden');return}box.classList.remove('hidden');
+  if(!isf||!num(prof.obj)){$('prevCorr').innerHTML='';$('prevOut').innerHTML='<p class="hint" style="margin:0">Pon su factor de sensibilidad y su objetivo en Perfil y aquí verás la corrección y cómo irá en las próximas 3 horas.</p>';return}
+  if(document.activeElement?.id==='prevU')return prevTab();
+  const alta=g.v>hi;$('prevTtl').textContent=alta?'Está alta: corrección y previsión':'Próximas 3 horas';
+  if(alta){const r=calcular({g:g.v,tr:g.tr,fr:'correccion',at:Date.now()});const iobv=iob();
+    const sub='Glucosa '+fmt(g.v,0)+(g.tr?' '+TR[g.tr]:'')+' a las '+hhmm(g.t)+(iobv>0?' · descontada la insulina activa ('+fmt(iobv)+' u)':'');
+    let h='<div class="dosebox" style="margin-top:4px"><div class="dlbl">Corrección sugerida de NovoRapid</div>';
+    if(r.total!=null){h+='<div class="dose" style="font-size:60px">'+fmt(r.total)+' <span style="font-size:20px">u</span></div><p class="hint" style="margin:2px 0 0">'+esc(sub)+'</p>';
+      if(r.total===0)h+='<div class="alert info">Con la insulina que aún le actúa no hace falta corregir más: la cuenta da 0.</div>'}
+    h+=r.A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
+    if(r.total!=null){if(prevU==null)prevU=r.total;
+      h+='<details class="pvc"><summary>Ver la cuenta</summary><ul class="steps">'+r.S.map(([a,b])=>'<li><span>'+esc(a)+'</span><span>'+esc(b)+'</span></li>').join('')+'</ul></details>'+
+      '<div class="row" style="margin-top:10px"><label style="flex:1;max-width:220px">Unidades que se pone<input id="prevU" type="number" inputmode="decimal" step="0.5" value="'+esc(prevU)+'"></label>'+
+      '<button id="prevSave" type="button" class="ghost" style="align-self:flex-end">'+IC.rapida+'Apuntar dosis</button></div>'}
+    h+='<div id="prevTab"></div></div>';$('prevCorr').innerHTML=h;$('prevOut').innerHTML=''}
+  else{prevU=null;$('prevCorr').innerHTML=''}
+  prevTab()}
+function prevTab(){const sin=prever(),u=num($('prevU')?.value);const t=$('prevTab')||$('prevOut');
+  if(!sin){t.innerHTML='';return}
+  t.innerHTML=prevTabla(u>0?[['Sin ponerte nada',sin],['Con '+fmt(u)+' u',prever({extra:evDosis(u)})]]:[['Si no haces nada',sin]])}
+$('prevBox').addEventListener('input',e=>{if(e.target.id==='prevU'){prevU=num(e.target.value);prevTab()}});
+let dupPrev=false;
+$('prevBox').addEventListener('click',async e=>{const b=e.target.closest('#prevSave');if(!b)return;const u=num($('prevU').value);if(u==null||u<=0){$('prevU').focus();return}
+  const dup=events.find(x=>x.tipo==='rapida'&&Math.abs(Date.now()-x.t)<20*60e3);
+  if(dup&&!dupPrev){dupPrev=true;$('prevCorr').insertAdjacentHTML('afterbegin','<div class="alert warn">Ya hay '+fmt(dup.u)+' u apuntadas a las '+hhmm(dup.t)+'. Si es otra dosis distinta, pulsa otra vez.</div>');return}
+  dupPrev=false;b.disabled=true;const r=calcular({g:gFresca()?.v,tr:gFresca()?.tr,fr:'correccion'});
+  const ev={id:uid(),t:Date.now(),tipo:'rapida',u,origen:'correccion',nota:'Corrección'+(r.total!=null?' (sugería '+fmt(r.total)+' u)':'')};
+  if(await addEvents([ev])){prevU=null;$('prevCorr').insertAdjacentHTML('afterbegin','<div class="alert info">Apuntadas '+fmt(u)+' u de NovoRapid.</div>')}else b.disabled=false});
+
+/* ---------- Dosis: previsión con la dosis que se va a poner ---------- */
+function dPrev(){const el=$('dPrev');if(!el)return;const hc=num($('dHc').value)||0,g=num($('dG').value),u=num($('dReal').value);
+  const base={extra:hc>0?[{t:Date.now(),tipo:'comida',hc,fr:$('dFr').value==='correccion'?null:$('dFr').value}]:[]};
+  if(g!=null){const lg=lastGlu();const same=lg&&lg.v===g&&Date.now()-lg.t<20*60e3;Object.assign(base,{g0:g,tr:$('dTr').value||null,gt:same?lg.t:Date.now()});if(!same)base.v=null}
+  const sin=prever(base);if(!sin||(lastCalc?.total==null&&!(u>0))){el.innerHTML='';return}
+  const con=u>0?prever({...base,extra:[...base.extra,...evDosis(u)]}):null;
+  el.innerHTML='<div class="dlbl" style="margin-top:16px">Cómo irá</div>'+prevTabla([[hc>0?'Comiendo y sin insulina':'Sin ponerte nada',sin],con&&['Con '+fmt(u)+' u',con]].filter(Boolean))}
+
 /* ---------- calculadora ---------- */
 function franjaAt(d){const mins=d.getHours()*60+d.getMinutes();let f='cena',best=-1;
   for(const k of FR){const m=/^(\d{1,2}):(\d{2})/.exec(prof.horas?.[k]||DEF.horas[k]);if(!m)continue;const v=+m[1]*60+ +m[2];if(v<=mins&&v>best){best=v;f=k}}return f}
@@ -1217,27 +1359,27 @@ function actCerca(at=Date.now()){
   const hecha=events.filter(e=>e.tipo==='actividad'&&!e.prevista&&e.t<=at&&e.t>=at-8*36e5&&(e.int==='moderada'||e.int==='intensa'||(e.min||0)>=30||(e.km||0)>=3)).pop();
   return {prevista,hecha}}
 let lastCalc=null;
-function calc(){
-  const hc=num($('dHc').value)||0,g=num($('dG').value),tr=$('dTr').value,fr=$('dFr').value;let ej=$('dEj').checked;
+/** La cuenta de la calculadora, sin tocar la pantalla: la usan Dosis, Hoy y lo que se interpreta. */
+function calcular({hc=0,g=null,tr='',fr,ej=false,ejTouched=false,at=Date.now()}){
   const ratio=num(prof.ratios?.[fr]),isf=num(prof.isf),obj=num(prof.obj),lo=num(prof.lo)||70,paso=num(prof.paso)||1;
-  const A=[],S=[];let ok=true;
+  const A=[],S=[];let ok=true,falta=false,ejAuto=false;
   const needRatio=fr!=='correccion'&&hc>0;
-  if((needRatio&&!ratio)||!isf||!obj){$('noProfile').classList.remove('hidden');ok=false}else $('noProfile').classList.add('hidden');
+  if((needRatio&&!ratio)||!isf||!obj){falta=true;ok=false}
   if(g!=null&&g<lo){A.push(['bad','Glucosa por debajo de '+lo+'. Primero hay que remontar (por ejemplo 15 g de hidratos rápidos y volver a mirar en 15 min). No se calcula bolo.']);ok=false}
   else if(g!=null&&g<100&&(tr==='baja'||tr==='baja_rapido'))A.push(['warn','Está baja y bajando. Mejor comer primero y ponerse la insulina después, o reducir la dosis.']);
   if(g!=null&&g>=250)A.push(['warn','Glucosa de 250 o más: buen momento para mirar cetonas.']);
-  const ac=actCerca();
-  if(ac.prevista&&!$('dEj').dataset.touched&&!$('dEj').checked){$('dEj').checked=true;ej=true}
+  const ac=actCerca(at);
+  if(ac.prevista&&!ejTouched&&!ej){ej=true;ejAuto=true}
   if(ac.prevista)A.push(['info','Ejercicio previsto a las '+hhmm(ac.prevista.t)+(ac.prevista.desc?' ('+ac.prevista.desc+')':'')+': se aplica la reducción por ejercicio.']);
   else if(ac.hecha)A.push(['info','Hizo '+(ac.hecha.desc||'ejercicio')+' a las '+hhmm(ac.hecha.t)+': la sensibilidad puede estar más alta unas horas.']);
-  const lr=lastRapid();if(lr&&lr.t<=Date.now()&&Date.now()-lr.t<2*36e5)A.push(['warn','Se puso '+fmt(lr.u)+' u de NovoRapid a las '+hhmm(lr.t)+'. Ojo con acumular dosis.']);
+  const lr=lastRapid();if(lr&&lr.t<=at&&at-lr.t<2*36e5)A.push(['warn','Se puso '+fmt(lr.u)+' u de NovoRapid a las '+hhmm(lr.t)+'. Ojo con acumular dosis.']);
   if(tr&&!num(prof.trend?.[tr]))A.push(['info','Flecha '+TR[tr]+' ('+TRN[tr]+'): no cambia la cuenta porque no hay ajuste por flecha en Perfil.']);
-  const iobv=iob();let total=null;
+  const iobv=iob(at);let total=null;
   if(ok){
     const meal=needRatio?hc/ratio:0;S.push([needRatio?hc+' g ÷ '+ratio+' g/u ('+fr+')':'Sin carbohidratos',fmt(meal,2)+' u']);
     let mealAdj=meal;const ejp=num(prof.ej);
-    if(ej&&ejp){mealAdj=meal*(1-ejp/100);S.push(['Ejercicio: −'+ejp+' % de la comida','−'+fmt(meal-mealAdj,2)+' u'])}
-    else if(ej)A.push(['info','Ejercicio previsto: pon en Perfil cuánto % reduce y se aplicará solo.']);
+    if(ej&&ejp&&meal>0){mealAdj=meal*(1-ejp/100);S.push(['Ejercicio: −'+ejp+' % de la comida','−'+fmt(meal-mealAdj,2)+' u'])}
+    else if(ej&&!ejp&&meal>0)A.push(['info','Ejercicio previsto: pon en Perfil cuánto % reduce y se aplicará solo.']);
     let corr=0,gEf=g;
     if(g!=null){const ta=num(prof.trend?.[tr]);if(ta){gEf=g+ta;S.push(['Ajuste por flecha '+TR[tr],(ta>0?'+':'')+ta+' mg/dL'])}
       corr=(gEf-obj)/isf;S.push(['Corrección: ('+gEf+' − '+obj+') ÷ '+isf,(corr>=0?'+':'')+fmt(corr,2)+' u'])}
@@ -1249,13 +1391,19 @@ function calc(){
     S.push(['Total (pluma de '+paso+' u)',fmt(total)+' u']);
     if(raw===0&&mealAdj+corrNet<0)A.push(['info','La corrección negativa supera la dosis de comida: la cuenta da 0.']);
   }
-  $('dOut').textContent=total==null?'--':fmt(total);
-  $('dAlerts').innerHTML=A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
-  $('dSteps').innerHTML=S.map(([a,b])=>'<li><span>'+esc(a)+'</span><span>'+esc(b)+'</span></li>').join('');
-  if(total!=null&&!$('dReal').dataset.touched)$('dReal').value=total;
-  lastCalc={hc,g,tr,fr,total};
+  return {ok,falta,total,A,S,ej,ejAuto,hc,g,tr,fr}}
+function calc(){
+  const r=calcular({hc:num($('dHc').value)||0,g:num($('dG').value),tr:$('dTr').value,fr:$('dFr').value,ej:$('dEj').checked,ejTouched:!!$('dEj').dataset.touched});
+  if(r.ejAuto)$('dEj').checked=true;
+  $('noProfile').classList.toggle('hidden',!r.falta);
+  $('dOut').textContent=r.total==null?'--':fmt(r.total);
+  $('dAlerts').innerHTML=r.A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
+  $('dSteps').innerHTML=r.S.map(([a,b])=>'<li><span>'+esc(a)+'</span><span>'+esc(b)+'</span></li>').join('');
+  if(r.total!=null&&!$('dReal').dataset.touched)$('dReal').value=r.total;
+  lastCalc={hc:r.hc,g:r.g,tr:r.tr,fr:r.fr,total:r.total};
+  dPrev();
 }
-$('dReal').addEventListener('input',()=>{$('dReal').dataset.touched=1});
+$('dReal').addEventListener('input',()=>{$('dReal').dataset.touched=1;dPrev()});
 let dupOk=false;
 $('dSave').addEventListener('click',async()=>{const u=num($('dReal').value);if(u==null){$('dReal').focus();return}
   const dup=events.find(e=>e.tipo==='rapida'&&Math.abs(Date.now()-e.t)<20*60e3);
@@ -1517,20 +1665,20 @@ $('patYa').addEventListener('click',async()=>{const b=$('patYa');b.disabled=true
 function fillProfile(){const p=prof;
   FR.forEach(k=>{$('pR_'+k).value=p.ratios?.[k]??'';$('pH_'+k).value=p.horas?.[k]??DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>$('pT_'+k).value=p.trend?.[k]??'');
-  $('pIsf').value=p.isf??'';$('pObj').value=p.obj??'';$('pDia').value=p.dia??4;$('pLo').value=p.lo??70;$('pHi').value=p.hi??180;$('pPaso').value=String(p.paso??1);
+  $('pIsf').value=p.isf??'';$('pObj').value=p.obj??'';$('pDia').value=p.dia??4;$('pAbs').value=p.abs??3;$('pLo').value=p.lo??70;$('pHi').value=p.hi??180;$('pPaso').value=String(p.paso??1);
   $('pEj').value=p.ej??'';$('pBasal').value=p.basal??'';$('pRutina').value=p.rutina??'';$('pNombre').value=p.nombre??'';$('pNoToma').value=p.notoma??'';$('pAlim').value=p.alim??'';
   $('pBasalU').value=p.basal_u??'';$('pBasalH').value=p.basal_hora??'';
-  const a={...AV,...(p.avisos||{})};$('aBajo').checked=a.bajo;$('aPrev').checked=a.prevision;$('aAlto').checked=a.alto;$('aAltoU').value=a.altoUmbral;$('aAltoM').value=a.altoMin;
+  const a={...AV,...(p.avisos||{})};$('aBajo').checked=a.bajo;$('aPrev').checked=a.prevision;$('aSubida').checked=a.subida!==false;$('aAlto').checked=a.alto;$('aAltoU').value=a.altoUmbral;$('aAltoM').value=a.altoMin;
   $('aComida').checked=a.sinComida;$('aSensor').checked=a.sinSensor;$('aBasal').checked=a.basal;$('aResumen').checked=a.resumen!==false;$('aPatrones').checked=a.patrones!==false;renderRaciones();saludo()}
 const AV={activo:true,bajo:true,prevision:true,alto:true,altoUmbral:200,altoMin:60,sinComida:true,sinSensor:true,basal:true,resumen:true,patrones:true};
 $('pSave').addEventListener('click',async()=>{
   const p={ratios:{},horas:{},trend:{}};FR.forEach(k=>{p.ratios[k]=num($('pR_'+k).value);p.horas[k]=$('pH_'+k).value||DEF.horas[k]});
   ['sube_rapido','sube','baja','baja_rapido'].forEach(k=>p.trend[k]=num($('pT_'+k).value));
   p.raciones=prof.raciones||{};
-  Object.assign(p,{isf:num($('pIsf').value),obj:num($('pObj').value),dia:num($('pDia').value)??4,lo:num($('pLo').value)??70,hi:num($('pHi').value)??180,paso:num($('pPaso').value)??1,
+  Object.assign(p,{isf:num($('pIsf').value),obj:num($('pObj').value),dia:num($('pDia').value)??4,abs:num($('pAbs').value)??3,lo:num($('pLo').value)??70,hi:num($('pHi').value)??180,paso:num($('pPaso').value)??1,
     ej:num($('pEj').value),basal:$('pBasal').value.trim(),rutina:$('pRutina').value.trim(),nombre:$('pNombre').value.trim(),notoma:$('pNoToma').value.trim(),alim:$('pAlim').value.trim(),
     basal_u:num($('pBasalU').value),basal_hora:$('pBasalH').value||null,
-    avisos:{activo:true,bajo:$('aBajo').checked,prevision:$('aPrev').checked,alto:$('aAlto').checked,altoUmbral:num($('aAltoU').value)??200,altoMin:num($('aAltoM').value)??60,
+    avisos:{activo:true,bajo:$('aBajo').checked,prevision:$('aPrev').checked,subida:$('aSubida').checked,alto:$('aAlto').checked,altoUmbral:num($('aAltoU').value)??200,altoMin:num($('aAltoM').value)??60,
       sinComida:$('aComida').checked,sinSensor:$('aSensor').checked,basal:$('aBasal').checked,resumen:$('aResumen').checked,patrones:$('aPatrones').checked}});
   $('pSave').disabled=true;
   const {error}=await sb.from('perfil').upsert({id:1,datos:p,actualizado:new Date().toISOString()});
@@ -1685,7 +1833,7 @@ async function start(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 }
 
-function renderAll(){renderNow();renderToday();renderBasal();renderFavs();renderCola();if(location.hash==='#historial')renderHist();if(location.hash==='#dosis'){autoFranja();calc()}}
+function renderAll(){renderNow();renderPrev();renderToday();renderBasal();renderFavs();renderCola();if(location.hash==='#historial')renderHist();if(location.hash==='#dosis'){autoFranja();calc()}}
 fillProfile();route();renderAll();
 if(!sb){$('sync').textContent='Falta configurar';}
 else sb.auth.getSession().then(({data})=>{if(data.session)start();else $('login').classList.remove('hidden')});

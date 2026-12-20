@@ -39,7 +39,7 @@ export async function enviarPush(admin: SupabaseClient, a: { titulo: string; tex
 type Aviso = { tipo: string; titulo: string; texto: string; bajada?: boolean; espera: number; url?: string };
 
 // Ajustes por defecto (se pueden cambiar en Perfil → Avisos)
-const DEF = { activo: true, bajo: true, prevision: true, alto: true, altoUmbral: 200, altoMin: 60, sinComida: true, sinSensor: true, basal: true };
+const DEF = { activo: true, bajo: true, prevision: true, alto: true, altoUmbral: 200, altoMin: 60, sinComida: true, subida: true, sinSensor: true, basal: true };
 
 export async function comprobarAvisos(admin: SupabaseClient) {
   if (!(await claves(admin))) return { enviados: 0, motivo: "sin claves VAPID" };
@@ -99,7 +99,25 @@ export async function comprobarAvisos(admin: SupabaseClient) {
     }
   }
 
-  if (fresca && cfg.sinComida) {
+  // Subiendo rápido sin insulina que lo frene: se avisa antes de salir del rango (o en cuanto se ve si ya está alta)
+  let avisoSubida = false;
+  if (fresca && cfg.subida) {
+    const hi = num(prof.hi) ?? 180;
+    const sube = pendiente >= 1 || ((ult.tr === "sube" || ult.tr === "sube_rapido") && pendiente >= 0.5);
+    const act = iob(ev, prof, ahora);
+    const rapidaReciente = ev.some((e) => e.tipo === "rapida" && ahora - e.t < 90 * 60e3);
+    if (sube && ult.v > lo + 20 && ult.v + pendiente * 30 > hi && act < 0.5 && !rapidaReciente) {
+      avisoSubida = true;
+      const comida = [...ev].reverse().find((e) => (e.tipo === "comida" || e.tipo === "hipo") && e.t >= ahora - 2.5 * 3600e3 && e.t <= ahora);
+      const cuando = ult.v >= hi ? `Ya estás por encima de ${hi}.` : `A este ritmo pasarás de ${hi} hacia las ${madrid(ahora + ((hi - ult.v) / pendiente) * 60e3).hhmm}.`;
+      const porque = comida
+        ? `Comiste a las ${madrid(comida.t).hhmm} y no veo insulina apuntada.`
+        : "No hay insulina activa. ¿Has comido algo? Apúntalo y te saco la dosis.";
+      avisos.push({ tipo: "subida", titulo: `Subiendo: ${ult.v}${flecha(ult.tr)}`, texto: `Subes unos ${Math.round(pendiente * 15)} mg/dL cada 15 min. ${cuando} ${porque}`, espera: 60, url: "./#hoy" });
+    }
+  }
+
+  if (fresca && cfg.sinComida && !avisoSubida) {
     const hace1h = L.filter((p) => p.t >= ahora - 60 * 60e3);
     const min = hace1h.reduce((m, p) => (p.v < m.v ? p : m), hace1h[0] ?? ult);
     const comio = ev.some((e) => (e.tipo === "comida" || e.tipo === "hipo") && e.t >= ahora - 2.5 * 3600e3);
