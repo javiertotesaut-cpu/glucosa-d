@@ -1313,10 +1313,10 @@ function renderPrev(){const box=$('prevBox');const g=gFresca(),isf=num(prof.isf)
   if(document.activeElement?.id==='prevU')return prevTab();
   const alta=g.v>hi;$('prevTtl').textContent=alta?'Está alta: corrección y previsión':'Próximas 3 horas';
   if(alta){const r=calcular({g:g.v,tr:g.tr,fr:'correccion',at:Date.now()});const iobv=iob();
-    const sub='Glucosa '+fmt(g.v,0)+(g.tr?' '+TR[g.tr]:'')+' a las '+hhmm(g.t)+(iobv>0?' · descontada la insulina activa ('+fmt(iobv)+' u)':'');
+    const sub='Glucosa '+fmt(g.v,0)+(g.tr?' '+TR[g.tr]:'')+' a las '+hhmm(g.t)+' · contando la insulina activa ('+fmt(iobv)+' u) y la comida que aún sube';
     let h='<div class="dosebox" style="margin-top:4px"><div class="dlbl">Corrección sugerida de NovoRapid</div>';
     if(r.total!=null){h+='<div class="dose" style="font-size:60px">'+fmt(r.total)+' <span style="font-size:20px">u</span></div><p class="hint" style="margin:2px 0 0">'+esc(sub)+'</p>';
-      if(r.total===0)h+='<div class="alert info">Con la insulina que aún le actúa no hace falta corregir más: la cuenta da 0.</div>'}
+}
     h+=r.A.map(([c,t])=>'<div class="alert '+c+'">'+esc(t)+'</div>').join('');
     if(r.total!=null){if(prevU==null)prevU=r.total;
       h+='<details class="pvc"><summary>Ver la cuenta</summary><ul class="steps">'+r.S.map(([a,b])=>'<li><span>'+esc(a)+'</span><span>'+esc(b)+'</span></li>').join('')+'</ul></details>'+
@@ -1373,20 +1373,27 @@ function calcular({hc=0,g=null,tr='',fr,ej=false,ejTouched=false,at=Date.now()})
   if(ac.prevista)A.push(['info','Ejercicio previsto a las '+hhmm(ac.prevista.t)+(ac.prevista.desc?' ('+ac.prevista.desc+')':'')+': se aplica la reducción por ejercicio.']);
   else if(ac.hecha)A.push(['info','Hizo '+(ac.hecha.desc||'ejercicio')+' a las '+hhmm(ac.hecha.t)+': la sensibilidad puede estar más alta unas horas.']);
   const lr=lastRapid();if(lr&&lr.t<=at&&at-lr.t<2*36e5)A.push(['warn','Se puso '+fmt(lr.u)+' u de NovoRapid a las '+hhmm(lr.t)+'. Ojo con acumular dosis.']);
-  if(tr&&!num(prof.trend?.[tr]))A.push(['info','Flecha '+TR[tr]+' ('+TRN[tr]+'): no cambia la cuenta porque no hay ajuste por flecha en Perfil.']);
+  if(tr&&!num(prof.trend?.[tr])&&fr!=='correccion')A.push(['info','Flecha '+TR[tr]+' ('+TRN[tr]+'): no cambia la cuenta porque no hay ajuste por flecha en Perfil.']);
   const iobv=iob(at);let total=null;
   if(ok){
     const meal=needRatio?hc/ratio:0;S.push([needRatio?hc+' g ÷ '+ratio+' g/u ('+fr+')':'Sin carbohidratos',fmt(meal,2)+' u']);
     let mealAdj=meal;const ejp=num(prof.ej);
     if(ej&&ejp&&meal>0){mealAdj=meal*(1-ejp/100);S.push(['Ejercicio: −'+ejp+' % de la comida','−'+fmt(meal-mealAdj,2)+' u'])}
     else if(ej&&!ejp&&meal>0)A.push(['info','Ejercicio previsto: pon en Perfil cuánto % reduce y se aplicará solo.']);
-    let corr=0,gEf=g;
-    if(g!=null){const ta=num(prof.trend?.[tr]);if(ta){gEf=g+ta;S.push(['Ajuste por flecha '+TR[tr],(ta>0?'+':'')+ta+' mg/dL'])}
+    let corr=0,gEf=g,corrNet=null;
+    // Solo corrección: se corrige hasta donde acabará según la previsión (ya cuenta la insulina activa y la comida que aún sube)
+    const lg=lastGlu(),mismo=lg&&lg.v===g&&at-lg.t<20*60e3;
+    const pv=fr==='correccion'&&g!=null?prever(mismo?{at}:{at,g0:g,tr:tr||null,gt:at,v:null}):null;
+    if(pv){S.push(['Previsión sin corregir: hacia las '+hhmm(pv.fin.t)+', cuando acabe de actuar todo',r5(pv.fin.v)+' mg/dL']);
+      corr=(pv.fin.v-obj)/isf;S.push(['Corrección: ('+r5(pv.fin.v)+' − '+obj+') ÷ '+isf,(corr>=0?'+':'')+fmt(corr,2)+' u']);corrNet=corr;
+      if(pv.bajaEn){corrNet=Math.min(corrNet,0);A.push(['bad','Sin ponerse nada, la previsión ya baja de '+lo+' hacia las '+hhmm(pv.bajaEn)+'. No se corrige.'])}
+      else if(corr<=0)A.push(['info','La previsión ya acaba en unos '+r5(pv.fin.v)+' mg/dL contando la insulina activa: no hace falta corregir.'])}
+    else if(g!=null){const ta=num(prof.trend?.[tr]);if(ta){gEf=g+ta;S.push(['Ajuste por flecha '+TR[tr],(ta>0?'+':'')+ta+' mg/dL'])}
       corr=(gEf-obj)/isf;S.push(['Corrección: ('+gEf+' − '+obj+') ÷ '+isf,(corr>=0?'+':'')+fmt(corr,2)+' u'])}
     else A.push(['info','Sin glucosa actual: solo se calcula la parte de la comida.']);
-    let corrNet=corr;
+    if(corrNet==null){corrNet=corr;
     if(corr>0&&iobv>0){corrNet=Math.max(0,corr-iobv);S.push(['Insulina activa descontada de la corrección','−'+fmt(corr-corrNet,2)+' u'])}
-    else if(iobv>0)S.push(['Insulina activa ('+fmt(iobv)+' u): no se descuenta porque no hay corrección','0 u']);
+    else if(iobv>0)S.push(['Insulina activa ('+fmt(iobv)+' u): no se descuenta porque no hay corrección','0 u'])}
     const raw=Math.max(0,mealAdj+corrNet);total=Math.round(raw/paso)*paso;
     S.push(['Total (pluma de '+paso+' u)',fmt(total)+' u']);
     if(raw===0&&mealAdj+corrNet<0)A.push(['info','La corrección negativa supera la dosis de comida: la cuenta da 0.']);

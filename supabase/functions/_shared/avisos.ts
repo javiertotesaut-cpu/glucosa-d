@@ -3,7 +3,7 @@
 // (vapid_public, vapid_private, vapid_subject). Sin ellas no se envía nada.
 import webpush from "npm:web-push@3.6.7";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { correccion, fmt, hoyA, iob, LTR, madrid, num, rowAEv, TR, type Ev, type Perfil } from "./comun.ts";
+import { fmt, hoyA, iob, LTR, madrid, num, rowAEv, TR, type Ev, type Perfil } from "./comun.ts";
 
 let listo = false;
 async function claves(admin: SupabaseClient) {
@@ -90,12 +90,8 @@ export async function comprobarAvisos(admin: SupabaseClient) {
     const todaAlta = ventana.length >= 3 && ventana[0].t <= ahora - (cfg.altoMin - 10) * 60e3 && ventana.every((p) => p.v >= cfg.altoUmbral);
     const rapidaReciente = ev.some((e) => e.tipo === "rapida" && ahora - e.t < 60 * 60e3);
     if (todaAlta && !rapidaReciente) {
-      const act = iob(ev, prof, ahora);
-      const c = correccion(ult.v, ult.tr, prof, act);
-      const txt = c && c.redondeada > 0
-        ? `Con tu factor, la corrección serían ${fmt(c.redondeada)} u${act > 0.05 ? `, ya descontando ${fmt(act)} u activas` : ""}.`
-        : c ? `Con ${fmt(act)} u activas, la cuenta no pide corrección todavía.` : "Rellena tu factor y objetivo en Perfil para ver la corrección.";
-      avisos.push({ tipo: "alto", titulo: `Alta: ${ult.v}${flecha(ult.tr)}`, texto: `Llevas más de ${cfg.altoMin} min por encima de ${cfg.altoUmbral}. ${txt}`, espera: 90, url: "./#dosis" });
+      // La corrección se calcula en la app con la previsión (cuenta la comida que aún sube), así el número es siempre el mismo
+      avisos.push({ tipo: "alto", titulo: `Alta: ${ult.v}${flecha(ult.tr)}`, texto: `Llevas más de ${cfg.altoMin} min por encima de ${cfg.altoUmbral}. Toca para ver la corrección y cómo irás.`, espera: 90, url: "./#hoy" });
     }
   }
 
