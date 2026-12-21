@@ -1628,7 +1628,10 @@ $('cBtn').addEventListener('click',async()=>{try{await navigator.clipboard.write
 const CHAT_K='sintonia_chat';
 let chat=(()=>{try{return JSON.parse(localStorage.getItem(CHAT_K)||'[]')}catch{return[]}})();
 let chatBusy=null,chatTick=null;
-function chatGuarda(){try{localStorage.setItem(CHAT_K,JSON.stringify(chat.slice(-40)));localStorage.setItem(CHAT_K+'_corte',String(chatCorte))}catch{}}
+// Solo se guardan las 5 últimas preguntas anteriores; las más viejas se borran solas.
+function chatGuarda(){const ini=chatIni();let k=ini,n=0;while(k>0&&n<5){k--;if(chat[k].r==='yo')n++}
+  if(k>0)chat=chat.slice(k);chat=chat.slice(-60);
+  try{localStorage.setItem(CHAT_K,JSON.stringify(chat));localStorage.setItem(CHAT_K+'_corte',String(chatCorte))}catch{}}
 // La conversación "de ahora" son los mensajes seguidos (sin pausas de más de 3 horas) desde la última vez que se empezó una nueva.
 // Lo anterior se recoge en "Preguntas anteriores" para que la tarjeta no crezca sin fin.
 let chatCorte=+(localStorage.getItem(CHAT_K+'_corte')||0);
@@ -1734,7 +1737,7 @@ $('chatQ').addEventListener('input',e=>{const t=e.target;t.style.height='';t.sty
 $('chatSug').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>preguntar(b.textContent)));
 $('chatNuevo').addEventListener('click',()=>{chatCorte=Date.now();chatGuarda();renderChat()});
 $('chatBorrar').addEventListener('click',()=>{chat=chat.slice(chatIni());chatGuarda();renderChat()});
-renderChat();
+chatGuarda();renderChat();
 // "Analizar con el asistente": ahora la respuesta sale en el chat, se guarda y se le pueden hacer preguntas después.
 function analizar(){const n=+$('hDays').value;
   if(stats(n).ev.length<5&&sensor.length<200){chat.push({r:'yo',t:'Analiza mis últimos '+n+' días',ts:Date.now()},{r:'app',t:'Hacen falta más datos para buscar patrones. Sigue apuntando unos días.',ts:Date.now()});chatGuarda();renderChat();return}
