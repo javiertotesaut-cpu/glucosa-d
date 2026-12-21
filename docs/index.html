@@ -346,6 +346,17 @@ details[open]>summary .chev{transform:rotate(180deg)}
 @keyframes s{to{transform:rotate(360deg)}}
 .hidden{display:none!important}
 /* lo de siempre */
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px}.chat:empty{display:none}
+.chat .bu{max-width:88%;padding:11px 14px;border-radius:18px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:rise .3s var(--ease) both}
+.chat .yo{align-self:flex-end;background:var(--pri);color:var(--pri-ink);border-bottom-right-radius:6px;font-weight:700}
+.chat .app{align-self:flex-start;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:6px}
+.chat .app.err{background:var(--bad-soft)}.chat .app small{display:block;opacity:.65;font-size:12.5px;margin-top:6px}
+.chat .app.wait b{display:inline-block;animation:lat 1.2s ease-in-out infinite}
+@keyframes lat{50%{opacity:.35}}
+.chat .app button{min-height:40px;margin-top:8px;font-size:14.5px;padding:6px 14px}
+.chatin{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.chatin textarea{min-height:50px;max-height:160px;resize:none}
+.chatin button{flex:0 0 50px;width:50px;padding:0;border-radius:50%}.chatin button svg{width:22px;height:22px}
+.chatsug{margin-top:4px}.chips.chatsug button{background:var(--pri-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pri) 22%,transparent);padding:8px 16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{min-height:46px;max-width:100%;padding:6px 7px 6px 16px;border-radius:99px;font-size:15px;line-height:1.2;text-align:left;justify-content:space-between;background:var(--food-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--food) 22%,transparent);color:var(--ink);gap:10px}
 .chips button small{flex:none;font-size:13px;font-weight:900;color:#fff;background:var(--t-food);border-radius:99px;padding:6px 11px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 10px -3px color-mix(in srgb,var(--t-food) 60%,transparent)}
@@ -534,6 +545,20 @@ input[type=checkbox]{accent-color:var(--pri)}
       <button id="bkBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Descargar copia de seguridad</span></button>
     </div>
     <div id="aOut" class="out hidden"></div>
+  </div>
+  <div class="card" id="chatBox">
+    <div class="ttl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span><h2>Pregúntale a tu historial</h2></div>
+    <p class="hint" style="margin-top:0" id="chatIntro">Pregunta lo que quieras sobre lo que has apuntado y lo que ha medido el sensor, como si hablaras con alguien. Por ejemplo:</p>
+    <div class="chips chatsug" id="chatSug">
+      <button type="button">¿Cuántas unidades de NovoRapid me pongo al día?</button>
+      <button type="button">¿Cuántos gramos de hidratos comí el domingo?</button>
+      <button type="button">¿A qué hora suelo tener las bajadas?</button>
+      <button type="button">¿Qué día de esta semana fue el mejor?</button>
+    </div>
+    <div id="chatLog" class="chat" aria-live="polite"></div>
+    <form id="chatForm" class="chatin"><textarea id="chatQ" rows="1" placeholder="Escribe o dicta tu pregunta" aria-label="Tu pregunta"></textarea>
+      <button id="chatGo" class="pri" type="submit" aria-label="Preguntar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+    <div class="row" style="margin-top:6px"><button id="chatNuevo" type="button" class="ghost hidden">Empezar una conversación nueva</button></div>
   </div>
   <div class="card hidden" id="semBox">
     <div class="ttl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h2>Resumen de la semana</h2></div>
@@ -1593,16 +1618,98 @@ function plain(n){const s=stats(n);let out=`Resumen de ${n} días (hasta ${new D
   for(const e of s.ev){const x=evText(e);out+=`${dkey(new Date(e.t))} ${hhmm(e.t)} ${x.k}: ${x.v}${e.nota?' ('+e.nota+')':''}\n`}return out}
 $('cBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain(+$('hDays').value));$('cBtn').lastChild.textContent='Copiado'}catch{$('aOut').classList.remove('hidden');$('aOut').textContent=plain(+$('hDays').value)}
   setTimeout(()=>$('cBtn').lastChild.textContent='Copiar resumen',2000)});
-$('aBtn').addEventListener('click',async()=>{const o=$('aOut');o.classList.remove('hidden');
-  const n=+$('hDays').value;if(stats(n).ev.length<5&&sensor.length<200){o.textContent='Hacen falta más datos para buscar patrones. Sigue apuntando unos días.';return}
-  o.textContent='Analizando…';$('aBtn').disabled=true;
-  try{o.textContent=await askClaude(`Eres un asistente que ayuda a una mujer con diabetes tipo 1 (NovoRapid + basal), que conoce bien su diabetes, y a su marido a entender sus datos y mejorar. Lee los datos y responde en español, en texto plano sin Markdown, con frases cortas:
+/* ---------- pregúntale a tu historial (chat) ---------- */
+// La conversación se guarda en el móvil: si sales de la app o se bloquea la pantalla, al volver sigue ahí.
+const CHAT_K='sintonia_chat';
+let chat=(()=>{try{return JSON.parse(localStorage.getItem(CHAT_K)||'[]')}catch{return[]}})();
+let chatBusy=null,chatTick=null;
+function chatGuarda(){try{localStorage.setItem(CHAT_K,JSON.stringify(chat.slice(-30)))}catch{}}
+// Si la app se cerró a mitad de una respuesta, esa pregunta queda marcada para volver a hacerla.
+for(const m of chat)if(m.r==='app'&&m.wait){delete m.wait;m.err=1;m.t='Se cortó antes de que llegara la respuesta.'}
+function ctxCorto(){return 'Perfil: rango '+(prof.lo||70)+'-'+(prof.hi||180)+' mg/dL. Insulina rápida: NovoRapid. Basal: '+(prof.basal||'no indicada')+
+  '.\n'+(prof.nombre?'Se llama '+prof.nombre+'.\n':'')+'Rutina habitual: '+(prof.rutina||'no indicada')+'\n'+noTomaPrompt()}
+const diaLargo=t=>new Date(t).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+// Totales de cada día calculados aquí (no por Claude), para que las sumas salgan exactas.
+function datosHist(){const lo=num(prof.lo)||70,hi=num(prof.hi)||180,dias={};
+  const d=k=>dias[k]=dias[k]||{ev:[],sen:[]};
+  for(const e of events)d(dkey(new Date(e.t))).ev.push(e);
+  for(const p of sensor)d(dkey(new Date(p.t))).sen.push(p.v);
+  const keys=Object.keys(dias).sort(),res=[],det=[];
+  for(const k of keys){const {ev,sen}=dias[k],tipo=t=>ev.filter(e=>e.tipo===t),sum=(a,f)=>a.reduce((x,e)=>x+(e[f]||0),0);
+    const com=tipo('comida'),rap=tipo('rapida'),bas=tipo('basal'),hip=tipo('hipo'),act=tipo('actividad').filter(e=>!e.prevista);
+    const t=[];t.push('hidratos '+fmt(sum(com,'hc'),0)+' g en '+com.length+(com.length===1?' comida':' comidas'));
+    t.push('NovoRapid '+fmt(sum(rap,'u'))+' u en '+rap.length+(rap.length===1?' dosis':' dosis'));
+    if(bas.length)t.push('basal '+fmt(sum(bas,'u'))+' u');
+    if(hip.length)t.push(hip.length+' hipo'+(hip.length>1?'s':'')+' tratada'+(hip.length>1?'s':'')+' con '+fmt(sum(hip,'hc'),0)+' g HC');
+    if(act.length)t.push('actividad '+fmt(sum(act,'min'),0)+' min');
+    if(sen.length>=36){const m=sen.reduce((a,b)=>a+b,0)/sen.length,P=f=>Math.round(sen.filter(f).length/sen.length*100);
+      t.push('sensor: media '+Math.round(m)+' mg/dL, en rango '+P(v=>v>=lo&&v<=hi)+' %, bajo '+P(v=>v<lo)+' %, alto '+P(v=>v>hi)+' %, mín '+Math.min(...sen)+', máx '+Math.max(...sen))}
+    res.push(diaLargo(k+'T12:00:00')+' ('+k+'): '+t.join('; '));
+    if(ev.length)det.push(k+' '+new Date(k+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short'})+':\n'+ev.map(e=>{const x=evText(e);return '  '+hhmm(e.t)+' '+x.k+(x.v?': '+x.v:'')+(e.nota?' ('+e.nota+')':'')}).join('\n'))}
+  // Medias de los últimos 7, 14 y 30 días completos (sin hoy, que va a medias; solo días con algo apuntado).
+  const hoyK=dkey(new Date());
+  const medias=[7,14,30].map(n=>{const desde=new Date();desde.setHours(0,0,0,0);desde.setDate(desde.getDate()-n);
+    const ks=keys.filter(k=>k>=dkey(desde)&&k<hoyK&&dias[k].ev.length);if(!ks.length)return null;
+    const tot=(t,f)=>ks.reduce((a,k)=>a+dias[k].ev.filter(e=>e.tipo===t).reduce((x,e)=>x+(e[f]||0),0),0);
+    return 'Últimos '+n+' días completos, sin contar hoy ('+ks.length+' con datos apuntados): NovoRapid '+fmt(tot('rapida','u')/ks.length)+' u/día, hidratos '+fmt(tot('comida','hc')/ks.length,0)+' g/día, basal '+fmt(tot('basal','u')/ks.length)+' u/día.'}).filter(Boolean);
+  // Si no cabe todo, se quitan primero los detalles de los días más antiguos (los totales se quedan).
+  let detalle=det.join('\n');while(detalle.length>30000&&det.length>7){det.shift();detalle='(detalle solo desde '+det[0].slice(0,10)+')\n'+det.join('\n')}
+  return 'Hoy es '+diaLargo(Date.now())+', son las '+hhmm(Date.now())+'.\n'+ctxCorto()+
+    '\nRatios: '+JSON.stringify(prof.ratios||{})+', sensibilidad '+(prof.isf||'?')+', objetivo '+(prof.obj||'?')+'.\n\n'+
+    'MEDIAS YA CALCULADAS:\n'+(medias.join('\n')||'sin datos')+'\n\n'+
+    'TOTALES DE CADA DÍA (ya sumados, úsalos tal cual):\n'+(res.join('\n')||'sin datos')+'\n\n'+
+    'Glucosa del sensor por hora del día (días cargados del sensor: '+(sensor.length?dkey(new Date(sensor[0].t))+' a hoy':'ninguno')+'):\n'+(hourly(60)||'sin datos')+'\n\n'+
+    (pats.length?'Patrones que ya ha detectado la app:\n'+pats.map(p=>'- '+p.titulo+': '+p.texto).join('\n')+'\n\n':'')+
+    'TODO LO APUNTADO, DÍA A DÍA:\n'+(detalle||'nada')}
+function chatPrompt(q){const prev=chat.filter(m=>!m.wait&&!m.err).slice(-8).map(m=>(m.r==='yo'?'Ella: ':'Tú: ')+m.t).join('\n');
+  return `Eres el asistente de Sintonía, la app de una mujer con diabetes tipo 1 (NovoRapid + basal) que conoce bien su tratamiento. Te pregunta por su historial. Responde en español, en texto plano sin Markdown, corto y claro (2 a 6 frases), con las cifras exactas.
+Reglas:
+- Usa solo los datos de abajo. Para totales y medias usa los ya calculados; no vuelvas a sumar a mano si el total está.
+- Si pregunta por un día de la semana ("el domingo"), es el más reciente ya pasado o de hoy, salvo que diga otro; di la fecha a la que te refieres.
+- Si los datos no alcanzan para responder (por ejemplo, ese día no hay nada apuntado o el sensor no llega tan atrás), dilo y di qué falta. No te inventes nada.
+- No añadas avisos de consultar al médico.
+
+${datosHist()}
+${prev?'\nConversación hasta ahora:\n'+prev+'\n':''}
+Pregunta de ella: ${q}`}
+function renderChat(){const L=$('chatLog');if(!L)return;
+  L.innerHTML=chat.map((m,i)=>m.r==='yo'?'<div class="bu yo">'+esc(m.t)+'</div>':
+    '<div class="bu app'+(m.err?' err':'')+(m.wait?' wait':'')+'">'+(m.wait?'<b>Pensando…</b> <span id="chatSeg"></span>':esc(m.t))+
+    (m.err?'<br><button type="button" class="ghost" data-re="'+i+'">Volver a preguntar</button>':'')+
+    (!m.wait&&m.ts?'<small>'+esc(new Date(m.ts).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</small>':'')+'</div>').join('');
+  $('chatNuevo').classList.toggle('hidden',!chat.length||!!chatBusy);
+  $('chatSug').classList.toggle('hidden',chat.length>0);$('chatIntro').classList.toggle('hidden',chat.length>0);
+  $('chatGo').disabled=!!chatBusy;$('aBtn').disabled=!!chatBusy;
+  L.querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.re,q=chat[i-1];chat.splice(i-1,2);chatGuarda();
+    if(q?.analisis)analizar();else if(q)preguntar(q.t)}))}
+// Cuenta los segundos mientras espera y corta a los 2 minutos con un mensaje claro (antes se quedaba en "Analizando…" para siempre).
+async function chatPide(yo,prompt,max){if(chatBusy)return;
+  chat.push(yo,{r:'app',wait:1});chatGuarda();chatBusy=Date.now();renderChat();
+  $('chatBox').scrollIntoView({behavior:'smooth',block:'end'});
+  clearInterval(chatTick);chatTick=setInterval(()=>{const e=$('chatSeg');if(!e)return;const s=Math.round((Date.now()-chatBusy)/1000);
+    e.textContent=s+' s'+(s>=15?' · las respuestas largas tardan hasta un minuto; puedes seguir mirando la app':'')},1000);
+  const fin=(t,err)=>{const m=chat[chat.length-1];delete m.wait;m.t=t;m.ts=Date.now();if(err)m.err=1;chatGuarda()};
+  try{const t=await Promise.race([askClaude(prompt,null,max),new Promise((_,r)=>setTimeout(()=>r(new Error('tardó más de 2 minutos')),120e3))]);
+    fin(t.trim()||'No me ha llegado texto. Vuelve a probar.',!t.trim())}
+  catch(err){fin('No me llegó la respuesta'+(err?.message?' ('+err.message+')':'')+'. Suele pasar si se corta la conexión o se bloquea el móvil mientras espera.',1)}
+  finally{chatBusy=null;clearInterval(chatTick);renderChat();$('chatBox').scrollIntoView({behavior:'smooth',block:'end'})}}
+function preguntar(q){q=(q||'').trim();if(!q)return;$('chatQ').value='';$('chatQ').style.height='';chatPide({r:'yo',t:q,ts:Date.now()},chatPrompt(q),900)}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();preguntar($('chatQ').value)});
+$('chatQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();preguntar($('chatQ').value)}});
+$('chatQ').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
+$('chatSug').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>preguntar(b.textContent)));
+$('chatNuevo').addEventListener('click',()=>{chat=[];chatGuarda();renderChat()});
+renderChat();
+// "Analizar con el asistente": ahora la respuesta sale en el chat, se guarda y se le pueden hacer preguntas después.
+function analizar(){const n=+$('hDays').value;
+  if(stats(n).ev.length<5&&sensor.length<200){chat.push({r:'yo',t:'Analiza mis últimos '+n+' días',ts:Date.now()},{r:'app',t:'Hacen falta más datos para buscar patrones. Sigue apuntando unos días.',ts:Date.now()});chatGuarda();renderChat();return}
+  chatPide({r:'yo',t:'Analiza mis últimos '+n+' días',ts:Date.now(),analisis:1},`Eres un asistente que ayuda a una mujer con diabetes tipo 1 (NovoRapid + basal), que conoce bien su diabetes, y a su marido a entender sus datos y mejorar. Lee los datos y responde en español, en texto plano sin Markdown, con frases cortas:
 1) Tres o cuatro patrones que veas (horas con subidas o bajadas, comidas que la suben, efecto del ejercicio, estrés, sueño, cambios de rutina). Cita días y horas concretos.
 2) Lo que funciona bien.
 3) Qué probaría la próxima semana.
-Si los datos sugieren que un ratio, la corrección o la basal se quedan cortos o se pasan en alguna franja, dilo claramente, con los días que lo muestran y qué ajuste probarías. Si hay pocos datos, dilo.
+Si los datos sugieren que un ratio, la corrección o la basal se quedan cortos o se pasan en alguna franja, dilo claramente, con los días que lo muestran y qué ajuste probarías. Si hay pocos datos, dilo. Sé breve: unas 250 palabras como mucho.
 
-${ctx()}
+${ctxCorto()}
 Ratios actuales: ${JSON.stringify(prof.ratios||{})}, sensibilidad ${prof.isf||'?'}, objetivo ${prof.obj||'?'}, duración insulina activa ${prof.dia||4} h.
 
 ${pats.length?'Patrones que ya ha detectado la app (sección Patrones):\n'+pats.map(p=>'- '+p.titulo+': '+p.texto).join('\n')+'\n\n':''}Glucosa del sensor por hora del día:
@@ -1611,9 +1718,8 @@ ${hourly(n)||'sin datos del sensor'}
 Glucosa alrededor de comidas, dosis y ejercicio:
 ${aroundEvents(n)||'sin datos'}
 
-${plain(n)}`,null,2500)}
-  catch(err){o.textContent='No se pudo hacer el análisis ahora'+(err?.message?' ('+err.message+')':'')+'.'}
-  finally{$('aBtn').disabled=false}});
+${plain(n)}`,1600)}
+$('aBtn').addEventListener('click',analizar);
 
 /* ---------- informe para la consulta (PDF de 14 días) ---------- */
 // Se dibuja en el propio móvil con jsPDF (sin enviar datos a ningún sitio). Texto en Helvetica: sin símbolos fuera de Latin-1.
