@@ -299,6 +299,38 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .dayh .tag{margin:0;font-size:13px;padding:3px 11px;background:var(--pri-soft);color:light-dark(#0b6b5f,var(--pri))}
 .dspark{position:relative;height:64px;border-radius:16px;overflow:hidden;margin-bottom:8px;background:linear-gradient(160deg,var(--hero1),var(--hero2));box-shadow:inset 0 0 0 1px #ffffff1c,inset 0 1px 0 #ffffff30}
 .dspark svg{position:absolute;inset:0;width:100%;height:100%}
+/* día a día: semanas y días plegados con su resumen */
+.dpick{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--mute);margin:0}
+.dpick input{width:auto;min-height:38px;padding:4px 10px;font-size:14px}
+.wk{border-top:1px solid var(--line)}
+.wk:first-child{border-top:0}
+.wk>summary,.dia>summary{list-style:none;cursor:pointer;display:grid;align-items:center;-webkit-tap-highlight-color:transparent}
+.wk>summary::-webkit-details-marker,.dia>summary::-webkit-details-marker{display:none}
+.wk>summary{grid-template-columns:minmax(0,1fr) auto 22px;gap:4px 10px;padding:14px 2px}
+.wk>summary h3{margin:0;font-size:17px}
+.wk>summary .sub{grid-column:1;font-size:13px;font-weight:700;color:var(--mute)}
+.wk>summary .pc{grid-row:1/3;grid-column:2}
+.wk>summary .chev{grid-row:1/3;grid-column:3}
+.chev{width:20px;height:20px;color:var(--mute);transition:transform .3s var(--spring)}
+details[open]>summary .chev{transform:rotate(180deg)}
+.pc{font-size:13px;font-weight:900;padding:3px 10px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--act-soft);color:var(--ok)}
+.pc.mid{background:var(--food-soft);color:var(--warn)}.pc.low{background:var(--bad-soft);color:var(--bad)}.pc.na{background:var(--soft);color:var(--mute);font-weight:700}
+.wkb{padding:0 0 10px}
+.gsep{margin:16px 2px 2px;font-size:12.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.gsep+.wk{border-top:0}
+.dia{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;margin-bottom:8px}
+.dia>summary{grid-template-columns:minmax(0,1fr) auto 22px;gap:3px 10px;padding:11px 12px}
+.dia>summary .dn{font-weight:900;font-size:16px}
+.dia>summary .dn::first-letter{text-transform:uppercase}
+.dia>summary .ds{grid-column:1;font-size:13px;font-weight:700;color:var(--mute);line-height:1.35}
+.dia>summary .pc{grid-row:1/3;grid-column:2}
+.dia>summary .chev{grid-row:1/3;grid-column:3}
+.tbar{grid-column:1/-1;display:flex;height:5px;border-radius:99px;overflow:hidden;background:var(--line);margin-top:4px}
+.tbar i{display:block;height:100%}
+.diab{padding:0 12px 6px;animation:rise .3s var(--ease) both}
+.dia.hoy{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pri) 45%,transparent)}
+.dia.salto{animation:flash 1.6s var(--ease)}
+@keyframes flash{0%,40%{box-shadow:inset 0 0 0 3px var(--pri)}}
 .dspark path,.dspark line{vector-effect:non-scaling-stroke}
 .dspark span{position:absolute;bottom:3px;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;opacity:.6;font-variant-numeric:tabular-nums}
 #thumb{max-width:120px;max-height:120px;border-radius:16px;display:none;box-shadow:0 0 0 3px var(--bg),0 8px 20px -6px rgb(16 48 44/.35)}
@@ -517,7 +549,13 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div class="row" style="margin-top:12px"><button id="infBtn" class="blue" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>Preparar informe PDF</span></button></div>
     <div id="infOut"></div>
   </div>
-  <div id="days"></div>
+  <div class="card" id="diaBox">
+    <div class="row" style="justify-content:space-between"><div class="ttl" style="margin:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><h2>Día a día</h2></div>
+      <label class="dpick">Ir a un día<input type="date" id="dPick" aria-label="Ir a un día"></label></div>
+    <p class="hint" style="margin:8px 0 4px">Cada día está recogido con su resumen. Tócalo para ver todo lo que se apuntó.</p>
+    <div id="days"></div>
+    <div class="row" style="margin-top:6px"><button id="dMas" type="button" class="ghost hidden">Ver meses anteriores</button></div>
+  </div>
 </section>
 
 <!-- PERFIL -->
@@ -1449,7 +1487,7 @@ function stats(n){const since=new Date();since.setHours(0,0,0,0);since.setDate(s
 let hAnim=true;
 const HIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>';
 /* curva pequeña de cada día, con los mismos colores que la gráfica de Hoy */
-function daySpark(k,lo,hi){const d0=+new Date(k+'T00:00:00'),S=sensor.filter(p=>p.t>=d0&&p.t<d0+864e5);if(S.length<6)return ['',''];
+function daySpark(k,lo,hi,S){const d0=+new Date(k+'T00:00:00');if(S.length<6)return ['',''];
   const W=300,H=64,top=6,bot=H-16,vmin=40,vmax=Math.max(250,...S.map(p=>p.v+15));
   const X=t=>(t-d0)/864e5*W,Y=v=>bot-(Math.max(vmin,Math.min(vmax,v))-vmin)/(vmax-vmin)*(bot-top),f=y=>Math.max(0,Math.min(1,(y-top)/(bot-top))).toFixed(4);
   const yHi=Y(hi),yLo=Y(lo),id='ds'+k.replace(/-/g,'');
@@ -1477,10 +1515,90 @@ function renderHist(){const n=+$('hDays').value,s=stats(n),T=s.gl.length;const p
     ['GMI (HbA1c estimada)',s.gmi==null?'--':fmt(s.gmi,1)+' %',s.cv==null?'':'variabilidad '+fmt(s.cv,0)+' %','bas',HIC],['HC al día',fmt(s.hc,0)+' g','días con datos: '+s.nd,'food',IC.comida],['NovoRapid al día',fmt(s.rap)+' u','','ins',IC.rapida],['Bajadas',s.hipos,s.useSensor?'episodios bajo '+s.lo:'lecturas bajas + hipos','bad',IC.hipo]]
     .map(([a,b,c,k,ic])=>'<div class="kpi"><span class="ico '+k+'" aria-hidden="true">'+ic+'</span><span class="l">'+esc(a)+'</span><b>'+esc(b)+'</b><span class="h">'+esc(c)+'</span></div>').join('');
   hAnim=false;
-  const byDay={};for(const e of events){const k=dkey(new Date(e.t));(byDay[k]=byDay[k]||[]).push(e)}
-  const keys=Object.keys(byDay).sort().reverse().slice(0,n);
-  $('days').innerHTML=keys.map(k=>{const ev=byDay[k].slice().reverse();const d=new Date(k+'T12:00:00'),sp=daySpark(k,s.lo,s.hi);
-    return '<div class="card"><div class="dayh"><h3 class="day-h">'+esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+'</h3>'+sp[1]+'</div>'+sp[0]+'<div class="evs">'+ev.map(e=>evRow(e)).join('')+'</div></div>'}).join('')||'<p class="hint">Sin registros todavía.</p>'}
+  renderDias(s.lo,s.hi)}
+/* ---------- día a día ----------
+   Grupos plegados (se abre la semana actual) y dentro cada día plegado con su resumen.
+   Las 4 últimas semanas van por semanas y lo anterior por meses (3 meses, y se pueden pedir más). "Ir a un día" busca cualquier fecha,
+   aunque sea de hace meses (la trae de la base de datos si no está cargada). */
+const dOpen={w:new Set(),d:new Set(),ini:false};let dMeses=3,dSalto=null;
+const senSem={};      // lecturas de semanas antiguas, pedidas al abrirlas: {lunes:[{t,v}]}
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>';
+const lunes=k=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return dkey(d)};
+const masDias=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dkey(d)};
+function senDesde(){return Date.now()-Math.max(2,+($('hDays')?.value||14))*864e5}
+function senDia(k){const d0=+new Date(k+'T00:00:00'),d1=d0+864e5,w=senSem[lunes(k)];
+  const src=d0>=senDesde()||!w?sensor:w;return src.filter(p=>p.t>=d0&&p.t<d1)}
+async function cargaSemana(w){if(senSem[w]||+new Date(w+'T00:00:00')>=senDesde())return false;senSem[w]=[];
+  const a=new Date(w+'T00:00:00').toISOString(),b=new Date(masDias(w,7)+'T00:00:00').toISOString();let out=[];
+  try{for(let p=0;p<10;p++){const {data,error}=await sb.from('lecturas').select('t,v').gte('t',a).lt('t',b).order('t').range(p*1000,p*1000+999);
+    if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)break}}catch{delete senSem[w];return false}
+  senSem[w]=out.map(r=>({t:new Date(r.t).getTime(),v:r.v}));return true}
+function tir(S,lo,hi){if(S.length<6)return null;let b=0,o=0,a=0;for(const p of S){if(p.v<lo)b++;else if(p.v>hi)a++;else o++}const T=S.length;
+  return{b:b/T*100,o:o/T*100,a:a/T*100,avg:S.reduce((x,p)=>x+p.v,0)/T}}
+const pcTag=r=>r?'<span class="pc '+(r.o>=70?'':r.o>=50?'mid':'low')+'">'+Math.round(r.o)+' %</span>':'<span class="pc na">sin sensor</span>';
+const tBar=r=>r?'<span class="tbar" aria-hidden="true"><i style="width:'+r.b.toFixed(1)+'%;background:var(--bad)"></i><i style="width:'+r.o.toFixed(1)+'%;background:var(--ok)"></i><i style="width:'+r.a.toFixed(1)+'%;background:var(--warn)"></i></span>':'';
+function resDia(ev,S,lo){const n=t=>ev.filter(e=>e.tipo===t);const com=n('comida'),hc=com.reduce((a,e)=>a+(e.hc||0),0),u=n('rapida').reduce((a,e)=>a+(e.u||0),0);
+  let baj=0,pl=false;for(const p of S){const l=p.v<lo;if(l&&!pl)baj++;pl=l}if(S.length<6)baj=n('hipo').length;
+  const t=[];if(com.length)t.push(com.length+(com.length===1?' comida':' comidas')+' · '+fmt(hc,0)+' g HC');if(u)t.push(fmt(u)+' u NovoRapid');
+  if(baj)t.push(baj+(baj===1?' bajada':' bajadas'));if(!t.length)t.push(ev.length?ev.length+(ev.length===1?' registro':' registros'):'Nada apuntado');return t.join(' · ')}
+function nomSemana(w){const hoy=lunes(dkey(new Date()));if(w===hoy)return 'Esta semana';if(w===masDias(hoy,-7))return 'Semana pasada';
+  const a=new Date(w+'T12:00:00'),b=new Date(masDias(w,6)+'T12:00:00'),m=d=>d.toLocaleDateString('es-ES',{month:'long'});
+  return 'Del '+a.getDate()+(a.getMonth()===b.getMonth()?'':' de '+m(a))+' al '+b.getDate()+' de '+m(b)}
+/* Grupos: las 4 últimas semanas (esta y las 3 anteriores) van por semanas;
+   lo más antiguo va por meses. Ids: "w:lunes" o "m:AAAA-MM". */
+const corteSem=()=>masDias(lunes(dkey(new Date())),-21);
+const grupoDe=k=>lunes(k)>=corteSem()?'w:'+lunes(k):'m:'+k.slice(0,7);
+const cargada=w=>!!senSem[w]||+new Date(w+'T00:00:00')>=senDesde();
+function gruposConDatos(){const hoyK=dkey(new Date()),byDay={};
+  for(const e of events){const k=dkey(new Date(e.t));(byDay[k]=byDay[k]||[]).push(e)}
+  for(const p of sensor){const k=dkey(new Date(p.t));byDay[k]=byDay[k]||[]}
+  const gr={};for(const k of Object.keys(byDay)){if(k>hoyK)continue;const g=grupoDe(k);(gr[g]=gr[g]||[]).push(k)}
+  const ids=Object.keys(gr).sort((a,b)=>(b.slice(2)>a.slice(2)?1:-1));     // de lo más nuevo a lo más viejo
+  return {byDay,gr,ids,sem:ids.filter(g=>g[0]==='w'),mes:ids.filter(g=>g[0]==='m')}}
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function nomMes(m){const [y,mm]=m.split('-');const n=MESES[+mm-1];return n[0].toUpperCase()+n.slice(1)+(+y===new Date().getFullYear()?'':' '+y)}
+function renderDias(lo,hi){const hoyK=dkey(new Date()),{byDay,gr,sem,mes}=gruposConDatos();
+  if(!dOpen.ini&&sem.concat(mes).length){const ids=sem.concat(mes);dOpen.w.add(ids[0]);if(gr[ids[0]].length<3&&ids[1])dOpen.w.add(ids[1]);dOpen.ini=true}   // el lunes se abre también la semana pasada
+  const vis=sem.concat(mes.slice(0,dMeses));
+  const diaHTML=k=>{const ev=byDay[k].slice().reverse(),S=senDia(k),r=tir(S,lo,hi),d=new Date(k+'T12:00:00'),ab=dOpen.d.has(k);
+    const f=d.toLocaleDateString('es-ES',{day:'numeric',month:'long'}),nom=k===hoyK?'Hoy, '+f:k===masDias(hoyK,-1)?'Ayer, '+f:d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+    return '<details class="dia'+(k===hoyK?' hoy':'')+(k===dSalto?' salto':'')+'" data-d="'+k+'"'+(ab?' open':'')+'><summary><span class="dn">'+esc(nom)+'</span><span class="ds">'+esc(resDia(ev,S,lo))+'</span>'+(r||cargada(lunes(k))?pcTag(r):'')+CHEV+tBar(r)+'</summary>'+
+      (ab?'<div class="diab">'+daySpark(k,lo,hi,S)[0]+'<div class="evs">'+(ev.length?ev.map(e=>evRow(e)).join(''):'<p class="hint">No se apuntó nada este día.</p>')+'</div></div>':'')+'</details>'};
+  let h='',puestoMes=false;
+  for(const g of vis){const ks=gr[g].sort().reverse(),abierta=dOpen.w.has(g),id=g.slice(2),nd=ks.length;
+    const listo=[...new Set(ks.map(lunes))].every(cargada),rg=listo?tir(ks.flatMap(senDia),lo,hi):null;let tit,sub;
+    if(g[0]==='w'){const a=new Date(id+'T12:00:00'),b=new Date(masDias(id,6)+'T12:00:00');tit=nomSemana(id);
+      sub=(tit.startsWith('Del')?'':a.getDate()+' – '+b.getDate()+' '+b.toLocaleDateString('es-ES',{month:'short'}).replace('.','')+' · ')}
+    else{if(!puestoMes){h+='<p class="hint gsep">Meses anteriores</p>';puestoMes=true}
+      tit=nomMes(id);const a=+ks[nd-1].slice(8),b=+ks[0].slice(8);sub='del '+a+' al '+b+' · '}
+    sub+=nd+(nd===1?' día':' días')+(rg?' · media '+fmt(rg.avg,0):'');
+    h+='<details class="wk'+(g[0]==='m'?' mes':'')+'" data-w="'+g+'"'+(abierta?' open':'')+'><summary><h3>'+esc(tit)+'</h3><span class="sub">'+esc(sub)+'</span>'+(listo?pcTag(rg):'')+CHEV+'</summary><div class="wkb">'+
+      (abierta?ks.map(diaHTML).join(''):'')+'</div></details>'}
+  $('days').innerHTML=h||'<p class="hint">Sin registros todavía.</p>';
+  $('dMas').classList.toggle('hidden',mes.length<=dMeses);dSalto=null;
+  // lecturas de las semanas recientes que aún no están cargadas, en segundo plano, para ver su % en rango
+  const faltan=sem.map(g=>g.slice(2)).filter(w=>!cargada(w));
+  if(faltan.length&&!renderDias.ocupado){renderDias.ocupado=true;(async()=>{let n=0;for(const w of faltan)if(await cargaSemana(w))n++;renderDias.ocupado=false;if(n)reDias()})()}}
+const reDias=()=>renderDias(num(prof.lo)||70,num(prof.hi)||180);
+async function cargaGrupo(g){const {gr}=gruposConDatos();let n=0;for(const w of new Set((gr[g]||[]).map(lunes)))if(await cargaSemana(w))n++;return n>0}
+$('days').addEventListener('toggle',async ev=>{const el=ev.target;if(!el.matches?.('details.wk,details.dia'))return;
+  const set=el.classList.contains('wk')?dOpen.w:dOpen.d,k=el.dataset.w||el.dataset.d;
+  if(el.open===set.has(k))return;el.open?set.add(k):set.delete(k);reDias();
+  if(el.open&&el.dataset.w&&await cargaGrupo(k))reDias()},true);
+$('dMas').addEventListener('click',()=>{dMeses+=3;reDias()});
+$('dPick').max=dkey(new Date());
+$('dPick').addEventListener('change',async()=>{const k=$('dPick').value;if(!k||k>dkey(new Date()))return;
+  const d0=+new Date(k+'T00:00:00');
+  if(d0<Date.now()-DIAS*864e5&&!events.some(e=>dkey(new Date(e.t))===k)){   // más antiguo que lo cargado: traerlo
+    try{const {data,error}=await sb.from('eventos').select('id,t,tipo,datos').gte('t',new Date(d0).toISOString()).lt('t',new Date(d0+864e5).toISOString()).order('t');
+      if(error)throw error;const ids=new Set(events.map(e=>e.id));events=[...events,...(data||[]).map(rowToEv).filter(e=>!ids.has(e.id))].sort((a,b)=>a.t-b.t)}catch{}}
+  await cargaSemana(lunes(k));
+  if(!events.some(e=>dkey(new Date(e.t))===k)&&!senDia(k).length){reDias();
+    $('days').insertAdjacentHTML('afterbegin','<p class="alert info">No hay nada apuntado el '+esc(new Date(k+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'.</p>');return}
+  const g=grupoDe(k);dOpen.w.add(g);dOpen.d.add(k);dSalto=k;
+  const pos=gruposConDatos().mes.indexOf(g);if(pos>=dMeses)dMeses=pos+1;
+  reDias();document.querySelector('#days details.dia[data-d="'+k+'"]')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(g[0]==='m'&&await cargaGrupo(g))reDias()});
 document.querySelectorAll('#hSeg button').forEach(b=>b.addEventListener('click',()=>{$('hDays').value=b.dataset.d;hAnim=true;$('hDays').dispatchEvent(new Event('change'))}));
 $('hDays').addEventListener('change',async()=>{renderHist();await loadSensor().catch(()=>{});renderHist()});
 function hourly(n){const since=Date.now()-n*864e5;const b=Array.from({length:24},()=>[]);for(const s of sensor)if(s.t>=since)b[new Date(s.t).getHours()].push(s.v);
