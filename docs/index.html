@@ -356,6 +356,9 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .chat .app button{min-height:40px;margin-top:8px;font-size:14.5px;padding:6px 14px}
 .chatin{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.chatin textarea{min-height:50px;max-height:160px;resize:none}
 .chatin button{flex:0 0 50px;width:50px;padding:0;border-radius:50%}.chatin button svg{width:22px;height:22px}
+.chatant{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.chatant>summary{cursor:pointer;font-weight:800;color:var(--pri);padding:8px 0}
+.chatold{border-radius:14px;background:var(--soft);margin-top:8px;padding:0 12px}.chatold summary{cursor:pointer;padding:11px 0;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.chatold summary span{flex:1;min-width:0}.chatold summary small{flex-shrink:0;padding-top:2px;opacity:.65;font-weight:600;white-space:nowrap;font-size:12.5px}.chatold .out{margin:0 0 12px;background:var(--bg)}
 .chatsug{margin-top:4px}.chips.chatsug button{background:var(--pri-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pri) 22%,transparent);padding:8px 16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{min-height:46px;max-width:100%;padding:6px 7px 6px 16px;border-radius:99px;font-size:15px;line-height:1.2;text-align:left;justify-content:space-between;background:var(--food-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--food) 22%,transparent);color:var(--ink);gap:10px}
@@ -559,6 +562,8 @@ input[type=checkbox]{accent-color:var(--pri)}
     <form id="chatForm" class="chatin"><textarea id="chatQ" rows="1" placeholder="Escribe o dicta tu pregunta" aria-label="Tu pregunta"></textarea>
       <button id="chatGo" class="pri" type="submit" aria-label="Preguntar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
     <div class="row" style="margin-top:6px"><button id="chatNuevo" type="button" class="ghost hidden">Empezar una conversación nueva</button></div>
+    <details id="chatAnt" class="hidden chatant"><summary id="chatAntN"></summary><div id="chatAntLista"></div>
+      <div class="row" style="margin-top:6px"><button id="chatBorrar" type="button" class="ghost">Borrar las preguntas anteriores</button></div></details>
   </div>
   <div class="card hidden" id="semBox">
     <div class="ttl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h2>Resumen de la semana</h2></div>
@@ -1623,17 +1628,25 @@ $('cBtn').addEventListener('click',async()=>{try{await navigator.clipboard.write
 const CHAT_K='sintonia_chat';
 let chat=(()=>{try{return JSON.parse(localStorage.getItem(CHAT_K)||'[]')}catch{return[]}})();
 let chatBusy=null,chatTick=null;
-function chatGuarda(){try{localStorage.setItem(CHAT_K,JSON.stringify(chat.slice(-30)))}catch{}}
+function chatGuarda(){try{localStorage.setItem(CHAT_K,JSON.stringify(chat.slice(-40)));localStorage.setItem(CHAT_K+'_corte',String(chatCorte))}catch{}}
+// La conversación "de ahora" son los mensajes seguidos (sin pausas de más de 3 horas) desde la última vez que se empezó una nueva.
+// Lo anterior se recoge en "Preguntas anteriores" para que la tarjeta no crezca sin fin.
+let chatCorte=+(localStorage.getItem(CHAT_K+'_corte')||0);
+function chatIni(){let i=chat.length;if(!i)return 0;
+  if(chatBusy==null&&Date.now()-(chat[i-1].ts||0)>3*36e5&&!chat[i-1].wait)return i;
+  i--;while(i>0&&(chat[i].ts||Date.now())-(chat[i-1].ts||0)<3*36e5)i--;
+  while(i<chat.length&&(chat[i].ts||Date.now())<=chatCorte)i++;
+  if(i<chat.length&&chat[i].r==='app')i--;return Math.max(0,i)}
 // Si la app se cerró a mitad de una respuesta, esa pregunta queda marcada para volver a hacerla.
 for(const m of chat)if(m.r==='app'&&m.wait){delete m.wait;m.err=1;m.t='Se cortó antes de que llegara la respuesta.'}
 function ctxCorto(){return 'Perfil: rango '+(prof.lo||70)+'-'+(prof.hi||180)+' mg/dL. Insulina rápida: NovoRapid. Basal: '+(prof.basal||'no indicada')+
   '.\n'+(prof.nombre?'Se llama '+prof.nombre+'.\n':'')+'Rutina habitual: '+(prof.rutina||'no indicada')+'\n'+noTomaPrompt()}
 const diaLargo=t=>new Date(t).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 // Totales de cada día calculados aquí (no por Claude), para que las sumas salgan exactas.
-function datosHist(){const lo=num(prof.lo)||70,hi=num(prof.hi)||180,dias={};
+function datosHist(S){S=S||sensor;const lo=num(prof.lo)||70,hi=num(prof.hi)||180,dias={};
   const d=k=>dias[k]=dias[k]||{ev:[],sen:[]};
   for(const e of events)d(dkey(new Date(e.t))).ev.push(e);
-  for(const p of sensor)d(dkey(new Date(p.t))).sen.push(p.v);
+  for(const p of S)d(dkey(new Date(p.t))).sen.push(p.v);
   const keys=Object.keys(dias).sort(),res=[],det=[];
   for(const k of keys){const {ev,sen}=dias[k],tipo=t=>ev.filter(e=>e.tipo===t),sum=(a,f)=>a.reduce((x,e)=>x+(e[f]||0),0);
     const com=tipo('comida'),rap=tipo('rapida'),bas=tipo('basal'),hip=tipo('hipo'),act=tipo('actividad').filter(e=>!e.prevista);
@@ -1658,10 +1671,22 @@ function datosHist(){const lo=num(prof.lo)||70,hi=num(prof.hi)||180,dias={};
     '\nRatios: '+JSON.stringify(prof.ratios||{})+', sensibilidad '+(prof.isf||'?')+', objetivo '+(prof.obj||'?')+'.\n\n'+
     'MEDIAS YA CALCULADAS:\n'+(medias.join('\n')||'sin datos')+'\n\n'+
     'TOTALES DE CADA DÍA (ya sumados, úsalos tal cual):\n'+(res.join('\n')||'sin datos')+'\n\n'+
-    'Glucosa del sensor por hora del día (días cargados del sensor: '+(sensor.length?dkey(new Date(sensor[0].t))+' a hoy':'ninguno')+'):\n'+(hourly(60)||'sin datos')+'\n\n'+
+    'Glucosa del sensor por hora del día (datos del sensor desde '+(S.length?dkey(new Date(S[0].t)):'ningún día')+'):\n'+(porHora(S)||'sin datos')+'\n\n'+
     (pats.length?'Patrones que ya ha detectado la app:\n'+pats.map(p=>'- '+p.titulo+': '+p.texto).join('\n')+'\n\n':'')+
     'TODO LO APUNTADO, DÍA A DÍA:\n'+(detalle||'nada')}
-function chatPrompt(q){const prev=chat.filter(m=>!m.wait&&!m.err).slice(-8).map(m=>(m.r==='yo'?'Ella: ':'Tú: ')+m.t).join('\n');
+function porHora(S){const b=Array.from({length:24},()=>[]);for(const p of S)b[new Date(p.t).getHours()].push(p.v);
+  return b.map((a,h)=>a.length?pad(h)+'h: media '+Math.round(a.reduce((x,y)=>x+y,0)/a.length)+', mín '+Math.min(...a)+', máx '+Math.max(...a):null).filter(Boolean).join('\n')}
+// Para el chat, 30 días del sensor aunque arriba se estén mirando 7 o 14 (se guardan 10 minutos).
+let senChat=null;
+async function sensor30(){const desde=Date.now()-30*864e5;if(!sb||(sensor.length&&sensor[0].t<=desde+864e5))return sensor;
+  if(senChat&&Date.now()-senChat.at<10*60e3)return senChat.S;
+  try{let out=[];for(let p=0;p<30;p++){const {data,error}=await sb.from('lecturas').select('t,v').gte('t',new Date(desde).toISOString()).order('t').range(p*1000,p*1000+999);
+      if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)break}
+    if(!out.length)return sensor;
+    const S=out.map(r=>({t:new Date(r.t).getTime(),v:r.v}));senChat={at:Date.now(),S};return S}catch{return sensor}}
+async function chatPrompt(q,prev){const S=await sensor30();
+  return chatPromptCon(q,prev,S)}
+function chatPromptCon(q,prev,S){prev=prev.map(m=>(m.r==='yo'?'Ella: ':'Tú: ')+m.t).join('\n');
   return `Eres el asistente de Sintonía, la app de una mujer con diabetes tipo 1 (NovoRapid + basal) que conoce bien su tratamiento. Te pregunta por su historial. Responde en español, en texto plano sin Markdown, corto y claro (2 a 6 frases), con las cifras exactas.
 Reglas:
 - Usa solo los datos de abajo. Para totales y medias usa los ya calculados; no vuelvas a sumar a mano si el total está.
@@ -1669,16 +1694,23 @@ Reglas:
 - Si los datos no alcanzan para responder (por ejemplo, ese día no hay nada apuntado o el sensor no llega tan atrás), dilo y di qué falta. No te inventes nada.
 - No añadas avisos de consultar al médico.
 
-${datosHist()}
+${datosHist(S)}
 ${prev?'\nConversación hasta ahora:\n'+prev+'\n':''}
 Pregunta de ella: ${q}`}
-function renderChat(){const L=$('chatLog');if(!L)return;
-  L.innerHTML=chat.map((m,i)=>m.r==='yo'?'<div class="bu yo">'+esc(m.t)+'</div>':
+function burbuja(m,i){return m.r==='yo'?'<div class="bu yo">'+esc(m.t)+'</div>':
     '<div class="bu app'+(m.err?' err':'')+(m.wait?' wait':'')+'">'+(m.wait?'<b>Pensando…</b> <span id="chatSeg"></span>':esc(m.t))+
     (m.err?'<br><button type="button" class="ghost" data-re="'+i+'">Volver a preguntar</button>':'')+
-    (!m.wait&&m.ts?'<small>'+esc(new Date(m.ts).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</small>':'')+'</div>').join('');
-  $('chatNuevo').classList.toggle('hidden',!chat.length||!!chatBusy);
-  $('chatSug').classList.toggle('hidden',chat.length>0);$('chatIntro').classList.toggle('hidden',chat.length>0);
+    (!m.wait&&m.ts?'<small>'+esc(cuando(m.ts))+'</small>':'')+'</div>'}
+const cuando=t=>new Date(t).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function renderChat(){const L=$('chatLog');if(!L)return;const ini=chatIni(),ant=[];
+  for(let i=0;i<ini;i++){const m=chat[i];if(m.r==='yo')ant.push([m,chat[i+1]?.r==='app'?chat[i+1]:null])}
+  $('chatAnt').classList.toggle('hidden',!ant.length);
+  $('chatAntN').textContent=ant.length===1?'1 pregunta anterior':ant.length+' preguntas anteriores';
+  $('chatAntLista').innerHTML=ant.reverse().map(([y,a])=>'<details class="chatold"><summary><span>'+esc(y.t)+'</span><small>'+esc(cuando(y.ts))+'</small></summary><div class="out">'+esc(a?a.t:'Sin respuesta')+'</div></details>').join('');
+  const cur=chat.slice(ini);
+  L.innerHTML=cur.map((m,k)=>burbuja(m,ini+k)).join('');
+  $('chatNuevo').classList.toggle('hidden',!cur.length||!!chatBusy);
+  $('chatSug').classList.toggle('hidden',cur.length>0);$('chatIntro').classList.toggle('hidden',cur.length>0);
   $('chatGo').disabled=!!chatBusy;$('aBtn').disabled=!!chatBusy;
   L.querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.re,q=chat[i-1];chat.splice(i-1,2);chatGuarda();
     if(q?.analisis)analizar();else if(q)preguntar(q.t)}))}
@@ -1689,16 +1721,19 @@ async function chatPide(yo,prompt,max){if(chatBusy)return;
   clearInterval(chatTick);chatTick=setInterval(()=>{const e=$('chatSeg');if(!e)return;const s=Math.round((Date.now()-chatBusy)/1000);
     e.textContent=s+' s'+(s>=15?' · las respuestas largas tardan hasta un minuto; puedes seguir mirando la app':'')},1000);
   const fin=(t,err)=>{const m=chat[chat.length-1];delete m.wait;m.t=t;m.ts=Date.now();if(err)m.err=1;chatGuarda()};
-  try{const t=await Promise.race([askClaude(prompt,null,max),new Promise((_,r)=>setTimeout(()=>r(new Error('tardó más de 2 minutos')),120e3))]);
+  try{if(typeof prompt==='function')prompt=await prompt();
+    const t=await Promise.race([askClaude(prompt,null,max),new Promise((_,r)=>setTimeout(()=>r(new Error('tardó más de 2 minutos')),120e3))]);
     fin(t.trim()||'No me ha llegado texto. Vuelve a probar.',!t.trim())}
   catch(err){fin('No me llegó la respuesta'+(err?.message?' ('+err.message+')':'')+'. Suele pasar si se corta la conexión o se bloquea el móvil mientras espera.',1)}
   finally{chatBusy=null;clearInterval(chatTick);renderChat();$('chatBox').scrollIntoView({behavior:'smooth',block:'end'})}}
-function preguntar(q){q=(q||'').trim();if(!q)return;$('chatQ').value='';$('chatQ').style.height='';chatPide({r:'yo',t:q,ts:Date.now()},chatPrompt(q),900)}
+function preguntar(q){q=(q||'').trim();if(!q||chatBusy)return;$('chatQ').value='';$('chatQ').style.height='';
+  const prev=chat.slice(chatIni()).filter(m=>!m.wait&&!m.err).slice(-8);chatPide({r:'yo',t:q,ts:Date.now()},()=>chatPrompt(q,prev),900)}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();preguntar($('chatQ').value)});
 $('chatQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();preguntar($('chatQ').value)}});
 $('chatQ').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
 $('chatSug').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>preguntar(b.textContent)));
-$('chatNuevo').addEventListener('click',()=>{chat=[];chatGuarda();renderChat()});
+$('chatNuevo').addEventListener('click',()=>{chatCorte=Date.now();chatGuarda();renderChat()});
+$('chatBorrar').addEventListener('click',()=>{chat=chat.slice(chatIni());chatGuarda();renderChat()});
 renderChat();
 // "Analizar con el asistente": ahora la respuesta sale en el chat, se guarda y se le pueden hacer preguntas después.
 function analizar(){const n=+$('hDays').value;
