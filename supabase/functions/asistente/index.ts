@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
   if (miembro !== true) return json({ error: "no autorizado" }, 401);
   if (!KEY) return json({ error: "Falta ANTHROPIC_API_KEY en los secretos de Supabase" }, 500);
 
-  let body: { prompt?: string; imagen?: string; max?: number };
+  let body: { prompt?: string; imagen?: string; max?: number; esfuerzo?: string };
   try { body = await req.json(); } catch { return json({ error: "cuerpo no válido" }, 400); }
   const prompt = String(body.prompt ?? "").slice(0, 60000);
   if (!prompt) return json({ error: "sin texto" }, 400);
@@ -34,13 +34,25 @@ Deno.serve(async (req) => {
   }
   content.push({ type: "text", text: prompt });
 
+  // El modelo piensa antes de escribir y ese razonamiento también gasta max_tokens: con un tope bajo
+  // se le acaba el espacio pensando y no llega texto. Por eso hay un mínimo, pida lo que pida la app.
+  const max_tokens = Math.min(Math.max(Number(body.max) || 0, 8000), 16000);
+  const esfuerzo = ["low", "medium", "high"].includes(body.esfuerzo ?? "") ? body.esfuerzo : undefined;
+
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: Math.min(body.max ?? 2000, 4000), messages: [{ role: "user", content }] }),
+    body: JSON.stringify({
+      model: MODEL, max_tokens, messages: [{ role: "user", content }],
+      ...(esfuerzo ? { output_config: { effort: esfuerzo } } : {}),
+    }),
   });
   const out = await r.json().catch(() => ({}));
   if (!r.ok) return json({ error: out?.error?.message ?? `Claude respondió ${r.status}` }, 502);
   const text = (out.content ?? []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
-  return json({ text });
+  if (!text.trim()) {
+    console.error("respuesta sin texto", out.stop_reason, out.usage?.output_tokens);
+    return json({ error: out.stop_reason === "max_tokens" ? "el asistente se quedó sin espacio antes de escribir la respuesta" : `el asistente no devolvió texto (${out.stop_reason ?? "sin motivo"})` }, 502);
+  }
+  return json({ text, cortado: out.stop_reason === "max_tokens" });
 });
