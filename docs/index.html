@@ -816,7 +816,7 @@ function alert2(msg){$('review').insertAdjacentHTML('afterbegin','<div class="al
 
 /* ---------- Claude ---------- */
 async function blobToB64(b){const buf=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));return btoa(s)}
-async function askClaude(prompt,img,max){const body={prompt,max};if(img)body.imagen=await blobToB64(img);
+async function askClaude(prompt,img,max,esfuerzo){const body={prompt,max,esfuerzo};if(img)body.imagen=await blobToB64(img);
   const {data,error}=await sb.functions.invoke('asistente',{body});
   if(error){let m='';try{m=(await error.context.json()).error}catch{}throw new Error(m||error.message)}
   if(data?.error)throw new Error(data.error);return data.text||''}
@@ -1737,6 +1737,7 @@ function renderChat(){const L=$('chatLog');if(!L)return;const ini=chatIni(),ant=
   L.querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.re,q=chat[i-1];chat.splice(i-1,2);chatGuarda();
     if(q?.analisis)analizar();else if(q)preguntar(q.t)}))}
 // Cuenta los segundos mientras espera y corta a los 2 minutos con un mensaje claro (antes se quedaba en "Analizando…" para siempre).
+// max: lo que el modelo piensa también cuenta, así que con menos de 4000 puede quedarse sin espacio y no escribir nada.
 async function chatPide(yo,prompt,max){if(chatBusy)return;
   chat.push(yo,{r:'app',wait:1});chatGuarda();chatBusy=Date.now();renderChat();
   $('chatBox').scrollIntoView({behavior:'smooth',block:'end'});
@@ -1744,12 +1745,12 @@ async function chatPide(yo,prompt,max){if(chatBusy)return;
     e.textContent=s+' s'+(s>=15?' · las respuestas largas tardan hasta un minuto; puedes seguir mirando la app':'')},1000);
   const fin=(t,err)=>{const m=chat[chat.length-1];delete m.wait;m.t=t;m.ts=Date.now();if(err)m.err=1;chatGuarda()};
   try{if(typeof prompt==='function')prompt=await prompt();
-    const t=await Promise.race([askClaude(prompt,null,max),new Promise((_,r)=>setTimeout(()=>r(new Error('tardó más de 2 minutos')),120e3))]);
+    const t=await Promise.race([askClaude(prompt,null,max,'medium'),new Promise((_,r)=>setTimeout(()=>r(new Error('tardó más de 2 minutos')),120e3))]);
     fin(t.trim()||'No me ha llegado texto. Vuelve a probar.',!t.trim())}
-  catch(err){fin('No me llegó la respuesta'+(err?.message?' ('+err.message+')':'')+'. Suele pasar si se corta la conexión o se bloquea el móvil mientras espera.',1)}
+  catch(err){fin('No me llegó la respuesta'+(err?.message?' ('+err.message+')':'')+'.'+(/^el asistente/.test(err?.message||'')?'':' Suele pasar si se corta la conexión o se bloquea el móvil mientras espera.'),1)}
   finally{chatBusy=null;clearInterval(chatTick);renderChat();$('chatBox').scrollIntoView({behavior:'smooth',block:'end'})}}
 function preguntar(q){q=(q||'').trim();if(!q||chatBusy)return;$('chatQ').value='';$('chatQ').style.height='';
-  const prev=chat.slice(chatIni()).filter(m=>!m.wait&&!m.err).slice(-8);chatPide({r:'yo',t:q,ts:Date.now()},()=>chatPrompt(q,prev),900)}
+  const prev=chat.slice(chatIni()).filter(m=>!m.wait&&!m.err).slice(-8);chatPide({r:'yo',t:q,ts:Date.now()},()=>chatPrompt(q,prev),4000)}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();preguntar($('chatQ').value)});
 $('chatQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();preguntar($('chatQ').value)}});
 $('chatQ').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
@@ -1775,7 +1776,7 @@ ${hourly(n)||'sin datos del sensor'}
 Glucosa alrededor de comidas, dosis y ejercicio:
 ${aroundEvents(n)||'sin datos'}
 
-${plain(n)}`,1600)}
+${plain(n)}`,4000)}
 $('aBtn').addEventListener('click',analizar);
 
 /* ---------- informe para la consulta (PDF de 14 días) ---------- */
