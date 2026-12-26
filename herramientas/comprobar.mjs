@@ -20,6 +20,9 @@ if (!/data-q="rapida"/.test(botones.slice(0, botones.indexOf("</button>") + 9)))
 if (/>\s*Toca o desliza\s*</i.test(html)) fallos.push('Ha vuelto el texto "Toca o desliza" a la gráfica de Hoy.');
 if (!/id="nowSt"/.test(bloque('<div class="nrow"', 'id="nowAgo"'))) fallos.push("El estado (en rango, alta, baja) tiene que ir a la derecha del valor de glucosa.");
 
+// 1c. Los días del Historial usan la misma gráfica grande que Hoy, no una miniatura (lo pidió Javier el 26 dic).
+if (/dspark|daySpark/.test(html) || !/class="gpanel" data-g=/.test(html)) fallos.push("Los días del Historial tienen que usar la misma gráfica que Hoy.");
+
 // 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
 for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
   try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }
