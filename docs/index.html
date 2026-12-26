@@ -50,14 +50,16 @@ svg{stroke-linecap:round;stroke-linejoin:round}
 .brand .logo svg{width:22px;height:22px}
 #sync{background:rgb(3 46 42/.28);box-shadow:inset 0 0 0 1px #ffffff1c;border:0;color:#fff;min-height:32px;border-radius:99px;padding:4px 12px 4px 10px;font-size:13px;font-weight:700;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:70%}
 #sync::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#8ff5d2;box-shadow:0 0 8px #8ff5d2;margin-right:7px;vertical-align:1px}
-.now{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px;align-items:end}
+.now{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px;align-items:end}
 .big{font-size:62px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:flex;align-items:baseline;flex-wrap:wrap}
 .big small{font-size:17px;font-weight:700;opacity:.8;margin-left:5px;letter-spacing:0}
 .big.lo,.big.ok,.big.hi{color:#fff}
 .big.lo #nowG{color:#ffc4cc}.big.hi #nowG{color:#ffe09a}
 #nowT:not(:empty){align-self:center;display:inline-grid;place-items:center;width:46px;height:46px;margin-left:14px;border-radius:50%;background:rgb(3 46 42/.3);box-shadow:inset 0 0 0 1px #ffffff26,inset 0 1px 0 #ffffff38;font-size:25px;font-weight:900;letter-spacing:0;line-height:1}
 .lbl{font-size:14px;opacity:.85;font-weight:600}
-.pill{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;padding:4px 13px 4px 11px;border-radius:99px;background:#fff;color:var(--hero1);margin-top:8px;box-shadow:0 4px 14px rgb(0 40 35/.18)}
+/* valor a la izquierda y estado (en rango, alta, baja) a la derecha, a la misma altura */
+.nrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;padding:4px 13px 4px 11px;border-radius:99px;background:#fff;color:var(--hero1);white-space:nowrap;box-shadow:0 4px 14px rgb(0 40 35/.18)}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
 .pill.lo{color:#c42a40}.pill.hi{color:#b45f00}.pill.ok{color:#178a4a}
 .stat{background:linear-gradient(180deg,rgb(3 46 42/.36),rgb(3 46 42/.2));box-shadow:inset 0 0 0 1px #ffffff1c,inset 0 1px 0 #ffffff30;border-radius:18px;padding:10px 12px 11px}
@@ -68,9 +70,7 @@ svg{stroke-linecap:round;stroke-linejoin:round}
 .stat .ico svg{width:14px;height:14px}
 /* gráfica de glucosa de Hoy */
 .gbox{position:relative;margin-top:14px}
-.ghead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ghead .lbl{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grange{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));background:#00000026;border-radius:99px;padding:3px;box-shadow:inset 0 0 0 1px #ffffff14}
+.grange{position:relative;display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));background:#00000026;border-radius:99px;padding:3px;box-shadow:inset 0 0 0 1px #ffffff14}
 .grange::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:99px;background:#fff;box-shadow:0 2px 8px rgb(0 40 35/.25);transform:translateX(calc(var(--i,3)*100%));transition:transform .38s cubic-bezier(.3,1.25,.5,1)}
 .grange button{position:relative;min-height:30px;padding:2px 6px;font-size:13px;border-radius:99px;background:transparent;color:#fff;font-weight:800;box-shadow:none;transition:color .25s}
 .grange button.on{color:#0d7f71}
@@ -117,7 +117,7 @@ body:not(.v-hoy) .now{grid-template-columns:1fr;margin-top:10px}
 body:not(.v-hoy) .now .g{display:flex;align-items:center;gap:12px}
 body:not(.v-hoy) .big{font-size:36px}
 body:not(.v-hoy) #nowT:not(:empty){width:32px;height:32px;font-size:18px;margin-left:10px}
-body:not(.v-hoy) .pill{margin-top:0}
+body:not(.v-hoy) .nrow{justify-content:flex-start;gap:12px}
 /* tarjetas */
 .card{background:var(--bg);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
 main{margin-top:-26px;position:relative}
@@ -158,7 +158,9 @@ button:disabled{opacity:.5;cursor:default;box-shadow:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
-@media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.now .g{grid-column:1/-1}}
+@media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.now .g{grid-column:1/-1}}
+@media(max-width:374px){.big{font-size:50px}#nowT:not(:empty){width:38px;height:38px;font-size:21px;margin-left:8px}.nrow .pill{font-size:13px;padding-inline:9px 10px}}
 /* Hoy: herramientas bajo el texto */
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .acts>*{flex:1 1 0}
@@ -425,12 +427,12 @@ input[type=checkbox]{accent-color:var(--pri)}
 <header class="hero"><div class="in">
   <div class="brand"><span class="logo"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><mask id="sintonia-wave" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M7 40C12.5 40 13.5 32 19 32S25 44.5 30 44.5S34.5 39.5 39 39.5H57" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#sintonia-wave)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M32 5.5C26.5 15 13 26.5 13 39.5A19 19 0 0 0 51 39.5C51 26.5 37.5 15 32 5.5Z"/></svg></i>Sintonía</span><button id="sync" type="button">Conectando…</button></div>
   <div class="now">
-    <div class="g"><div class="lbl">Última glucosa</div><div class="big"><span id="nowG">--</span><small>mg/dL</small> <span id="nowT"></span></div><div class="lbl" id="nowAgo">Sin lecturas hoy</div><span class="pill hidden" id="nowSt"></span></div>
+    <div class="g"><div class="lbl">Última glucosa</div><div class="nrow"><div class="big"><span id="nowG">--</span><small>mg/dL</small> <span id="nowT"></span></div><span class="pill hidden" id="nowSt"></span></div><div class="lbl" id="nowAgo">Sin lecturas hoy</div></div>
     <div class="stat"><span class="lbl">Insulina activa</span><div class="sv"><span class="ico ins" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span><b id="nowIob">0 u</b></div></div>
     <div class="stat"><span class="lbl">Carbohidratos hoy</span><div class="sv"><span class="ico food" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><b id="nowHc">0 g</b></div></div>
   </div>
   <div class="gbox" id="gbox">
-    <div class="ghead"><span class="lbl" id="gHint">Toca o desliza</span><div class="grange" role="group" aria-label="Horas a mostrar"><button type="button" data-h="3">3 h</button><button type="button" data-h="6">6 h</button><button type="button" data-h="12">12 h</button><button type="button" data-h="24">24 h</button></div></div>
+    <div class="ghead"><div class="grange" role="group" aria-label="Horas a mostrar"><button type="button" data-h="3">3 h</button><button type="button" data-h="6">6 h</button><button type="button" data-h="12">12 h</button><button type="button" data-h="24">24 h</button></div></div>
     <div class="gpanel"><svg id="chart" role="img" tabindex="0" aria-label="Gráfica de glucosa. Usa las flechas para recorrerla."></svg>
     <div id="gtip" class="gtip hidden" aria-live="polite"></div></div>
     <div class="tir" id="tir"></div>
@@ -774,12 +776,12 @@ async function loadLibre(){const {data}=await sb.rpc('libre_resumen');libre=(dat
 let loading=false;
 async function refresh(){if(!sb||loading)return;loading=true;
   try{await Promise.all([loadEvents(),loadSensor(),loadProfile(),loadLibre()]);syncLabel();if(!(editing&&document.activeElement?.closest('.edit')))renderAll();alarmaSonora()}
-  catch(err){$('sync').textContent='Sin conexión'}finally{loading=false}}
+  catch(err){$('sync').textContent='Sin conexión';nowAgo()}finally{loading=false}}
 function syncLabel(){const s=sensor[sensor.length-1];let t;
   if(libre?.ultimo_error&&(!libre.ultimo_ok||new Date(libre.actualizado)>new Date(libre.ultimo_ok)))t='Libre: error';
   else if(s){const m=Math.round((Date.now()-s.t)/60000);t='Libre · hace '+(m<1?'<1':m)+' min'}
   else t=libre?'Libre: esperando datos':'Libre sin conectar';
-  $('sync').textContent=t;$('sync').title=libre?.ultimo_error||''}
+  $('sync').textContent=t;$('sync').title=libre?.ultimo_error||'';nowAgo()}
 
 /* Sin cobertura: lo que no se puede guardar queda en el móvil y se envía al volver la conexión */
 const QK='glucosa_cola';
@@ -841,11 +843,16 @@ function evRow(e,del=true){const x=evText(e);
   (editing===e.id?editForm(e):'')}
 
 /* ---------- cabecera + hoy ---------- */
+// cuándo es la lectura: solo si no lo dice ya la etiqueta del Libre de arriba (apuntada a mano, error o sin conexión)
+function nowAgo(){const g=lastGlu(),e=$('nowAgo');if(!g){e.textContent='Sin lecturas hoy';e.classList.remove('hidden');return}
+  const m=Math.round((Date.now()-g.t)/60000);e.textContent=(m<60?'hace '+m+' min':'a las '+hhmm(g.t))+(g.man?' · apuntada':' · sensor');
+  e.classList.toggle('hidden',!g.man&&$('sync').textContent.startsWith('Libre · hace'))}
 function renderNow(){
   const g=lastGlu();
   if(g){const lo=num(prof.lo)||70,hi=num(prof.hi)||180,c=g.v<lo?'lo':g.v>hi?'hi':'ok';$('nowG').parentElement.className='big '+c;
     $('nowSt').classList.remove('hidden');$('nowSt').className='pill '+c;$('nowSt').textContent={lo:'Baja',ok:'En rango',hi:'Alta'}[c];$('nowG').textContent=fmt(g.v,0);$('nowT').textContent=g.tr?TR[g.tr]:'';
-    const m=Math.round((Date.now()-g.t)/60000);$('nowAgo').textContent=(m<60?'hace '+m+' min':'a las '+hhmm(g.t))+(g.man?' · apuntada':' · sensor');}
+  }
+  nowAgo();
   $('nowIob').textContent=fmt(iob())+' u';
   const t0=new Date();t0.setHours(0,0,0,0);
   $('nowHc').textContent=fmt(eventsSince(+t0).filter(e=>e.tipo==='comida'||e.tipo==='hipo').reduce((s,e)=>s+(e.hc||0),0),0)+' g';
