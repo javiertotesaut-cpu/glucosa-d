@@ -188,8 +188,8 @@ a.btn{text-decoration:none}
 #go.act{flex:1 1 100%;order:2;flex-direction:row;min-height:56px;font-size:17px;gap:10px;--c:var(--pri);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));color:var(--pri-ink)}
 #go.act svg{padding:0;background:none;box-shadow:none;color:inherit;width:22px;height:22px}
 /* barra de pestañas con indicador que se desliza */
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-radius:26px;box-shadow:0 0 0 1px light-dark(rgb(16 48 44/.06),rgb(255 255 255/.08)),0 14px 36px -8px rgb(16 48 44/.3);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:5}
-.tabs::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:linear-gradient(160deg,var(--hero1),var(--hero2));box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px -4px rgb(13 127 113/.55);transform:translateX(calc(var(--i,0)*100%));transition:transform .42s var(--spring)}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-radius:26px;box-shadow:0 0 0 1px light-dark(rgb(16 48 44/.06),rgb(255 255 255/.08)),0 14px 36px -8px rgb(16 48 44/.3);display:grid;grid-template-columns:repeat(3,1fr);padding:6px;z-index:5}
+.tabs::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:20px;background:linear-gradient(160deg,var(--hero1),var(--hero2));box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px -4px rgb(13 127 113/.55);transform:translateX(calc(var(--i,0)*100%));transition:transform .42s var(--spring)}
 .tabs a{position:relative;color:var(--mute);text-decoration:none;text-align:center;padding:8px 2px 6px;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:20px;transition:color .25s}
 .tabs a svg{width:23px;height:23px;stroke-width:2.2;transition:transform .35s var(--spring)}
 .tabs a.on{color:#fff}
@@ -372,6 +372,10 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .qtipos button.on{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .qtipos button.on .ico{opacity:1;filter:none;transform:scale(1.08)}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+/* calculadora: se abre desde Registro rápido y se vuelve a Hoy */
+.ttl.conb{flex-wrap:wrap}
+.calcb{flex:1 1 100%;min-height:46px;font-size:15px;border-radius:99px;background:color-mix(in srgb,var(--t-ins) 14%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t-ins) 28%,transparent);color:color-mix(in srgb,var(--t-ins) 78%,var(--ink))}
+.volver{min-height:44px;padding:6px 16px 6px 10px;font-size:15px;border-radius:99px;background:var(--bg);box-shadow:var(--shadow);color:var(--pri)}
 /* perfil */
 section[data-v=perfil] h3{display:flex;align-items:baseline;gap:9px;font-size:16.5px;margin:22px 0 10px;padding-top:18px;border-top:1px dashed var(--line);line-height:1.25}
 section[data-v=perfil] h3::before{content:"";flex:none;position:relative;top:-1px;width:8px;height:8px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 4px var(--pri-soft)}
@@ -472,7 +476,7 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
 
   <div class="card">
-    <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><h3>Registro rápido</h3></div>
+    <div class="ttl conb"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><h3>Registro rápido</h3><button id="abreDosis" class="calcb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></svg>Calcular dosis</button></div>
     <!-- Registro rápido: SIN Glucosa (la glucosa llega sola del sensor; lo pidieron Javier y Valentina el 19 dic). herramientas/comprobar.mjs lo vigila. -->
     <div class="qtipos" role="group" aria-label="Qué apuntar">
       <button type="button" data-q="rapida"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>NovoRapid</button>
@@ -499,8 +503,9 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
 </section>
 
-<!-- DOSIS -->
+<!-- DOSIS: pantalla sin pestaña; se abre desde "Calcular dosis" y "Ver la cuenta" en Hoy -->
 <section data-v="dosis">
+  <div class="row" style="margin-bottom:10px"><button id="dVolver" class="volver" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>Volver a Hoy</button></div>
   <div class="card">
     <div class="ttl"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></svg></span><h2>Calculadora de NovoRapid</h2></div>
     <div id="noProfile" class="alert warn hidden">Rellena sus ratios y su factor de sensibilidad en Perfil y la calculadora hará la cuenta.</div>
@@ -704,7 +709,6 @@ input[type=checkbox]{accent-color:var(--pri)}
 
 <nav class="tabs">
   <a href="#hoy" data-t="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</a>
-  <a href="#dosis" data-t="dosis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>Dosis</a>
   <a href="#historial" data-t="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Historial</a>
   <a href="#perfil" data-t="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
 </nav>
@@ -738,13 +742,21 @@ let fotoModo='plato'; // 'plato' o 'etiqueta'
 let libre=null;
 
 /* ---------- navegación ---------- */
-const views=['hoy','dosis','historial','perfil'];
-function route(){let h=location.hash.slice(1);const pat=h==='patrones';if(pat)h='historial';const v=views.includes(h)?h:'hoy';
+const views=['hoy','dosis','historial','perfil'],tabs=['hoy','historial','perfil'];
+let vista='',hoyY=0; // la calculadora (#dosis) no tiene pestaña: se abre desde Hoy y al volver se queda donde estaba
+function route(){let h=location.hash.slice(1);const pat=h==='patrones';if(pat)h='historial';const v=views.includes(h)?h:'hoy',tab=v==='dosis'?'hoy':v,antes=vista;vista=v;
+  if(v==='dosis'&&antes==='hoy')hoyY=scrollY;
   document.body.className='v-'+v;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
-  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===v));document.querySelector('.tabs').style.setProperty('--i',views.indexOf(v));
-  if(v==='dosis'){autoFranja();calc()} if(v==='historial'){hAnim=true;renderHist();loadResumenes();loadPatrones()}
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));document.querySelector('.tabs').style.setProperty('--i',tabs.indexOf(tab));
+  if(v==='dosis'){autoFranja();calc();scrollTo(0,0)} if(v==='hoy'&&antes==='dosis')scrollTo(0,hoyY);
+  if(v==='historial'){hAnim=true;renderHist();loadResumenes();loadPatrones()}
   if(pat)setTimeout(()=>$('patBox').scrollIntoView({behavior:'smooth',block:'start'}),80)}
 addEventListener('hashchange',route);
+$('dVolver').addEventListener('click',()=>{location.hash='#hoy'});
+// Si no hay nada a medio revisar ni escrito a mano, se abre vacía: no arrastra los hidratos de la última comida
+$('abreDosis').addEventListener('click',()=>{if(!pending.length&&!$('dHc').dataset.touched){$('dHc').value='';delete $('dReal').dataset.touched;$('dReal').value='';
+    if(!$('dG').dataset.touched){$('dG').value='';$('dTr').value=''}}
+  location.hash='#dosis'});
 
 /* ---------- datos ---------- */
 const allEvents=()=>events;
@@ -1246,7 +1258,7 @@ function renderReview(resumen,pregunta){
 }
 /* Dosis directamente en Hoy: usa la misma cuenta que la calculadora (ratios de Perfil) */
 let dupHoy=false;
-function quickDose(hc,gp){$('dHc').value=Math.round(hc);delete $('dReal').dataset.touched;delete $('dG').dataset.touched;delete $('dFr').dataset.touched;
+function quickDose(hc,gp){$('dHc').value=Math.round(hc);delete $('dHc').dataset.touched;delete $('dReal').dataset.touched;delete $('dG').dataset.touched;delete $('dFr').dataset.touched;
   $('dG').value='';$('dTr').value='';if(!$('dEj').dataset.touched)$('dEj').checked=false;autoFranja();if(!(hc>0))$('dFr').value='correccion';if(gp){$('dG').value=gp.v;$('dTr').value=gp.tr||''}calc();
   return {total:lastCalc?.total??null,alerts:$('dAlerts').innerHTML,fr:$('dFr').value,g:num($('dG').value)}}
 function doseBox(d,id){
@@ -1290,7 +1302,7 @@ $('review').addEventListener('click',async e=>{const b=e.target.closest('button'
     if(await addEvents([...lista,doseEv(u)])){resetSay();$('review').innerHTML='<div class="alert info">'+esc('Guardado: comida y '+fmt(u)+' u de NovoRapid.'+ap)+'</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},ap?6000:3000)}else b.disabled=false;return}
   if(b.id==='favSaveDose'){const u=num($('favU')?.value);if(u==null){$('favU')?.focus();return}if(!dupCheck())return;
     b.disabled=true;if(await addEvents([doseEv(u)])){$('review').innerHTML='<div class="alert info">Apuntadas '+fmt(u)+' u de NovoRapid.</div>';setTimeout(()=>{$('review').innerHTML=''},3000)}else b.disabled=false;return}
-  if(b.id==='toDose'){if(!revCheck())return;await aprender(pending);const f=pending.filter(x=>x.tipo==='comida');$('dHc').value=Math.round(f.reduce((s,x)=>s+(x.hc||0),0));
+  if(b.id==='toDose'){if(!revCheck())return;await aprender(pending);const f=pending.filter(x=>x.tipo==='comida');$('dHc').value=Math.round(f.reduce((s,x)=>s+(x.hc||0),0));$('dHc').dataset.touched=1;
     const g=pending.find(x=>x.tipo==='glucosa');if(g){$('dG').value=g.v;$('dTr').value=g.tr||''}
     b.disabled=true;if(await addEvents(pending.filter(x=>x.tipo!=='rapida'))){resetSay();$('review').innerHTML=''}
     location.hash='#dosis';return}
@@ -1437,6 +1449,7 @@ function franjaAt(d){const mins=d.getHours()*60+d.getMinutes();let f='cena',best
 function autoFranja(){if(!$('dFr').dataset.touched)$('dFr').value=franjaAt(new Date());
   if(!$('dG').dataset.touched){const g=lastGlu();if(g&&Date.now()-g.t<20*60e3){$('dG').value=g.v;$('dTr').value=g.tr||''}}}
 $('dFr').addEventListener('change',()=>{$('dFr').dataset.touched=1});
+$('dHc').addEventListener('input',()=>{$('dHc').dataset.touched=1});
 $('dG').addEventListener('input',()=>{$('dG').dataset.touched=1});
 ['dHc','dG','dTr','dFr','dEj'].forEach(i=>$(i).addEventListener('input',calc));
 $('dEj').addEventListener('change',()=>{$('dEj').dataset.touched=1});
