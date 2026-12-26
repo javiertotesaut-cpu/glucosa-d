@@ -16,10 +16,14 @@ if (/value="glucosa"/.test(selector)) fallos.push("Ha vuelto la opción de Gluco
 if (/glucosa\s*:/.test(qu)) fallos.push("Ha vuelto Glucosa a las unidades del Registro rápido.");
 if (!/data-q="rapida"/.test(botones.slice(0, botones.indexOf("</button>") + 9))) fallos.push("NovoRapid tiene que ser la primera opción del Registro rápido.");
 
+// 1b. Hoy más limpia (lo pidió Javier el 26 dic): sin "Toca o desliza" y con el estado a la derecha del valor.
+if (/>\s*Toca o desliza\s*</i.test(html)) fallos.push('Ha vuelto el texto "Toca o desliza" a la gráfica de Hoy.');
+if (!/id="nowSt"/.test(bloque('<div class="nrow"', 'id="nowAgo"'))) fallos.push("El estado (en rango, alta, baja) tiene que ir a la derecha del valor de glucosa.");
+
 // 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
 for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
   try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }
 }
 
 if (fallos.length) { console.error("✗ " + fallos.join("\n✗ ")); process.exit(1); }
-console.log("✓ Todo en orden: Registro rápido sin Glucosa, NovoRapid primero y el código de la página se lee bien.");
+console.log("✓ Todo en orden: Registro rápido sin Glucosa, NovoRapid primero, Hoy limpia y el código de la página se lee bien.");
