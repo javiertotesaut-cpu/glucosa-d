@@ -23,6 +23,10 @@ if (!/id="nowSt"/.test(bloque('<div class="nrow"', 'id="nowAgo"'))) fallos.push(
 // 1c. Los días del Historial usan la misma gráfica grande que Hoy, no una miniatura (lo pidió Javier el 26 dic).
 if (/dspark|daySpark/.test(html) || !/class="gpanel" data-g=/.test(html)) fallos.push("Los días del Historial tienen que usar la misma gráfica que Hoy.");
 
+// 1d. Sin pestaña Dosis: la calculadora se abre con "Calcular dosis" en el Registro rápido (lo pidió Javier el 26 dic).
+if (/data-t="dosis"/.test(bloque('<nav class="tabs"', "</nav>"))) fallos.push("Ha vuelto la pestaña Dosis a la barra de abajo.");
+if (!/id="abreDosis"/.test(html) || !/<section data-v="dosis">/.test(html)) fallos.push('Falta el botón "Calcular dosis" o la calculadora que abre.');
+
 // 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
 for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
   try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }
