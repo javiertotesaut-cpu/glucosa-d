@@ -334,12 +334,16 @@ details[open]>summary .chev{transform:rotate(180deg)}
 /* la gráfica de cada día: igual que la de Hoy, a todo el ancho de su recuadro */
 .diab .gpanel{margin:0 -6px 10px;background:linear-gradient(180deg,rgb(3 46 42/.36),rgb(3 46 42/.2)),linear-gradient(160deg,var(--hero1),var(--hero2));box-shadow:inset 0 0 0 1px #ffffff1c,inset 0 1px 0 #ffffff30}
 #thumb{max-width:120px;max-height:120px;border-radius:16px;display:none;box-shadow:0 0 0 3px var(--bg),0 8px 20px -6px rgb(16 48 44/.35)}
-.pat{display:flex;gap:12px;align-items:flex-start;padding:14px 0 4px;border-top:1px solid var(--line)}
+.pat{border-top:1px solid var(--line)}
 .pat:first-of-type{border-top:0}
+.pat>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr) 22px;gap:12px;align-items:center;padding:11px 0;-webkit-tap-highlight-color:transparent}
+.pat>summary::-webkit-details-marker{display:none}
 .pat .ico{width:32px;height:32px}.pat .ico svg{width:17px;height:17px}
-.pat h3{margin:3px 0 4px;font-size:16px}.pat p{margin:0;line-height:1.5;font-size:15px}
+.pat h3{margin:0;font-size:16px;line-height:1.3}.pat p{margin:0;line-height:1.5;font-size:15px}
+.patb{padding:0 0 12px 44px}
+.vermas{width:100%;margin-top:6px}
 .pat .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:13px;color:var(--mute)}
-.pat .nuevo{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--pri-soft);color:light-dark(#0b6b5f,var(--pri))}
+.pat .nuevo{white-space:nowrap;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--pri-soft);color:light-dark(#0b6b5f,var(--pri))}
 .pat .meta button{min-height:0;padding:4px 10px;font-size:13px}
 .pat.sabido{opacity:.65}
 .out{white-space:pre-wrap;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);border-radius:18px;padding:14px;margin-top:12px;line-height:1.55;overflow-wrap:anywhere}
@@ -589,7 +593,7 @@ input[type=checkbox]{accent-color:var(--pri)}
       <label class="dpick">Ir a un día<input type="date" id="dPick" aria-label="Ir a un día"></label></div>
     <p class="hint" style="margin:8px 0 4px">Cada día está recogido con su resumen. Tócalo para ver su gráfica y todo lo que se apuntó.</p>
     <div id="days"></div>
-    <div class="row" style="margin-top:6px"><button id="dMas" type="button" class="ghost hidden">Ver meses anteriores</button></div>
+    <div class="row" style="margin-top:6px"><button id="dMas" type="button" class="ghost vermas hidden">Ver meses anteriores</button></div>
   </div>
 </section>
 
@@ -1103,11 +1107,24 @@ let revHoy=false;
 function revCheck(){const r=pending.flatMap(e=>e.tipo==='comida'?(e.items||[]).filter(x=>x.rev):[]);
   if(r.length&&!revHoy){revHoy=true;$('review').insertAdjacentHTML('afterbegin','<div class="alert warn">Revisa la cantidad de '+esc(r.map(x=>x.n).join(', '))+': en bebidas con azúcar y raciones grandes es donde más se equivoca la estimación. Si está bien, pulsa otra vez.</div>');$('review').scrollIntoView({behavior:'smooth',block:'start'});return false}
   revHoy=false;return true}
-function renderRaciones(){const box=$('racList');if(!box)return;const r=prof.raciones||{};const ks=Object.keys(r).sort();
-  box.innerHTML=ks.length?'<ul class="steps" style="margin:0">'+ks.map(k=>'<li><span>'+esc(r[k].n||k)+'</span><span>'+
+// Se ven las 5 últimas; el resto se despliega y con muchas aparece un buscador.
+const RAC_VIS=5;let racTodas=false,racQ='';
+const sinTilde=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function renderRaciones(){const box=$('racList');if(!box)return;const r=prof.raciones||{},todas=Object.keys(r),n=todas.length;
+  if(!n){box.innerHTML='<p class="hint" style="margin:0">Todavía nada. Cuando corrijas los gramos de un alimento o hagas foto de una etiqueta, aparecerá aquí.</p>';return}
+  const corta=n>RAC_VIS&&!racTodas;
+  box.innerHTML=(corta?'<p class="hint" style="margin:0 0 4px">Las '+RAC_VIS+' últimas:</p>':n>RAC_VIS?'<input id="racBusca" type="search" placeholder="Buscar un alimento" aria-label="Buscar un alimento" value="'+esc(racQ)+'">':'')+
+    '<ul class="steps" id="racUl" style="margin:0"></ul>'+
+    (n>RAC_VIS?'<button type="button" class="ghost vermas" id="racMas">'+(corta?'Ver las '+n:'Ver menos')+'</button>':'');
+  racPinta()}
+function racPinta(){const r=prof.raciones||{};let ks=Object.keys(r);
+  if(ks.length>RAC_VIS&&!racTodas)ks=ks.sort((a,b)=>(r[b].t||0)-(r[a].t||0)).slice(0,RAC_VIS);
+  else{ks.sort((a,b)=>String(r[a].n||a).localeCompare(String(r[b].n||b),'es'));if(racTodas&&racQ)ks=ks.filter(k=>sinTilde((r[k].n||'')+' '+k).includes(sinTilde(racQ.trim())))}
+  $('racUl').innerHTML=ks.map(k=>'<li><span>'+esc(r[k].n||k)+'</span><span>'+
     [r[k].g?fmt(r[k].g,0)+' g':'',r[k].hc100!=null?fmt(r[k].hc100)+' g HC/100 g':''].filter(Boolean).join(' · ')+
-    ' <button type="button" class="ghost" data-olvidar="'+esc(k)+'" style="min-height:32px;padding:2px 10px;margin-left:6px">Olvidar</button></span></li>').join('')+'</ul>'
-    :'<p class="hint" style="margin:0">Todavía nada. Cuando corrijas los gramos de un alimento o hagas foto de una etiqueta, aparecerá aquí.</p>'}
+    ' <button type="button" class="ghost" data-olvidar="'+esc(k)+'" style="min-height:32px;padding:2px 10px;margin-left:6px">Olvidar</button></span></li>').join('')||'<li><span class="hint">Ninguno con ese nombre.</span></li>'}
+$('racList').addEventListener('input',e=>{if(e.target.id==='racBusca'){racQ=e.target.value;racPinta()}});
+$('racList').addEventListener('click',e=>{if(e.target.closest('#racMas')){racTodas=!racTodas;racQ='';renderRaciones()}});
 
 /* ---------- código de barras: Open Food Facts (base mundial y gratuita) + sus productos guardados ---------- */
 let eanPend=null,scanStream=null,scanVivo=false,scanProd=null;
@@ -1558,9 +1575,10 @@ function renderHist(){const n=+$('hDays').value,s=stats(n),T=s.gl.length;const p
   renderDias(s.lo,s.hi)}
 /* ---------- día a día ----------
    Grupos plegados (se abre la semana actual) y dentro cada día plegado con su resumen.
-   Las 4 últimas semanas van por semanas y lo anterior por meses (3 meses, y se pueden pedir más). "Ir a un día" busca cualquier fecha,
+   Las 4 últimas semanas van por semanas y lo anterior por meses.
+   Para que no sea una lista larga: de esta semana se ven hoy y ayer (el resto, con un botón) y los meses salen al pedirlos. "Ir a un día" busca cualquier fecha,
    aunque sea de hace meses (la trae de la base de datos si no está cargada). */
-const dOpen={w:new Set(),d:new Set(),ini:false};let dMeses=3,dSalto=null;
+const dOpen={w:new Set(),d:new Set(),ini:false};let dMeses=0,dSalto=null,dSemana=false;
 const senSem={};      // lecturas de semanas antiguas, pedidas al abrirlas: {lunes:[{t,v}]}
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>';
 const lunes=k=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return dkey(d)};
@@ -1603,6 +1621,12 @@ function gruposConDatos(){const hoyK=dkey(new Date()),byDay={};
   return {byDay,gr,ids,sem:ids.filter(g=>g[0]==='w'),mes:ids.filter(g=>g[0]==='m')}}
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function nomMes(m){const [y,mm]=m.split('-');const n=MESES[+mm-1];return n[0].toUpperCase()+n.slice(1)+(+y===new Date().getFullYear()?'':' '+y)}
+// De la semana actual solo los 2 últimos días y los que estén abiertos, hasta que se pide el resto
+const esSemActual=g=>g==='w:'+lunes(dkey(new Date()));
+const cortos=(g,ks)=>esSemActual(g)&&!dSemana&&ks.length>3?ks.filter((k,i)=>i<2||dOpen.d.has(k)):ks;
+function masSemana(g,ks){if(!esSemActual(g)||ks.length<=3)return '';const n=ks.length-cortos(g,ks).length;
+  if(!dSemana&&!n)return '';
+  return '<button type="button" class="ghost vermas" id="dSem">'+(dSemana?'Ver menos':n===1?'Ver 1 día más de esta semana':'Ver '+n+' días más de esta semana')+'</button>'}
 function renderDias(lo,hi){const hoyK=dkey(new Date()),{byDay,gr,sem,mes}=gruposConDatos();
   if(!dOpen.ini&&sem.concat(mes).length){const ids=sem.concat(mes);dOpen.w.add(ids[0]);if(gr[ids[0]].length<3&&ids[1])dOpen.w.add(ids[1]);dOpen.ini=true}   // el lunes se abre también la semana pasada
   const vis=sem.concat(mes.slice(0,dMeses));
@@ -1619,9 +1643,9 @@ function renderDias(lo,hi){const hoyK=dkey(new Date()),{byDay,gr,sem,mes}=grupos
       tit=nomMes(id);const a=+ks[nd-1].slice(8),b=+ks[0].slice(8);sub='del '+a+' al '+b+' · '}
     sub+=nd+(nd===1?' día':' días')+(rg?' · media '+fmt(rg.avg,0):'');
     h+='<details class="wk'+(g[0]==='m'?' mes':'')+'" data-w="'+g+'"'+(abierta?' open':'')+'><summary><h3>'+esc(tit)+'</h3><span class="sub">'+esc(sub)+'</span>'+(listo?pcTag(rg):'')+CHEV+'</summary><div class="wkb">'+
-      (abierta?ks.map(diaHTML).join(''):'')+'</div></details>'}
+      (abierta?cortos(g,ks).map(diaHTML).join('')+masSemana(g,ks):'')+'</div></details>'}
   $('days').innerHTML=h||'<p class="hint">Sin registros todavía.</p>';
-  $('dMas').classList.toggle('hidden',mes.length<=dMeses);dSalto=null;pintaDias();
+  $('dMas').classList.toggle('hidden',!mes.length);$('dMas').textContent=mes.length>dMeses?'Ver meses anteriores':'Recoger los meses';dSalto=null;pintaDias();
   // lecturas de las semanas recientes que aún no están cargadas, en segundo plano, para ver su % en rango
   const faltan=sem.map(g=>g.slice(2)).filter(w=>!cargada(w));
   if(faltan.length&&!renderDias.ocupado){renderDias.ocupado=true;(async()=>{let n=0;for(const w of faltan)if(await cargaSemana(w))n++;renderDias.ocupado=false;if(n)reDias()})()}}
@@ -1631,7 +1655,8 @@ $('days').addEventListener('toggle',async ev=>{const el=ev.target;if(!el.matches
   const set=el.classList.contains('wk')?dOpen.w:dOpen.d,k=el.dataset.w||el.dataset.d;
   if(el.open===set.has(k))return;el.open?set.add(k):set.delete(k);reDias();
   if(el.open&&el.dataset.w&&await cargaGrupo(k))reDias()},true);
-$('dMas').addEventListener('click',()=>{dMeses+=3;reDias()});
+$('dMas').addEventListener('click',()=>{dMeses=gruposConDatos().mes.length>dMeses?dMeses+3:0;reDias()});
+$('days').addEventListener('click',e=>{if(e.target.closest('#dSem')){dSemana=!dSemana;reDias()}});
 $('dPick').max=dkey(new Date());
 $('dPick').addEventListener('change',async()=>{const k=$('dPick').value;if(!k||k>dkey(new Date()))return;
   const d0=+new Date(k+'T00:00:00');
@@ -1937,16 +1962,24 @@ const IC_BAJA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 async function loadPatrones(){if(!sb)return;const {data,error}=await sb.from('patrones').select('clave,tipo,titulo,texto,veces,de,primera,ultima,oculto').eq('activo',true).order('fuerza',{ascending:false});
   if(error){$('patInfo').textContent='Los patrones aún no están activados en el servidor.';$('patYa').classList.add('hidden');return}
   pats=(data||[]).filter(p=>!p.oculto);patsSab=(data||[]).filter(p=>p.oculto);renderPatrones()}
-function patHtml(p,sabido){const nuevo=Date.now()-new Date(p.primera).getTime()<7*864e5;
-  return '<div class="pat'+(sabido?' sabido':'')+'"><span class="ico '+(p.tipo==='bajada'?'bad':'food')+'">'+(p.tipo==='bajada'?IC_BAJA:IC_SUBE)+'</span><div style="flex:1;min-width:0">'+
-    '<h3>'+esc(p.titulo)+'</h3><p>'+esc(p.texto)+'</p><div class="meta">'+(nuevo&&!sabido?'<span class="nuevo">Nuevo</span>':'')+
+// Cada patrón es una línea que se abre al tocarla. Se ven 3 (los nuevos primero) y el resto queda recogido.
+const PAT_VIS=3,patAb=new Set();let patTodos=false;
+const patNuevo=p=>Date.now()-new Date(p.primera).getTime()<7*864e5;
+function patHtml(p,sabido){
+  return '<details class="pat'+(sabido?' sabido':'')+'" data-k="'+esc(p.clave)+'"'+(patAb.has(p.clave)?' open':'')+'><summary><span class="ico '+(p.tipo==='bajada'?'bad':'food')+'">'+(p.tipo==='bajada'?IC_BAJA:IC_SUBE)+'</span>'+
+    '<h3>'+esc(p.titulo)+(patNuevo(p)&&!sabido?' <span class="nuevo">Nuevo</span>':'')+'</h3>'+CHEV+'</summary><div class="patb"><p>'+esc(p.texto)+'</p><div class="meta">'+
     '<span>Visto por primera vez el '+esc(new Date(p.primera).toLocaleDateString('es-ES',{day:'numeric',month:'long'}))+'</span>'+
-    '<button type="button" class="ghost" data-pat="'+esc(p.clave)+'" data-oc="'+(sabido?0:1)+'">'+(sabido?'Volver a avisarme':'Ya lo sé, no avisar')+'</button></div></div></div>'}
+    '<button type="button" class="ghost" data-pat="'+esc(p.clave)+'" data-oc="'+(sabido?0:1)+'">'+(sabido?'Volver a avisarme':'Ya lo sé, no avisar')+'</button></div></div></details>'}
 function renderPatrones(){
-  $('patLista').innerHTML=pats.length?pats.map(p=>patHtml(p,false)).join(''):'<div class="out" style="margin-top:4px">Ahora mismo no veo nada que se repita. En cuanto lo haya, te llegará un aviso.</div>';
+  const L=[...pats].sort((a,b)=>patNuevo(b)-patNuevo(a)),resto=L.length-PAT_VIS;
+  $('patLista').innerHTML=L.length?(patTodos?L:L.slice(0,PAT_VIS)).map(p=>patHtml(p,false)).join('')+
+    (resto>0?'<button type="button" class="ghost vermas" id="patMas">'+(patTodos?'Ver menos':resto===1?'Ver 1 patrón más':'Ver '+resto+' patrones más')+'</button>':'')
+    :'<div class="out" style="margin-top:4px">Ahora mismo no veo nada que se repita. En cuanto lo haya, te llegará un aviso.</div>';
   $('patSabidos').classList.toggle('hidden',!patsSab.length);
   $('patSabidos').querySelector('summary').textContent=patsSab.length===1?'1 que ya conoces':patsSab.length+' que ya conoces';
   $('patSabLista').innerHTML=patsSab.map(p=>patHtml(p,true)).join('')}
+$('patBox').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?patAb.add(k):patAb.delete(k)},true);
+$('patLista').addEventListener('click',e=>{if(e.target.closest('#patMas')){patTodos=!patTodos;renderPatrones()}});
 $('patBox').addEventListener('click',async e=>{const b=e.target.closest('button[data-pat]');if(!b)return;b.disabled=true;
   const {error}=await sb.rpc('ocultar_patron',{p_clave:b.dataset.pat,p_oculto:b.dataset.oc==='1'});if(error){b.disabled=false;return}await loadPatrones()});
 $('patYa').addEventListener('click',async()=>{const b=$('patYa');b.disabled=true;b.textContent='Revisando…';
