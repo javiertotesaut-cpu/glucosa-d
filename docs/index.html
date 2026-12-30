@@ -50,6 +50,13 @@ svg{stroke-linecap:round;stroke-linejoin:round}
 .brand .logo svg{width:22px;height:22px}
 #sync{background:rgb(3 46 42/.28);box-shadow:inset 0 0 0 1px #ffffff1c;border:0;color:#fff;min-height:32px;border-radius:99px;padding:4px 12px 4px 10px;font-size:13px;font-weight:700;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:70%}
 #sync::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#8ff5d2;box-shadow:0 0 8px #8ff5d2;margin-right:7px;vertical-align:1px}
+/* botón + de Hoy: en la esquina, al lado del Libre */
+.brand .logo{flex:none}.brand #sync{margin-left:auto;flex:0 1 auto}
+#masBtn{flex:none;width:44px;height:44px;min-height:44px;margin-block:-6px;padding:0;border-radius:50%;background:#fff;color:#0d7f71;box-shadow:0 6px 16px -4px rgb(0 40 35/.45)}
+#masBtn svg{width:24px;height:24px;stroke-width:3}
+#masBtn:focus-visible{outline-color:#fff}
+body:not(.v-hoy) #masBtn{display:none}
+@media(max-width:350px){.v-hoy .brand .logo{font-size:0}} /* en móviles muy estrechos, que se lean los minutos del Libre */
 .now{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px;align-items:end}
 .big{font-size:62px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:flex;align-items:baseline;flex-wrap:wrap}
 .big small{font-size:17px;font-weight:700;opacity:.8;margin-left:5px;letter-spacing:0}
@@ -369,16 +376,29 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{min-height:46px;max-width:100%;padding:6px 7px 6px 16px;border-radius:99px;font-size:15px;line-height:1.2;text-align:left;justify-content:space-between;background:var(--food-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--food) 22%,transparent);color:var(--ink);gap:10px}
 .chips button small{flex:none;font-size:13px;font-weight:900;color:#fff;background:var(--t-food);border-radius:99px;padding:6px 11px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 10px -3px color-mix(in srgb,var(--t-food) 60%,transparent)}
-/* registro rápido: elegir tipo con las fichas */
+/* panel del botón +: sube desde abajo */
+html:has(#mas[open]){overflow:hidden}
+#mas{position:fixed;inset:auto 0 var(--kb,0px);width:100%;max-width:560px;max-height:calc(var(--vh,100dvh) - 20px);margin:0 auto;padding:0;border:0;border-radius:28px 28px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 -14px 40px rgb(0 30 26/.3)}
+#mas[open]{animation:masin .34s var(--ease) both}
+#mas::backdrop{background:rgb(2 26 23/.5);animation:gfade .25s both;opacity:0}
+@keyframes masin{from{transform:translateY(100%)}}
+.masin{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.mash{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mash h2{margin:0;outline:0}
+.mash button{flex:none;width:44px;min-height:44px;padding:0;border-radius:50%;color:var(--mute)}
+#mas .calcb{width:100%;margin-top:14px}
+#mas:not(.elegido) .qtipos button{color:var(--ink)}#mas:not(.elegido) .qtipos .ico{opacity:1;filter:none}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:15;width:fit-content;max-width:calc(100% - 32px);margin:0 auto;padding:11px 20px;border-radius:99px;background:#0b3f38;color:#fff;font-weight:800;font-size:15.5px;text-align:center;box-shadow:0 12px 30px -8px rgb(0 0 0/.45);opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;pointer-events:none}
+#aviso.on{opacity:1;transform:none}
+/* elegir tipo con las fichas */
 .qtipos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:12px}
 .qtipos button{flex-direction:column;gap:5px;min-height:76px;padding:8px 0 6px;font-size:11.5px;font-weight:800;background:transparent;box-shadow:none;color:var(--mute);border-radius:16px;transition:background .25s,color .25s,transform .12s var(--ease)}
 .qtipos button .ico{transition:transform .35s var(--spring),filter .25s,opacity .25s;opacity:.5;filter:saturate(.6)}
 .qtipos button.on{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .qtipos button.on .ico{opacity:1;filter:none;transform:scale(1.08)}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
-/* calculadora: se abre desde Registro rápido y se vuelve a Hoy */
-.ttl.conb{flex-wrap:wrap}
-.calcb{flex:1 1 100%;min-height:46px;font-size:15px;border-radius:99px;background:color-mix(in srgb,var(--t-ins) 14%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t-ins) 28%,transparent);color:color-mix(in srgb,var(--t-ins) 78%,var(--ink))}
+/* calculadora: se abre desde el botón + y se vuelve a Hoy */
+.calcb{min-height:46px;font-size:15px;border-radius:99px;background:color-mix(in srgb,var(--t-ins) 14%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t-ins) 28%,transparent);color:color-mix(in srgb,var(--t-ins) 78%,var(--ink))}
 .volver{min-height:44px;padding:6px 16px 6px 10px;font-size:15px;border-radius:99px;background:var(--bg);box-shadow:var(--shadow);color:var(--pri)}
 /* perfil */
 section[data-v=perfil] h3{display:flex;align-items:baseline;gap:9px;font-size:16.5px;margin:22px 0 10px;padding-top:18px;border-top:1px dashed var(--line);line-height:1.25}
@@ -406,7 +426,7 @@ input[type=checkbox]{accent-color:var(--pri)}
 #login button:not(.pri){background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff26;color:#fff}
 #login button.pri{background:#fff;color:var(--hero1);box-shadow:0 10px 22px -8px rgb(0 40 35/.6)}
 #lMsg{min-height:24px;margin:14px 2px 0;font-weight:700}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}*,*::before,*::after{transition:none!important}section.on>.card,section.on>.alert,.alert,.edit,#login form,.tirhero .rin,.act.mic.on svg{animation:none}}
+@media(prefers-reduced-motion:reduce){#mas[open]{animation:none}.spin{animation:none}*,*::before,*::after{transition:none!important}section.on>.card,section.on>.alert,.alert,.edit,#login form,.tirhero .rin,.act.mic.on svg{animation:none}}
 /* deslizar hacia abajo para actualizar */
 #ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:60;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--bg);color:var(--mute);display:grid;place-items:center;box-shadow:var(--shadow);transform:translateY(-60px);opacity:0;pointer-events:none}
 #ptr svg{width:22px;height:22px;stroke-width:2.6}
@@ -431,7 +451,7 @@ input[type=checkbox]{accent-color:var(--pri)}
   </form>
 </div>
 <header class="hero"><div class="in">
-  <div class="brand"><span class="logo"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><mask id="sintonia-wave" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M7 40C12.5 40 13.5 32 19 32S25 44.5 30 44.5S34.5 39.5 39 39.5H57" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#sintonia-wave)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M32 5.5C26.5 15 13 26.5 13 39.5A19 19 0 0 0 51 39.5C51 26.5 37.5 15 32 5.5Z"/></svg></i>Sintonía</span><button id="sync" type="button">Conectando…</button></div>
+  <div class="brand"><span class="logo"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><mask id="sintonia-wave" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M7 40C12.5 40 13.5 32 19 32S25 44.5 30 44.5S34.5 39.5 39 39.5H57" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#sintonia-wave)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M32 5.5C26.5 15 13 26.5 13 39.5A19 19 0 0 0 51 39.5C51 26.5 37.5 15 32 5.5Z"/></svg></i>Sintonía</span><button id="sync" type="button">Conectando…</button><button id="masBtn" type="button" aria-label="Apuntar algo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div>
   <div class="now">
     <div class="g"><div class="lbl">Última glucosa</div><div class="nrow"><div class="big"><span id="nowG">--</span><small>mg/dL</small> <span id="nowT"></span></div><span class="pill hidden" id="nowSt"></span></div><div class="lbl" id="nowAgo">Sin lecturas hoy</div></div>
     <div class="stat"><span class="lbl">Insulina activa</span><div class="sv"><span class="ico ins" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span><b id="nowIob">0 u</b></div></div>
@@ -469,7 +489,7 @@ input[type=checkbox]{accent-color:var(--pri)}
     <input id="photo" type="file" accept="image/*" class="hidden">
     <div class="row" style="margin-top:10px"><img id="thumb" alt="Foto de la comida"><button id="clearPhoto" class="hidden" type="button">Quitar foto</button></div>
     <p class="hint hidden" id="labelHint">Foto de la tabla nutricional del paquete. Escribe cuánto te has comido: el paquete entero, la mitad, 3 galletas, 40 g…</p>
-    <div id="aiOff" class="alert info hidden">El asistente no está disponible en esta vista. Puedes usar el registro rápido de abajo.</div>
+    <div id="aiOff" class="alert info hidden">El asistente no está disponible en esta vista. Puedes usar el botón + de arriba.</div>
     <div id="review"></div>
   </div>
 
@@ -477,28 +497,6 @@ input[type=checkbox]{accent-color:var(--pri)}
     <div class="ttl"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><h3>Lo de siempre</h3></div>
     <p class="hint" style="margin-top:0">Un toque y queda apuntado a esta hora. Sale de lo que más come.</p>
     <div class="chips" id="favs"></div>
-  </div>
-
-  <div class="card">
-    <div class="ttl conb"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><h3>Registro rápido</h3><button id="abreDosis" class="calcb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></svg>Calcular dosis</button></div>
-    <!-- Registro rápido: SIN Glucosa (la glucosa llega sola del sensor; lo pidieron Javier y Valentina el 19 dic). herramientas/comprobar.mjs lo vigila. -->
-    <div class="qtipos" role="group" aria-label="Qué apuntar">
-      <button type="button" data-q="rapida"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>NovoRapid</button>
-      <button type="button" data-q="basal"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Basal</button>
-      <button type="button" data-q="comida"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Comida</button>
-      <button type="button" data-q="hipo"><span class="ico bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Hipo</button>
-    </div>
-    <select id="qTipo" class="hidden" aria-hidden="true" tabindex="-1">
-        <option value="rapida">NovoRapid (u)</option>
-        <option value="basal">Basal (u)</option>
-        <option value="comida">Comida (g HC)</option>
-        <option value="hipo">Hipo tratada (g HC)</option>
-      </select>
-    <div class="qrow">
-      <label><span id="qUnit">Unidades</span><input id="qVal" type="number" inputmode="decimal" step="any"></label>
-      <label>Hora<input id="qHora" type="time"></label>
-    </div>
-    <div class="row" style="margin-top:10px"><input id="qNota" placeholder="Nota (opcional)" style="flex:1"><button id="qAdd" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Añadir</button></div>
   </div>
 
   <div class="card">
@@ -711,6 +709,36 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
 </div>
 
+<!-- Panel del botón +: lo que antes era la tarjeta "Registro rápido" de Hoy (lo pidió Javier el 30 dic).
+     SIN Glucosa (la glucosa llega sola del sensor; lo pidieron Javier y Valentina el 19 dic). herramientas/comprobar.mjs lo vigila. -->
+<dialog id="mas" aria-labelledby="masTtl">
+  <div class="masin">
+    <div class="mash"><h2 id="masTtl" tabindex="-1" autofocus>¿Qué quieres apuntar?</h2><button id="masCerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="qtipos" role="group" aria-label="Qué apuntar">
+      <button type="button" data-q="rapida"><span class="ico ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>NovoRapid</button>
+      <button type="button" data-q="basal"><span class="ico bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Basal</button>
+      <button type="button" data-q="comida"><span class="ico food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Comida</button>
+      <button type="button" data-q="hipo"><span class="ico bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Hipo</button>
+    </div>
+    <select id="qTipo" class="hidden" aria-hidden="true" tabindex="-1">
+        <option value="rapida">NovoRapid (u)</option>
+        <option value="basal">Basal (u)</option>
+        <option value="comida">Comida (g HC)</option>
+        <option value="hipo">Hipo tratada (g HC)</option>
+      </select>
+    <div id="qForm" class="hidden">
+    <div class="qrow">
+      <label><span id="qUnit">Unidades</span><input id="qVal" type="number" inputmode="decimal" step="any"></label>
+      <label>Hora<input id="qHora" type="time"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><input id="qNota" placeholder="Nota (opcional)" style="flex:1"><button id="qAdd" class="pri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Añadir</button></div>
+    </div>
+    <div id="qMsg" role="alert"></div>
+    <button id="abreDosis" class="calcb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></svg>Calcular dosis</button>
+  </div>
+</dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+
 <nav class="tabs">
   <a href="#hoy" data-t="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</a>
   <a href="#historial" data-t="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Historial</a>
@@ -748,7 +776,7 @@ let libre=null;
 /* ---------- navegación ---------- */
 const views=['hoy','dosis','historial','perfil'],tabs=['hoy','historial','perfil'];
 let vista='',hoyY=0; // la calculadora (#dosis) no tiene pestaña: se abre desde Hoy y al volver se queda donde estaba
-function route(){let h=location.hash.slice(1);const pat=h==='patrones';if(pat)h='historial';const v=views.includes(h)?h:'hoy',tab=v==='dosis'?'hoy':v,antes=vista;vista=v;
+function route(){if($('mas').open)$('mas').close();let h=location.hash.slice(1);const pat=h==='patrones';if(pat)h='historial';const v=views.includes(h)?h:'hoy',tab=v==='dosis'?'hoy':v,antes=vista;vista=v;
   if(v==='dosis'&&antes==='hoy')hoyY=scrollY;
   document.body.className='v-'+v;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));document.querySelector('.tabs').style.setProperty('--i',tabs.indexOf(tab));
@@ -760,7 +788,7 @@ $('dVolver').addEventListener('click',()=>{location.hash='#hoy'});
 // Si no hay nada a medio revisar ni escrito a mano, se abre vacía: no arrastra los hidratos de la última comida
 $('abreDosis').addEventListener('click',()=>{if(!pending.length&&!$('dHc').dataset.touched){$('dHc').value='';delete $('dReal').dataset.touched;$('dReal').value='';
     if(!$('dG').dataset.touched){$('dG').value='';$('dTr').value=''}}
-  location.hash='#dosis'});
+  $('mas').close();location.hash='#dosis'});
 
 /* ---------- datos ---------- */
 const allEvents=()=>events;
@@ -828,7 +856,7 @@ async function saveEdit(id,box){const e=events.find(x=>x.id===id);if(!e)return;c
   if(error){alert('No se pudo guardar el cambio.');return}
   events=events.map(x=>x.id===id?n:x).sort((a,b)=>a.t-b.t);editing=null;renderAll()}
 async function delEvent(id){const {error}=await sb.from('eventos').delete().eq('id',id);if(!error){events=events.filter(e=>e.id!==id);renderAll()}}
-function alert2(msg){$('review').insertAdjacentHTML('afterbegin','<div class="alert bad">'+esc(msg)+'</div>')}
+function alert2(msg){if($('mas').open){$('qMsg').innerHTML='<div class="alert bad">'+esc(msg)+'</div>';return}$('review').insertAdjacentHTML('afterbegin','<div class="alert bad">'+esc(msg)+'</div>')}
 
 /* ---------- Claude ---------- */
 async function blobToB64(b){const buf=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));return btoa(s)}
@@ -1232,7 +1260,7 @@ La foto es la etiqueta de un envasado: lee "hidratos de carbono" por 100 g (no "
     const r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
     pending=(r.eventos||[]).map(e=>toEvent(e)).filter(Boolean);
     renderReview(r.resumen,r.pregunta);
-  }catch(err){$('review').innerHTML='<div class="alert bad">'+esc('No he podido interpretarlo'+(err?.message?' ('+err.message+')':'')+'. Prueba otra vez o usa el registro rápido.')+'</div>'}
+  }catch(err){$('review').innerHTML='<div class="alert bad">'+esc('No he podido interpretarlo'+(err?.message?' ('+err.message+')':'')+'. Prueba otra vez o usa el botón + de arriba.')+'</div>'}
   finally{$('go').disabled=false;lbl.textContent='Interpretar'}
 });
 function toEvent(e){const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec(e.hora||'');
@@ -1327,18 +1355,27 @@ $('review').addEventListener('click',async e=>{const b=e.target.closest('button'
     if(await addEvents(lista)){resetSay();$('review').innerHTML='<div class="alert info">'+esc('Guardado.'+ap)+'</div>';setTimeout(()=>{if(!pending.length)$('review').innerHTML=''},ap?6000:2500)}else b.disabled=false}
 });
 
-/* ---------- registro rápido ---------- */
-$('qHora').value=hhmm(Date.now());
+/* ---------- botón +: panel para apuntar ---------- */
+function masAbrir(){qSet('');$('qVal').value='';$('qNota').value='';$('qMsg').innerHTML='';$('qHora').value=hhmm(Date.now());$('mas').showModal()}
+$('masBtn').addEventListener('click',masAbrir);
+$('masCerrar').addEventListener('click',()=>$('mas').close());
+$('mas').addEventListener('click',e=>{if(e.target===$('mas'))$('mas').close()}); // tocar fuera
+// el teclado del iPhone tapa lo que está pegado abajo: el panel se coloca justo encima
+if(window.visualViewport){const vv=visualViewport,f=()=>{const m=$('mas').style;m.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');m.setProperty('--vh',vv.height+'px')};
+  vv.addEventListener('resize',f);vv.addEventListener('scroll',f);f()}
+let avisoT;
+function aviso(t){$('aviso').textContent=t;$('aviso').classList.add('on');clearTimeout(avisoT);avisoT=setTimeout(()=>$('aviso').classList.remove('on'),2800)}
 const QU={rapida:'Unidades',basal:'Unidades',comida:'Hidratos (g)',hipo:'Hidratos (g)'};
-function qSet(v){$('qTipo').value=v;$('qUnit').textContent=QU[v]||'Valor';document.querySelectorAll('.qtipos button').forEach(b=>{const on=b.dataset.q===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-document.querySelector('.qtipos').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b)qSet(b.dataset.q)});qSet($('qTipo').value);
+function qSet(v){$('qTipo').value=v;$('qForm').classList.toggle('hidden',!v);$('mas').classList.toggle('elegido',!!v);$('qUnit').textContent=QU[v]||'Valor';document.querySelectorAll('.qtipos button').forEach(b=>{const on=b.dataset.q===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+document.querySelector('.qtipos').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){qSet(b.dataset.q);$('qVal').focus()}});qSet('');
 $('qAdd').addEventListener('click',async()=>{const v=num($('qVal').value);if(v==null){$('qVal').focus();return}
   const tp=$('qTipo').value;const d=new Date();const m=/^(\d{1,2}):(\d{2})/.exec($('qHora').value);if(m)d.setHours(+m[1],+m[2],0,0);
   if(+d>Date.now()+5*60e3)d.setDate(d.getDate()-1);
   const e={id:uid(),t:+d,tipo:tp,origen:'manual'};
   if(tp==='rapida'||tp==='basal')e.u=v;else{e.hc=v;if(tp==='comida')e.desc=$('qNota').value.trim()||'Comida'}
   if($('qNota').value.trim()&&tp!=='comida')e.nota=$('qNota').value.trim();
-  if(await addEvents([e])){$('qVal').value='';$('qNota').value='';$('qHora').value=hhmm(Date.now())}});
+  $('qAdd').disabled=true;$('qMsg').innerHTML='';
+  try{if(await addEvents([e])){$('mas').close();const x=evText({...e,desc:''});aviso('Apuntado: '+[x.k,x.v,hhmm(e.t)].filter(Boolean).join(' · '))}}finally{$('qAdd').disabled=false}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.del){b.disabled=true;await delEvent(b.dataset.del)}
   else if(b.dataset.ed){editing=editing===b.dataset.ed?null:b.dataset.ed;renderAll()}

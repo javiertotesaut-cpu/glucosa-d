@@ -23,9 +23,15 @@ if (!/id="nowSt"/.test(bloque('<div class="nrow"', 'id="nowAgo"'))) fallos.push(
 // 1c. Los días del Historial usan la misma gráfica grande que Hoy, no una miniatura (lo pidió Javier el 26 dic).
 if (/dspark|daySpark/.test(html) || !/class="gpanel" data-g=/.test(html)) fallos.push("Los días del Historial tienen que usar la misma gráfica que Hoy.");
 
-// 1d. Sin pestaña Dosis: la calculadora se abre con "Calcular dosis" en el Registro rápido (lo pidió Javier el 26 dic).
+// 1d. Sin pestaña Dosis: la calculadora se abre con "Calcular dosis" en el panel del botón + (lo pidió Javier el 26 dic).
 if (/data-t="dosis"/.test(bloque('<nav class="tabs"', "</nav>"))) fallos.push("Ha vuelto la pestaña Dosis a la barra de abajo.");
 if (!/id="abreDosis"/.test(html) || !/<section data-v="dosis">/.test(html)) fallos.push('Falta el botón "Calcular dosis" o la calculadora que abre.');
+
+// 1f. Sin tarjeta "Registro rápido" en Hoy: se apunta con el botón + de arriba, que abre un panel (lo pidió Javier el 30 dic).
+if (/class="qtipos"|Registro rápido/.test(bloque('<section data-v="hoy">', "</section>"))) fallos.push('Ha vuelto la tarjeta "Registro rápido" a Hoy: ahora va en el panel del botón +.');
+const panel = bloque('<dialog id="mas"', "</dialog>");
+if (!/id="masBtn"/.test(html)) fallos.push("Falta el botón + de arriba en Hoy.");
+for (const q of ['data-q="rapida"', 'data-q="basal"', 'data-q="comida"', 'data-q="hipo"', 'id="abreDosis"']) if (!panel.includes(q)) fallos.push(`Falta una opción en el panel del botón + (${q}).`);
 
 // 1e. Listas cortas (lo pidió Javier el 27 dic): patrones, días y raciones enseñan unos pocos y el resto se despliega.
 for (const id of ["patMas", "dSem", "dMas", "racMas"]) if (!html.includes(`id="${id}"`)) fallos.push(`Falta el botón para desplegar una lista (${id}): las listas largas tienen que salir recogidas.`);
@@ -36,4 +42,4 @@ for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/scr
 }
 
 if (fallos.length) { console.error("✗ " + fallos.join("\n✗ ")); process.exit(1); }
-console.log("✓ Todo en orden: Registro rápido sin Glucosa, NovoRapid primero, Hoy limpia y el código de la página se lee bien.");
+console.log("✓ Todo en orden: botón + sin Glucosa, NovoRapid primero, Hoy limpia y el código de la página se lee bien.");
