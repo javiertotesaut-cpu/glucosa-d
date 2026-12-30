@@ -36,6 +36,9 @@ for (const q of ['data-q="rapida"', 'data-q="basal"', 'data-q="comida"', 'data-q
 // 1e. Listas cortas (lo pidió Javier el 27 dic): patrones, días y raciones enseñan unos pocos y el resto se despliega.
 for (const id of ["patMas", "dSem", "dMas", "racMas"]) if (!html.includes(`id="${id}"`)) fallos.push(`Falta el botón para desplegar una lista (${id}): las listas largas tienen que salir recogidas.`);
 
+// 1f. Raciones aprendidas: nombre arriba y cantidad debajo, para que los nombres largos no se salgan (lo pidió Javier el 30 dic).
+if (!/class="racs" id="racUl"/.test(html)) fallos.push("Las raciones aprendidas tienen que usar la lista .racs (los nombres largos se salían de la tarjeta).");
+
 // 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
 for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
   try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }

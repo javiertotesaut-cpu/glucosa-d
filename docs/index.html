@@ -348,6 +348,14 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .pat .ico{width:32px;height:32px}.pat .ico svg{width:17px;height:17px}
 .pat h3{margin:0;font-size:16px;line-height:1.3}.pat p{margin:0;line-height:1.5;font-size:15px}
 .patb{padding:0 0 12px 44px}
+.racs{margin:0;padding:0;list-style:none}
+.racs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.racs li:first-child{border-top:0}
+.racs .rn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-weight:800;font-size:16px;line-height:1.3}
+.racs .rn.todo{display:block}
+.racs .rq{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:2px;font-size:14px;color:var(--mute);line-height:1.4}
+.racs .rq b{color:var(--ink)}
+.racs button{min-height:40px;padding:4px 10px;font-size:14px}
 .vermas{width:100%;margin-top:6px}
 .pat .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:13px;color:var(--mute)}
 .pat .nuevo{white-space:nowrap;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--pri-soft);color:light-dark(#0b6b5f,var(--pri))}
@@ -1142,15 +1150,18 @@ function renderRaciones(){const box=$('racList');if(!box)return;const r=prof.rac
   if(!n){box.innerHTML='<p class="hint" style="margin:0">Todavía nada. Cuando corrijas los gramos de un alimento o hagas foto de una etiqueta, aparecerá aquí.</p>';return}
   const corta=n>RAC_VIS&&!racTodas;
   box.innerHTML=(corta?'<p class="hint" style="margin:0 0 4px">Las '+RAC_VIS+' últimas:</p>':n>RAC_VIS?'<input id="racBusca" type="search" placeholder="Buscar un alimento" aria-label="Buscar un alimento" value="'+esc(racQ)+'">':'')+
-    '<ul class="steps" id="racUl" style="margin:0"></ul>'+
+    '<ul class="racs" id="racUl"></ul>'+
     (n>RAC_VIS?'<button type="button" class="ghost vermas" id="racMas">'+(corta?'Ver las '+n:'Ver menos')+'</button>':'');
   racPinta()}
 function racPinta(){const r=prof.raciones||{};let ks=Object.keys(r);
   if(ks.length>RAC_VIS&&!racTodas)ks=ks.sort((a,b)=>(r[b].t||0)-(r[a].t||0)).slice(0,RAC_VIS);
   else{ks.sort((a,b)=>String(r[a].n||a).localeCompare(String(r[b].n||b),'es'));if(racTodas&&racQ)ks=ks.filter(k=>sinTilde((r[k].n||'')+' '+k).includes(sinTilde(racQ.trim())))}
-  $('racUl').innerHTML=ks.map(k=>'<li><span>'+esc(r[k].n||k)+'</span><span>'+
-    [r[k].g?fmt(r[k].g,0)+' g':'',r[k].hc100!=null?fmt(r[k].hc100)+' g HC/100 g':''].filter(Boolean).join(' · ')+
-    ' <button type="button" class="ghost" data-olvidar="'+esc(k)+'" style="min-height:32px;padding:2px 10px;margin-left:6px">Olvidar</button></span></li>').join('')||'<li><span class="hint">Ninguno con ese nombre.</span></li>'}
+  // El nombre arriba (2 líneas como mucho; tocándolo se ve entero), la cantidad debajo y "Olvidar" a la derecha
+  $('racUl').innerHTML=ks.map(k=>{const n=String(r[k].n||k).trim();
+    return '<li><div><span class="rn">'+esc(n[0]?.toUpperCase()+n.slice(1))+'</span><span class="rq">'+
+    [r[k].g?'Su ración: <b>'+fmt(r[k].g,0)+' g</b>':'',r[k].hc100!=null?'<b>'+fmt(r[k].hc100)+' g</b> de hidratos por 100&nbsp;g':''].filter(Boolean).map(x=>'<span>'+x+'</span>').join('')+
+    '</span></div><button type="button" class="ghost" data-olvidar="'+esc(k)+'" aria-label="Olvidar '+esc(n)+'">Olvidar</button></li>'}).join('')||'<li><span class="hint">Ninguno con ese nombre.</span></li>'}
+$('racList').addEventListener('click',e=>e.target.closest('.rn')?.classList.toggle('todo'));
 $('racList').addEventListener('input',e=>{if(e.target.id==='racBusca'){racQ=e.target.value;racPinta()}});
 $('racList').addEventListener('click',e=>{if(e.target.closest('#racMas')){racTodas=!racTodas;racQ='';renderRaciones()}});
 
