@@ -27,6 +27,9 @@ if (/dspark|daySpark/.test(html) || !/class="gpanel" data-g=/.test(html)) fallos
 if (/data-t="dosis"/.test(bloque('<nav class="tabs"', "</nav>"))) fallos.push("Ha vuelto la pestaña Dosis a la barra de abajo.");
 if (!/id="abreDosis"/.test(html) || !/<section data-v="dosis">/.test(html)) fallos.push('Falta el botón "Calcular dosis" o la calculadora que abre.');
 
+// 1e. Listas cortas (lo pidió Javier el 27 dic): patrones, días y raciones enseñan unos pocos y el resto se despliega.
+for (const id of ["patMas", "dSem", "dMas", "racMas"]) if (!html.includes(`id="${id}"`)) fallos.push(`Falta el botón para desplegar una lista (${id}): las listas largas tienen que salir recogidas.`);
+
 // 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
 for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
   try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }
