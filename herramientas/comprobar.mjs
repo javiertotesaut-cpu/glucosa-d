@@ -39,6 +39,14 @@ for (const id of ["patMas", "dSem", "dMas", "racMas"]) if (!html.includes(`id="$
 // 1f. Raciones aprendidas: nombre arriba y cantidad debajo, para que los nombres largos no se salgan (lo pidió Javier el 30 dic).
 if (!/class="racs" id="racUl"/.test(html)) fallos.push("Las raciones aprendidas tienen que usar la lista .racs (los nombres largos se salían de la tarjeta).");
 
+// 1g. "¿Qué ha pasado?" sin textos largos: el campo lleva una sola línea y no hay explicación debajo (lo pidió Javier el 31 dic).
+const guia = (html.match(/<textarea id="say" placeholder="([^"]*)"/) || [])[1];
+if (guia === undefined || guia.length > 35) fallos.push('El campo de "¿Qué ha pasado?" tiene que llevar una sola línea corta.');
+if (!/id="sayHint"><\/p>/.test(html)) fallos.push('Ha vuelto la explicación debajo del campo de "¿Qué ha pasado?".');
+
+// 1h. App compacta (lo pidió Javier el 31 dic: "todo es muy grande"), pero los campos no bajan de 16px: con menos, el iPhone hace zoom al tocarlos.
+if (!/textarea,input,select\{font:inherit;font-size:16px/.test(html)) fallos.push("Los campos de escribir tienen que ir a 16px: con menos el iPhone hace zoom y con más se ven demasiado grandes.");
+
 // 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
 for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
   try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }
