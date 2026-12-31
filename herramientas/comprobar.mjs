@@ -44,6 +44,9 @@ const guia = (html.match(/<textarea id="say" placeholder="([^"]*)"/) || [])[1];
 if (guia === undefined || guia.length > 35) fallos.push('El campo de "¿Qué ha pasado?" tiene que llevar una sola línea corta.');
 if (!/id="sayHint"><\/p>/.test(html)) fallos.push('Ha vuelto la explicación debajo del campo de "¿Qué ha pasado?".');
 
+// 1h. App compacta (lo pidió Javier el 31 dic: "todo es muy grande"), pero los campos no bajan de 16px: con menos, el iPhone hace zoom al tocarlos.
+if (!/textarea,input,select\{font:inherit;font-size:16px/.test(html)) fallos.push("Los campos de escribir tienen que ir a 16px: con menos el iPhone hace zoom y con más se ven demasiado grandes.");
+
 // 2. El código de la página tiene que poder leerse (un error aquí deja la app en blanco).
 for (const [, js] of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
   try { new Function(js); } catch (e) { fallos.push("Error en el código de la página: " + e.message); }
