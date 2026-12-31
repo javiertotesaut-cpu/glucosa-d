@@ -485,8 +485,8 @@ input[type=checkbox]{accent-color:var(--pri)}
   </div>
   <div class="card">
     <div class="ttl"><span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></span><h2 id="cuentaTtl">Cuéntame qué ha pasado</h2></div>
-    <textarea id="say" placeholder="Ej.: Me he pinchado 5 de NovoRapid y he comido lentejas con un trozo de pan. Estoy en 145 con flecha hacia arriba."></textarea>
-    <p class="hint" id="sayHint">Para hablar, pulsa el micrófono del teclado del iPhone o usa Siri ("Oye Siri, apunta en Sintonía"). Puedes juntar varias cosas en un mensaje.</p>
+    <textarea id="say" placeholder="Escribe o dicta lo que ha pasado" aria-labelledby="cuentaTtl"></textarea>
+    <p class="hint hidden" id="sayHint"></p>
     <div class="acts">
       <label class="btn act photo" for="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto del plato</label>
       <label class="btn act photo" for="photo" id="labelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Etiqueta</label>
@@ -2118,7 +2118,7 @@ $('review').addEventListener('click',e=>{if(e.target.closest('[data-cerrar]'))$(
       rec=new SR();rec.lang='es-ES';rec.interimResults=true;rec.continuous=true;base=$('say').value.trim();
       const lbl=$('mic').querySelector('span');$('mic').classList.add('on');lbl.textContent='Escuchando… toca para parar';
       rec.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;$('say').value=(base?base+' ':'')+t.trim()};
-      rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){$('mic').classList.add('hidden');$('sayHint').textContent='El micrófono de la app no está disponible aquí: usa el del teclado o Siri.'}};
+      rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){$('mic').classList.add('hidden');$('sayHint').classList.remove('hidden');$('sayHint').textContent='El micrófono de la app no está disponible aquí: usa el del teclado o Siri.'}};
       rec.onend=()=>{rec=null;$('mic').classList.remove('on');lbl.textContent='Hablar'};
       try{rec.start()}catch{rec=null;$('mic').classList.remove('on');lbl.textContent='Hablar'}});}}
 
